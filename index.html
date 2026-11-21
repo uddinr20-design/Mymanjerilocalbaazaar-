@@ -23,13 +23,13 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Poppins', sans-serif; background-color: #f3f4f6; color: #1f2937; }
+        body { font-family: 'Poppins', sans-serif; background-color: #fdfbf3; color: #1f2937; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         #netlify-badge { display: none !important; }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-900 pb-36">
+<body class="bg-[#fdfbf3] text-gray-900 pb-36">
 
     <!-- Top Header -->
     <header class="bg-emerald-700 text-white p-3 shadow-md sticky top-0 z-50">
@@ -64,8 +64,16 @@
                 </div>
             </div>
 
-            <div class="flex justify-between items-center pt-1.5 border-t border-emerald-600/60 text-[10px]">
-                <span class="text-emerald-100 font-medium">📍 Manjeri Market Hub</span>
+            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-emerald-600/60 text-[10px]">
+                <div class="flex items-center gap-1 bg-emerald-800/90 px-2 py-1 rounded-lg border border-emerald-500/40">
+                    <span>📍</span>
+                    <select id="locationFilterSelect" onchange="handleLocationChange(this.value)" class="bg-transparent text-white font-semibold focus:outline-none text-[10px]">
+                        <option value="all" class="text-gray-900">All Kerala</option>
+                        <option value="Manjeri" class="text-gray-900" selected>Manjeri</option>
+                        <option value="Nilambur" class="text-gray-900">Nilambur</option>
+                        <option value="Pandikkad" class="text-gray-900">Pandikkad</option>
+                    </select>
+                </div>
                 <div class="flex items-center gap-1.5">
                     <button onclick="openAdminApprovalModal()" id="adminNotifBtn" class="bg-amber-600 text-white px-2.5 py-1 rounded-full font-bold shadow-xs flex items-center gap-1 hidden">
                         <span>🔔</span> <span id="pendingCountBadge">0</span>
@@ -100,7 +108,7 @@
                     <div class="flex items-center gap-2">
                         <span class="text-base">📅</span>
                         <div>
-                            <p class="text-[10px] font-bold text-amber-900">Today Date / पंचांग</p>
+                            <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
                             <p class="text-[11px] font-semibold text-amber-800">Nov 21, 2026 | Vrischikam 6</p>
                         </div>
                     </div>
@@ -122,9 +130,10 @@
     </div>
 
     <!-- Sticky Auto-Sliding Featured Banners -->
-    <div id="featuredBannerWrapper" class="sticky top-[96px] z-40 bg-gray-100 pt-2 pb-1 px-3 max-w-md mx-auto">
+    <div id="featuredBannerWrapper" class="sticky top-[96px] z-40 bg-[#fdfbf3] pt-2 pb-1 px-3 max-w-md mx-auto">
         <div class="flex justify-between items-center mb-1">
             <h3 class="font-bold text-xs text-gray-600 uppercase" id="secFeatured">🌟 Auto-Sliding Featured Banners</h3>
+            <button id="restoreDefaultBannersBtn" onclick="restoreDefaultBanners()" class="hidden text-[10px] text-emerald-700 font-bold underline">Restore Defaults</button>
         </div>
         <div id="featuredShopsContainer" class="flex gap-3 overflow-x-auto hide-scrollbar pb-1 scroll-smooth"></div>
     </div>
@@ -139,7 +148,7 @@
         <div class="relative mb-2 flex items-center gap-2">
             <div class="relative flex-1">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
-                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search room, biryani, footwear, റൂം, ബിരിയാണി..." class="w-full pl-9 pr-4 py-2.5 bg-white text-gray-900 border border-gray-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
+                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search room, biryani, used product, റൂം, ബിരിയാണി..." class="w-full pl-9 pr-4 py-2.5 bg-white text-gray-900 border border-gray-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
             </div>
             <button onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md text-base flex-shrink-0 animate-pulse">
                 🎙️
@@ -150,7 +159,7 @@
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-3 space-y-2.5 shadow-xs">
             <div class="flex justify-between items-center gap-2">
                 <div>
-                    <h3 class="font-bold text-xs text-amber-900 uppercase">🔥 Today's Wholesale Offers (आज का ऑफर)</h3>
+                    <h3 class="font-bold text-xs text-amber-900 uppercase">🔥 Today's Wholesale Offers</h3>
                     <p class="text-[10px] text-amber-800">Confirm with shop before replying to customer</p>
                 </div>
                 <button id="addOwnerOfferBtn" onclick="openOwnerOfferModal()" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow">
@@ -298,19 +307,20 @@
         <div class="space-y-3" id="cartContainer"></div>
     </div>
 
-    <!-- Info View -->
-    <div id="infoDisclaimerView" class="max-w-md mx-auto p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3">
-        <h3 class="font-bold text-sm text-emerald-800" id="infoTitle">ℹ️ Info & Disclaimer</h3>
-        <div class="text-xs text-gray-600 space-y-2 leading-relaxed" id="infoDescText">
-            <p><strong>Manjeri Local Bazaar (നാട്ടുചന്ത)</strong> is a 0% commission direct peer-to-peer trading and information platform connecting buyers and sellers across Manjeri, Nilambur, and Pandikkad.</p>
+    <!-- Info View (Malayalam & English only, larger readable text) -->
+    <div id="infoDisclaimerView" class="max-w-md mx-auto p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3 border border-emerald-100">
+        <h3 class="font-bold text-base text-emerald-800" id="infoTitle">ℹ️ Info & Disclaimer / വിവരങ്ങളും നിബന്ധനകളും</h3>
+        <div class="text-sm text-gray-700 space-y-3 leading-relaxed" id="infoDescText">
+            <p><strong>Manjeri Local Bazaar (മഞ്ചേരി ലോക്കൽ ബസാർ / നാട്ടുചന്ത)</strong> is a 0% commission direct peer-to-peer trading and information platform connecting buyers and sellers across Manjeri, Nilambur, and Pandikkad.</p>
             <p><strong>Disclaimer:</strong> All ads, prices, timings, and services are posted directly by local vendors or administrators. Please verify product quality and vendor authenticity before making any financial transactions.</p>
+            <p class="text-emerald-900 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100">മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട് മേഖലകളിലെ വ്യാപാരികളെയും ഉപഭോക്താക്കളെയും ബന്ധിപ്പിക്കുന്ന 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ് <strong>മഞ്ചേരി ലോക്കൽ ബസാർ</strong>. എല്ലാ പരസ്യങ്ങളും വിലവിവരങ്ങളും അതത് കടയുടമകൾ നൽകുന്നതാണ്; ഇടപാടുകൾ നടത്തുന്നതിന് മുൻപ് ഗുണനിലവാരം ഉറപ്പുവരുത്തുക.</p>
         </div>
 
-        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-3.5 rounded-2xl space-y-2 text-xs">
-            <h4 class="font-bold text-emerald-900 flex items-center gap-1.5" id="supportBoxTitle"><span>❤️</span> Support Manjeri Local Bazaar (खुशी से सहयोग)</h4>
-            <p class="text-gray-600 text-[11px]" id="supportBoxDesc">यह मंजीरी का अपना 0% कमीशन प्लेटफॉर्म है। अगर आपको इस बाज़ार से फायदा हुआ है और आप हमारे इस छोटे से परिवार और सर्वर खर्च में मदद करना चाहते हैं, तो आप अपनी मर्जी से जितना चाहें योगदान दे सकते हैं।</p>
-            <div class="bg-white p-2 rounded-xl border border-emerald-200 text-center font-bold text-emerald-800">
-                UPI ID: <span id="displayUpiId" class="text-gray-700">manjeribazaar@upi</span>
+        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-4 rounded-2xl space-y-2.5 text-sm">
+            <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-1.5" id="supportBoxTitle"><span>❤️</span> Support Manjeri Local Bazaar / സഹായിക്കൂ</h4>
+            <p class="text-gray-700 text-xs leading-relaxed" id="supportBoxDesc">This is Manjeri's own 0% commission local platform. If you find it useful, you may optionally contribute as you wish to support maintenance. / ഇത് മഞ്ചേരിയുടെ സ്വന്തം 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ്; ഇഷ്ടമുണ്ടെങ്കിൽ ചെറിയ സഹായമായി സംഭാവന നൽകാം.</p>
+            <div class="bg-white p-2.5 rounded-xl border border-emerald-200 text-center font-bold text-emerald-800 text-xs">
+                UPI ID: <span id="displayUpiId" class="text-gray-800">manjeribazaar@upi</span>
             </div>
         </div>
     </div>
@@ -390,14 +400,14 @@
         </div>
     </div>
 
-    <!-- Maveli AI Modal -->
+    <!-- Maveli AI Modal (With Speaking / TTS Support) -->
     <div id="aiAssistantModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
         <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-3">
-            <div class="flex justify-between items-center border-b pb-2 gap-2">
+            <div class="flex justify-between items-center border-b pb-2 gap-1.5">
                 <h3 class="font-bold text-xs text-emerald-800">👑 Maveli AI (മാവേലി AI)</h3>
                 <div class="flex items-center gap-1">
+                    <button onclick="toggleMaveliSpeech()" id="maveliVoiceToggleBtn" title="Toggle Spoken Reply" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-900">🔊 Voice ON</button>
                     <button onclick="setMaveliLang('ml')" id="maveliLang-ml" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-700 text-white">മലയാളം</button>
-                    <button onclick="setMaveliLang('hi')" id="maveliLang-hi" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-gray-100 text-gray-700">हिंदी</button>
                     <button onclick="setMaveliLang('en')" id="maveliLang-en" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-gray-100 text-gray-700">EN</button>
                     <button onclick="closeAiAssistant()" class="text-gray-400 font-bold text-sm ml-1">✕</button>
                 </div>
@@ -417,7 +427,7 @@
         </div>
     </div>
 
-    <!-- Post Ad Modal (With Category-Specific Fields) -->
+    <!-- Post Ad Modal (With Category-Specific & Vehicle/Mobile Model Selection) -->
     <div id="postAdModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
         <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-3 max-h-[85vh] overflow-y-auto text-xs pb-6">
             <div class="flex justify-between items-center border-b pb-2">
@@ -429,6 +439,15 @@
                 <select id="userAdCat" onchange="renderCategorySpecificFields()" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900"></select>
             </div>
             <div>
+                <label class="font-semibold text-gray-600">Area / Location:</label>
+                <select id="userAdLocation" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                    <option value="Manjeri">Manjeri</option>
+                    <option value="Nilambur">Nilambur</option>
+                    <option value="Pandikkad">Pandikkad</option>
+                    <option value="All Kerala">All Kerala</option>
+                </select>
+            </div>
+            <div>
                 <label class="font-semibold text-gray-600" id="adTitleLabel">Ad Title / Business Name:</label>
                 <input type="text" id="userAdTitle" placeholder="e.g. 2 BHK House for Rent in Manjeri" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
@@ -437,12 +456,12 @@
             <div id="categorySpecificFieldsBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-2"></div>
 
             <div id="adPriceFieldWrapper">
-                <label class="font-semibold text-gray-600" id="adPriceLabel">Price / Rate Tag:</label>
-                <input type="text" id="userAdPrice" placeholder="e.g. ₹6,500 / month" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <label class="font-semibold text-gray-600" id="adPriceLabel">Price / Rate Tag (₹):</label>
+                <input type="text" id="userAdPrice" placeholder="e.g. 11500 or 6500 / month" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
             <div>
-                <label class="font-semibold text-gray-600">Description / Details:</label>
-                <textarea id="userAdDesc" placeholder="Write full details here..." class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
+                <label class="font-semibold text-gray-600">Description / Age & Condition:</label>
+                <textarea id="userAdDesc" placeholder="Write full details (how many years old, condition, etc.)..." class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
             </div>
             <div>
                 <label class="font-semibold text-gray-600">WhatsApp Phone Number:</label>
@@ -511,16 +530,16 @@
 
             <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-2">
                 <h4 class="font-bold text-amber-900">➕ Add New Category</h4>
-                <input type="text" id="adminCatName" placeholder="Category Name (e.g. Vehicles)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
-                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 🚗)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatName" placeholder="Category Name (e.g. Used Product)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 🏷️)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <button onclick="adminAddCategory()" class="w-full bg-amber-600 text-white py-1.5 rounded-lg font-bold">Save Category Live</button>
             </div>
 
             <div class="flex justify-between items-center">
-                <h4 class="font-bold text-gray-700">Manage Categories (Order Up/Down):</h4>
+                <h4 class="font-bold text-gray-700">Manage Categories (Edit, Order, Delete):</h4>
                 <button onclick="saveCategoryOrderNow(true)" class="bg-emerald-700 text-white px-2.5 py-1 rounded-lg font-bold text-[10px]">💾 Save Order</button>
             </div>
-            <div id="adminCategoriesList" class="space-y-1 max-h-36 overflow-y-auto p-1 bg-gray-50 rounded border"></div>
+            <div id="adminCategoriesList" class="space-y-1 max-h-40 overflow-y-auto p-1 bg-gray-50 rounded border"></div>
 
             <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 space-y-2 mt-2">
                 <h4 class="font-bold text-emerald-900">🌟 Add Full-Image Featured Banner</h4>
@@ -624,7 +643,7 @@
         const MAX_REEL_SECONDS = 30;
         const INITIAL_ADS_LIMIT = 6;
         const ADS_BATCH_STEP = 6;
-        
+
         let currentUser = localStorage.getItem('manjeri_user') || null;
         const SUPER_ADMIN = "uddinr20@gmail.com";
         const ADMIN_LOGIN_PIN = "3480";
@@ -632,6 +651,9 @@
         let isAdminLoggedIn = (currentUser === SUPER_ADMIN && localStorage.getItem('mlb_admin_pin_ok') === '1');
         let currentLang = 'en';
         let maveliLang = 'ml';
+        let maveliSpeechEnabled = true;
+        let selectedLocation = localStorage.getItem('mlb_selected_location') || 'Manjeri';
+        let hiddenDefaultBannerTitles = JSON.parse(localStorage.getItem('mlb_hidden_default_banners') || '[]');
         let wishlist = [];
         let cart = [];
         let globalUpiId = localStorage.getItem('mlb_upi_id') || "manjeribazaar@upi";
@@ -655,6 +677,23 @@
             interestClicks: parseInt(localStorage.getItem('mlb_interest_clicks') || '0', 10)
         };
 
+        const brandModelsMap = {
+            "Honda": ["Activa 6G", "Activa 5G", "Shine", "Unicorn", "Hornet", "Amaze", "City"],
+            "Hero": ["Splendor Plus", "HF Deluxe", "Passion Pro", "Glamour", "Xpulse 200"],
+            "Yamaha": ["FZ1 / FZ", "R15", "MT-15", "RayZR", "Fascino"],
+            "Bajaj": ["Pulsar 150", "Pulsar NS200", "Avenger", "CT 110", "RE Auto"],
+            "TVS": ["Jupiter", "NTORQ", "Apache RTR", "XL100", "Star City"],
+            "Royal Enfield": ["Classic 350", "Bullet 350", "Hunter 350", "Himalayan"],
+            "Maruti Suzuki": ["Alto", "Swift", "WagonR", "Dzire", "Ertiga"],
+            "Toyota": ["Innova", "Innova Crysta", "Etios", "Fortuner"],
+            "Hyundai": ["i10", "i20", "Grand i10", "Creta", "Verna"],
+            "Apple": ["iPhone 11", "iPhone 12", "iPhone 13", "iPhone 14", "iPhone 15", "iPhone SE"],
+            "Samsung": ["Galaxy A14", "Galaxy A15", "Galaxy M34", "Galaxy S22", "Galaxy S23"],
+            "Redmi / Xiaomi": ["Redmi Note 11", "Redmi Note 12", "Redmi 12", "Poco X5"],
+            "OnePlus": ["Nord CE 3", "Nord CE 4", "11R", "12R"],
+            "Vivo / Oppo": ["Vivo Y27", "Vivo V29", "Oppo A78", "Oppo Reno 10"]
+        };
+
         let defaultCategories = [
             { id: 'all', name: 'All Ads', icon: '🌟' },
             { id: 'rooms', name: 'Rooms & House', icon: '🏠' },
@@ -667,7 +706,7 @@
             { id: 'foodnonveg', name: 'Food (Non-Veg)', icon: '🍗' },
             { id: 'foodveg', name: 'Food (Veg)', icon: '🥗' },
             { id: 'dress', name: 'Dress & Fancy', icon: '👗' },
-            { id: 'olx', name: 'OLX Sale', icon: '🏷️' },
+            { id: 'olx', name: 'Used Product', icon: '🏷️' },
             { id: 'vehicles', name: 'Vehicles (Cars & Bikes)', icon: '🚗' },
             { id: 'jobs', name: 'Jobs & Workers', icon: '💼' },
             { id: 'tiles', name: 'Tiles & Sanitary', icon: '🧱' },
@@ -689,8 +728,19 @@
             { id: 'namaz', name: 'Namaz Time', icon: '🕌' }
         ];
 
+        function normalizeCategoriesList(list) {
+            if (!Array.isArray(list) || list.length < 2) return defaultCategories;
+            return list.map(cat => {
+                if (!cat || typeof cat !== 'object') return null;
+                if (cat.id === 'olx' && (!cat.name || cat.name.toLowerCase().includes('olx'))) {
+                    return { ...cat, name: 'Used Product' };
+                }
+                return cat;
+            }).filter(Boolean);
+        }
+
         let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v6'));
-        let categories = (savedCats && Array.isArray(savedCats) && savedCats.length >= 2) ? savedCats : defaultCategories;
+        let categories = normalizeCategoriesList(savedCats);
 
         const malayalamKeywordMap = {
             'റൂം': 'rooms',
@@ -709,28 +759,29 @@
             'തുണി': 'dress',
             'കട': 'groceries',
             'വാഹനം': 'vehicles',
-            'ബസ്': 'bus'
+            'ബസ്': 'bus',
+            'പഴയത്': 'olx'
         };
 
         let defaultPosters = [
-            { title: "Rajadhani Manjeri", desc: "Grand shopping, hypermarket & lifestyle hub!", phone: "", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600", badge: "FEATURED 1" },
-            { title: "Malabar Wedding Silks", desc: "Flat 20% off on bridal & wedding collections!", phone: "", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600", badge: "SLIDE 2" },
-            { title: "Al-Haya Madrasa & Tuition", desc: "Admission open for Qur'an, Arabic & School Subjects", phone: "", img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600", badge: "SLIDE 3" },
-            { title: "Manjeri Royal Caterings", desc: "Hot & Fresh Malabar Biriyani direct via WhatsApp", phone: "", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600", badge: "SLIDE 4" }
+            { title: "Rajadhani Manjeri", desc: "Grand shopping, hypermarket & lifestyle hub!", phone: "", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600", badge: "FEATURED 1", isDefault: true },
+            { title: "Malabar Wedding Silks", desc: "Flat 20% off on bridal & wedding collections!", phone: "", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600", badge: "SLIDE 2", isDefault: true },
+            { title: "Al-Haya Madrasa & Tuition", desc: "Admission open for Qur'an, Arabic & School Subjects", phone: "", img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600", badge: "SLIDE 3", isDefault: true },
+            { title: "Manjeri Royal Caterings", desc: "Hot & Fresh Malabar Biriyani direct via WhatsApp", phone: "", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600", badge: "SLIDE 4", isDefault: true }
         ];
 
         let defaultListings = [
-            { id: 'd1', category: 'tuition', title: 'Darul Huda Madrasa & Ustad Tuition Hub', desc: 'Experienced Ustad teaching Qur\'an Tajweed, Madrasa subjects, and evening school tuition for kids.', phone: '', images: ['https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600', 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600'], price: '₹400 / mo', views: 24, likes: 6 },
-            { id: 'd2', category: 'matrimonial', title: 'Malabar Nikah & Matrimonial Bureau Manjeri', desc: 'Trusted wedding proposals for brides & grooms across Malappuram, Manjeri & Nilambur.', phone: '', images: ['https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600', 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600'], price: 'Age: 24–28 | Verified', views: 31, likes: 9 },
-            { id: 'd3', category: 'rooms', title: '1 BHK & 2 BHK Family Rooms for Rent', desc: 'Prime location near Manjeri town, car parking & 24hr well water available.', phone: '', images: ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600', 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600'], price: '₹6,500 / mo', views: 19, likes: 4 },
-            { id: 'd4', category: 'footwear', title: 'Malabar Branded Shoes & Wedding Footwear', desc: 'Latest sports shoes, sandals, and formal leather footwear at wholesale rates.', phone: '', images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600', 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600'], price: '₹499 onwards', views: 15, likes: 5 },
-            { id: 'd5', category: 'foodnonveg', title: 'Authentic Thalassery Dum Chicken Biriyani', desc: 'Spicy Naadan style chicken biriyani, pathri, and Malabar beef roast.', phone: '', images: ['https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600', 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600'], price: '₹150 / plate', views: 42, likes: 12 },
-            { id: 'd6', category: 'foodveg', title: 'Pure Veg Kerala Sadhya & Masala Dosa', desc: 'Fresh morning breakfast, ghee roast, and traditional banana leaf lunch.', phone: '', images: ['https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600'], price: '₹80 / meal', views: 14, likes: 3 },
-            { id: 'd7', category: 'groceries', title: 'Manjeri Super Daily Fresh Groceries', desc: 'Biryani rice, pure coconut oil, pulses & spices delivered directly to home.', phone: '', images: ['https://images.unsplash.com/photo-1542838132-92c53300491e?w=600'], price: '₹42 / 1 kg', views: 27, likes: 8 },
-            { id: 'd12', category: 'furniture', title: 'Nilambur Teak Wood Sofa & Cot Showroom', desc: 'Direct factory price wooden cots, dining tables, and bridal bedroom sets.', phone: '', images: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600'], price: '₹12,500 onwards', views: 22, likes: 7 },
-            { id: 'd15', category: 'veg', title: 'Nadan Farm Fresh Organic Vegetables', desc: 'Daily fresh tomato, onion, banana, and curry leaves at market price.', phone: '', images: ['https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600'], price: '₹35 / 1 kg', views: 18, likes: 5 },
-            { id: 'd19', category: 'bus', title: 'Manjeri to Kozhikode, Nilambur & Ooty Bus Times', desc: 'KSRTC & Private bus timings every 10 mins from Manjeri New Stand.', phone: '', images: ['https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600'], price: 'Timing: Every 10m | Fare: ₹45', views: 36, likes: 10 },
-            { id: 'd20', category: 'vehicles', title: 'Well-Maintained Bike & Scooter in Manjeri', desc: 'Single owner, neat condition, papers clear in Manjeri.', phone: '', images: ['https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600'], price: '₹39,000 | 2016 | 65,000 km', views: 29, likes: 8 }
+            { id: 'd1', category: 'tuition', location: 'Manjeri', title: 'Darul Huda Madrasa & Ustad Tuition Hub', desc: 'Experienced Ustad teaching Qur\'an Tajweed, Madrasa subjects, and evening school tuition for kids.', phone: '', images: ['https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600', 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600'], price: '₹400 / mo', views: 24, likes: 6 },
+            { id: 'd2', category: 'matrimonial', location: 'Manjeri', title: 'Malabar Nikah & Matrimonial Bureau Manjeri', desc: 'Trusted wedding proposals for brides & grooms across Malappuram, Manjeri & Nilambur.', phone: '', images: ['https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600', 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600'], price: 'Age: 24–28 | Verified', views: 31, likes: 9 },
+            { id: 'd3', category: 'rooms', location: 'Manjeri', title: '1 BHK & 2 BHK Family Rooms for Rent', desc: 'Prime location near Manjeri town, car parking & 24hr well water available.', phone: '', images: ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600', 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600'], price: '₹6,500 / mo', views: 19, likes: 4 },
+            { id: 'd4', category: 'footwear', location: 'Pandikkad', title: 'Malabar Branded Shoes & Wedding Footwear', desc: 'Latest sports shoes, sandals, and formal leather footwear at wholesale rates.', phone: '', images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600', 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600'], price: '₹499 onwards', views: 15, likes: 5 },
+            { id: 'd5', category: 'foodnonveg', location: 'Manjeri', title: 'Authentic Thalassery Dum Chicken Biriyani', desc: 'Spicy Naadan style chicken biriyani, pathri, and Malabar beef roast.', phone: '', images: ['https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600', 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600'], price: '₹150 / plate', views: 42, likes: 12 },
+            { id: 'd6', category: 'foodveg', location: 'Manjeri', title: 'Pure Veg Kerala Sadhya & Masala Dosa', desc: 'Fresh morning breakfast, ghee roast, and traditional banana leaf lunch.', phone: '', images: ['https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600'], price: '₹80 / meal', views: 14, likes: 3 },
+            { id: 'd7', category: 'groceries', location: 'Nilambur', title: 'Manjeri Super Daily Fresh Groceries', desc: 'Biryani rice, pure coconut oil, pulses & spices delivered directly to home.', phone: '', images: ['https://images.unsplash.com/photo-1542838132-92c53300491e?w=600'], price: '₹42 / 1 kg', views: 27, likes: 8 },
+            { id: 'd12', category: 'furniture', location: 'Nilambur', title: 'Nilambur Teak Wood Sofa & Cot Showroom', desc: 'Direct factory price wooden cots, dining tables, and bridal bedroom sets.', phone: '', images: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600'], price: '₹12,500 onwards', views: 22, likes: 7 },
+            { id: 'd15', category: 'veg', location: 'Pandikkad', title: 'Nadan Farm Fresh Organic Vegetables', desc: 'Daily fresh tomato, onion, banana, and curry leaves at market price.', phone: '', images: ['https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600'], price: '₹35 / 1 kg', views: 18, likes: 5 },
+            { id: 'd19', category: 'bus', location: 'Manjeri', title: 'Manjeri to Kozhikode, Nilambur & Ooty Bus Times', desc: 'KSRTC & Private bus timings every 10 mins from Manjeri New Stand.', phone: '', images: ['https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600'], price: 'Timing: Every 10m | Fare: ₹45', views: 36, likes: 10 },
+            { id: 'd20', category: 'vehicles', location: 'Manjeri', title: 'Well-Maintained Bike & Scooter in Manjeri', desc: 'Single owner, neat condition, papers clear in Manjeri.', phone: '', images: ['https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600'], price: '₹39,000 | 2016 | 65,000 km', views: 29, likes: 8 }
         ];
 
         let cachedListings = [...defaultListings];
@@ -739,6 +790,36 @@
 
         let selectedUserPhotos = [];
         let selectedAdminPosterPhoto = "";
+
+        function formatRupeePrice(raw) {
+            const str = String(raw || '').trim();
+            if (!str) return '₹ Contact';
+            if (/^age\s*:/i.test(str) || /timing\s*:/i.test(str)) return str;
+            if (str.includes('₹')) return str;
+            const numMatch = str.match(/^(\d[\d,]*)(.*)$/);
+            if (numMatch) {
+                const digitsOnly = numMatch[1].replace(/,/g, '');
+                const formattedNum = Number(digitsOnly).toLocaleString('en-IN');
+                const suffix = numMatch[2] || '';
+                return `₹${formattedNum}${suffix}`;
+            }
+            return `₹ ${str}`;
+        }
+
+        function handleLocationChange(val) {
+            selectedLocation = val || 'all';
+            localStorage.setItem('mlb_selected_location', selectedLocation);
+            const sub = document.getElementById('headerSub');
+            if (sub) {
+                if (currentLang === 'ml') {
+                    sub.innerText = selectedLocation === 'all' ? "കേരളം മുഴുവൻ (മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട്)" : `${selectedLocation} • മഞ്ചേരി ലോക്കൽ ബസാർ`;
+                } else {
+                    sub.innerText = selectedLocation === 'all' ? "All Kerala • Manjeri, Nilambur, Pandikkad" : `${selectedLocation} • Manjeri, Nilambur, Pandikkad`;
+                }
+            }
+            visibleAdsLimit = INITIAL_ADS_LIMIT;
+            renderListings(activeCategory, document.getElementById('searchInput')?.value || '');
+        }
 
         function sanitizePhone(raw) {
             return (raw || "").replace(/[^0-9]/g, '');
@@ -911,7 +992,7 @@
         function submitOwnerOffer() {
             if (!isAdminLoggedIn) return;
             const title = document.getElementById('offerTitleInput').value.trim();
-            const price = document.getElementById('offerPriceInput').value.trim() || "₹500";
+            const price = formatRupeePrice(document.getElementById('offerPriceInput').value.trim() || "500");
             const margin = document.getElementById('offerMarginInput').value.trim() || "+₹50";
             const shop = document.getElementById('offerShopInput').value.trim() || "Wholesale Offer — Confirm stock before reply";
             const phone = sanitizePhone(document.getElementById('offerPhoneInput').value.trim() || adminAlertPhone);
@@ -980,7 +1061,8 @@
 
             container.innerHTML = cachedOwnerOffers.map(o => {
                 const targetPhone = getTargetWhatsAppPhone(o.phone);
-                const msg = `Manjeri Local Bazaar\nToday's Offer Inquiry: ${o.title} (${o.price})\nPlease confirm availability with shop first.`;
+                const dispPrice = formatRupeePrice(o.price);
+                const msg = `Manjeri Local Bazaar\nToday's Offer Inquiry: ${o.title} (${dispPrice})\nPlease confirm availability with shop first.`;
                 const waHref = buildWhatsAppUrl(targetPhone, msg);
                 const delBtn = isAdminLoggedIn ? `<button onclick="deleteOwnerOffer('${o.id}')" class="bg-red-600 text-white text-[9px] px-1.5 py-0.5 rounded font-bold">✕</button>` : '';
                 const marginTag = isAdminLoggedIn && o.margin ? `<span class="text-[9px] bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded font-bold">${o.margin}</span>` : '';
@@ -993,7 +1075,7 @@
                                 ${delBtn}
                             </div>
                             <div class="flex items-center gap-1.5 mt-1">
-                                <span class="text-xs font-bold text-emerald-700">${o.price}</span>
+                                <span class="text-sm font-bold text-emerald-700">${dispPrice}</span>
                                 ${marginTag}
                             </div>
                             <p class="text-[10px] text-gray-500 mt-1 line-clamp-2">${o.shop}</p>
@@ -1006,6 +1088,17 @@
             }).join('');
         }
 
+        function updateBrandModelDropdown() {
+            const brandSel = document.getElementById('dynBrandSelect');
+            const modelSel = document.getElementById('dynModelSelect');
+            if (!brandSel || !modelSel) return;
+            const brand = brandSel.value;
+            const models = brandModelsMap[brand] || [];
+            modelSel.innerHTML = `<option value="">-- Select Model --</option>` +
+                models.map(m => `<option value="${m}">${m}</option>`).join('') +
+                `<option value="Other">Other / Custom Model</option>`;
+        }
+
         function renderCategorySpecificFields() {
             const cat = document.getElementById('userAdCat').value;
             const box = document.getElementById('categorySpecificFieldsBox');
@@ -1014,20 +1107,27 @@
             const titleLabel = document.getElementById('adTitleLabel');
 
             priceWrapper.classList.remove('hidden');
-            priceLabel.innerText = "Price / Rate Tag:";
+            priceLabel.innerText = "Price / Rate Tag (₹):";
             titleLabel.innerText = "Ad Title / Business Name:";
 
             if (cat === 'vehicles' || cat === 'olx') {
+                const brandOptions = Object.keys(brandModelsMap).map(b => `<option value="${b}">${b}</option>`).join('');
                 box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">🚗 Vehicle / Item Details:</p>
+                    <p class="text-[10px] font-bold text-emerald-800">🚗 / 📱 Company & Model Selection:</p>
                     <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="dynVehBrand" placeholder="Brand (e.g. Yamaha / Honda)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehModel" placeholder="Model (e.g. FZ1 / Activa)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                            <option value="">-- Company / Brand --</option>
+                            ${brandOptions}
+                        </select>
+                        <select id="dynModelSelect" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                            <option value="">-- Select Model --</option>
+                        </select>
                     </div>
+                    <input type="text" id="dynCustomModelInput" placeholder="Or type model name if not listed" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
                     <div class="grid grid-cols-3 gap-2">
-                        <input type="text" id="dynVehYear" placeholder="Year / Age" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehFuel" placeholder="Fuel (Petrol/EV)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehKm" placeholder="KM Driven" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynVehYear" placeholder="Years Old / Year" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynVehFuel" placeholder="Fuel / Storage" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynVehKm" placeholder="KM / Condition" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
                 `;
             } else if (cat === 'groceries' || cat === 'veg' || cat === 'foodnonveg' || cat === 'foodveg') {
@@ -1073,16 +1173,19 @@
         }
 
         function collectCategorySpecificData(cat, rawPrice, rawDesc) {
-            let finalPrice = rawPrice || 'Contact';
+            let formattedRate = formatRupeePrice(rawPrice || 'Contact');
+            let finalPrice = formattedRate;
             let finalDesc = rawDesc || 'Available in Manjeri.';
 
             if (cat === 'vehicles' || cat === 'olx') {
-                const brand = (document.getElementById('dynVehBrand')?.value || '').trim();
-                const model = (document.getElementById('dynVehModel')?.value || '').trim();
+                const brand = (document.getElementById('dynBrandSelect')?.value || '').trim();
+                const selectedModel = (document.getElementById('dynModelSelect')?.value || '').trim();
+                const customModel = (document.getElementById('dynCustomModelInput')?.value || '').trim();
+                const model = customModel || (selectedModel && selectedModel !== 'Other' ? selectedModel : '');
                 const year = (document.getElementById('dynVehYear')?.value || '').trim();
                 const fuel = (document.getElementById('dynVehFuel')?.value || '').trim();
                 const km = (document.getElementById('dynVehKm')?.value || '').trim();
-                const infoParts = [brand, model, year ? `Year/Age: ${year}` : '', fuel, km ? `${km} km` : ''].filter(Boolean);
+                const infoParts = [brand, model, year ? `Age/Year: ${year}` : '', fuel, km ? `${km}` : ''].filter(Boolean);
                 if (infoParts.length) {
                     finalDesc = `${infoParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
                 }
@@ -1091,7 +1194,7 @@
                 const customQty = (document.getElementById('dynCustomQty')?.value || '').trim();
                 const unitText = customQty || unitSel;
                 if (unitText && rawPrice) {
-                    finalPrice = `${rawPrice} / ${unitText}`;
+                    finalPrice = `${formattedRate} / ${unitText}`;
                 }
             } else if (cat === 'matrimonial') {
                 const age = (document.getElementById('dynMatAge')?.value || '').trim();
@@ -1389,9 +1492,36 @@
             }).join('');
         }
 
+        function toggleMaveliSpeech() {
+            maveliSpeechEnabled = !maveliSpeechEnabled;
+            const btn = document.getElementById('maveliVoiceToggleBtn');
+            if (btn) {
+                btn.innerText = maveliSpeechEnabled ? "🔊 Voice ON" : "🔇 Voice OFF";
+                btn.className = maveliSpeechEnabled
+                    ? "px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-900"
+                    : "px-2 py-0.5 rounded-lg text-[10px] font-bold bg-gray-200 text-gray-600";
+            }
+            if (!maveliSpeechEnabled && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakMaveliText(htmlOrText) {
+            if (!maveliSpeechEnabled || !('speechSynthesis' in window)) return;
+            const plain = String(htmlOrText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!plain) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(plain);
+                utter.lang = maveliLang === 'ml' ? 'ml-IN' : 'en-IN';
+                utter.rate = 0.98;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
         function setMaveliLang(lang) {
             maveliLang = lang;
-            ['ml', 'hi', 'en'].forEach(l => {
+            ['ml', 'en'].forEach(l => {
                 const btn = document.getElementById('maveliLang-' + l);
                 if (btn) {
                     btn.className = (l === lang)
@@ -1404,9 +1534,6 @@
             if (lang === 'ml') {
                 if (welcome) welcome.innerHTML = "നമസ്കാരം! 🙏 ഞാൻ <b>മാവേലി AI</b> ആണ്. ബിരിയാണി, റൂം, ഓട്ടോ, ഫർണിച്ചർ, റീൽസ് അല്ലെങ്കിൽ ഏത് കടയെക്കുറിച്ചും ചോദിക്കാം!";
                 if (input) input.placeholder = "മലയാളത്തിൽ ചോദിക്കൂ...";
-            } else if (lang === 'hi') {
-                if (welcome) welcome.innerHTML = "नमस्कार! 🙏 मैं <b>मावेली AI</b> हूँ। आप मुझसे बिरयानी, रूम, ऑटो, फर्नीचर, रील्स या किसी भी दुकान के बारे में सीधे पूछ सकते हैं!";
-                if (input) input.placeholder = "हिंदी में पूछें...";
             } else {
                 if (welcome) welcome.innerHTML = "Namaskaram! 🙏 I am <b>Maveli AI</b>. Ask me about Biryani, Rooms, Auto, Furniture, Reels, or any local shop in Manjeri!";
                 if (input) input.placeholder = "Ask Maveli AI...";
@@ -1420,13 +1547,13 @@
             }
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             const recognition = new SpeechRecognition();
-            recognition.lang = maveliLang === 'ml' ? 'ml-IN' : (maveliLang === 'hi' ? 'hi-IN' : 'en-IN');
+            recognition.lang = maveliLang === 'ml' ? 'ml-IN' : 'en-IN';
             recognition.interimResults = false;
             recognition.maxAlternatives = 1;
 
             const input = document.getElementById('aiUserInput');
             recognition.onstart = function() {
-                if (input) input.placeholder = maveliLang === 'ml' ? "സംസാരിക്കൂ..." : (maveliLang === 'hi' ? "बोलिए..." : "Listening...");
+                if (input) input.placeholder = maveliLang === 'ml' ? "സംസാരിക്കൂ..." : "Listening...";
             };
             recognition.onresult = function(event) {
                 const spoken = event.results[0][0].transcript;
@@ -1442,12 +1569,12 @@
         }
 
         function buildMaveliReply(q) {
-            const isReel = q.includes('reel') || q.includes('video') || q.includes('വീഡിയോ') || q.includes('റീൽ') || q.includes('वीडियो') || q.includes('रील');
-            const isFood = q.includes('biryani') || q.includes('biriyani') || q.includes('food') || q.includes('ബിരിയാണി') || q.includes('ഭക്ഷണം') || q.includes('बिरयानी');
-            const isRoom = q.includes('room') || q.includes('rent') || q.includes('house') || q.includes('റൂം') || q.includes('വീട്') || q.includes('रूम');
-            const isAuto = q.includes('auto') || q.includes('taxi') || q.includes('bus') || q.includes('ഓട്ടോ') || q.includes('ബസ്') || q.includes('ऑटो');
-            const isFurn = q.includes('furniture') || q.includes('sofa') || q.includes('cot') || q.includes('ഫർണിച്ചർ') || q.includes('फर्नीचर');
-            const isEmer = q.includes('ambulance') || q.includes('emergency') || q.includes('hospital') || q.includes('ആംബുലൻസ്') || q.includes('एम्बुलेंस');
+            const isReel = q.includes('reel') || q.includes('video') || q.includes('വീഡിയോ') || q.includes('റീൽ');
+            const isFood = q.includes('biryani') || q.includes('biriyani') || q.includes('food') || q.includes('ബിരിയാണി') || q.includes('ഭക്ഷണം');
+            const isRoom = q.includes('room') || q.includes('rent') || q.includes('house') || q.includes('റൂം') || q.includes('വീട്');
+            const isAuto = q.includes('auto') || q.includes('taxi') || q.includes('bus') || q.includes('ഓട്ടോ') || q.includes('ബസ്');
+            const isFurn = q.includes('furniture') || q.includes('sofa') || q.includes('cot') || q.includes('ഫർണിച്ചർ');
+            const isEmer = q.includes('ambulance') || q.includes('emergency') || q.includes('hospital') || q.includes('ആംബുലൻസ്');
 
             if (maveliLang === 'ml') {
                 if (isReel) return "🎬 <b>മഞ്ചേരി ലോക്കൽ റീൽസ്:</b> താഴെ മെനുവിലെ <b>Reels</b> ബട്ടൺ അമർത്തുക—ക്യാമറയിൽ നിന്നോ ഗാലറിയിൽ നിന്നോ 30 സെക്കൻഡ് വരെയുള്ള വീഡിയോ കാണാം!";
@@ -1457,16 +1584,6 @@
                 if (isFurn) return "🛋️ <b>ഫർണിച്ചർ:</b> നിലമ്പൂർ തേക്ക് സോഫ, കട്ടിൽ, ഡൈനിംഗ് സെറ്റുകൾ ₹12,500 മുതൽ ലഭ്യമാണ്.";
                 if (isEmer) return "🚑 <b>അടിയന്തര സഹായം:</b> ആംബുലൻസ്: <b>108</b>, പോലീസ്: <b>112</b>, മഞ്ചേരി മെഡിക്കൽ കോളേജ്: <b>0483-2766221</b>.";
                 return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. ബിരിയാണി, റൂം, ഓട്ടോ, ഫർണിച്ചർ, റീൽസ് എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
-            }
-
-            if (maveliLang === 'hi') {
-                if (isReel) return "🎬 <b>मावेली AI — लोकल रील्स:</b> नीचे बॉटम बार में <b>Reels</b> दबाएं—कैमरा या गैलरी से 30 सेकंड तक का वीडियो देखें या अपलोड करें!";
-                if (isFood) return "🍗 <b>मंजेरी खाना और बिरयानी:</b> थलश्शेरी दम चिकन बिरयानी (₹150), मालाबार बीफ रोस्ट और वेज साध्या/डोसा (₹80) उपलब्ध है।";
-                if (isRoom) return "🏠 <b>रूम और घर किराया:</b> मंजेरी टाउन के पास पार्किंग और पानी की सुविधा के साथ 1 और 2 BHK रूम (₹6,500/माह)।";
-                if (isAuto) return "🛺 <b>ऑटो, टैक्सी और बस:</b> 24x7 ऑटो/टैक्सी और मंजेरी से कोझिकोड व निलंबूर के लिए बस समय उपलब्ध है।";
-                if (isFurn) return "🛋️ <b>फर्नीचर:</b> निलंबूर सागौन सोफा, कॉट और बेडरूम सेट ₹12,500 से शुरू।";
-                if (isEmer) return "🚑 <b>इमरजेंसी हेल्पलाइन:</b> एम्बुलेंस: <b>108</b>, पुलिस: <b>112</b>, मंजेरी मेडिकल कॉलेज: <b>0483-2766221</b>।";
-                return "🙏 <b>नमस्कार!</b> मैं <b>मावेली AI</b> हूँ। आप बिरयानी, रूम, ऑटो, फर्नीचर या रील्स के बारे में सीधे पूछ सकते हैं।";
             }
 
             if (isReel) return "🎬 <b>Maveli AI — Local Reels:</b> Tap <b>Reels</b> in the bottom bar to watch or upload short videos (up to 30s) from Camera or Gallery.";
@@ -1564,7 +1681,7 @@
                 recognition.start();
             };
             recognition.onend = function() {
-                document.getElementById('searchInput').placeholder = "Search room, biryani, footwear, റൂം, ബിരിയാണി...";
+                document.getElementById('searchInput').placeholder = "Search room, biryani, used product, റൂം, ബിരിയാണി...";
             };
             recognition.start();
         }
@@ -1736,7 +1853,7 @@
             updateInterestCounter("inquiry");
             let inquiryData = {
                 title: title,
-                price: price,
+                price: formatRupeePrice(price),
                 phone: sanitizePhone(phone),
                 timestamp: new Date().toLocaleString()
             };
@@ -1744,10 +1861,11 @@
         }
 
         function shareListing(id, title, price, phone) {
-            logBookingInquiry(title, price, phone);
+            const dispPrice = formatRupeePrice(price);
+            logBookingInquiry(title, dispPrice, phone);
             let productUrl = `https://uddinr20-design.github.io/Mymanjerilocalbaazaar-/#`;
             const targetPhone = getTargetWhatsAppPhone(phone);
-            const msg = `Manjeri Local Bazaar\n${title} - ${price}\n${productUrl}`;
+            const msg = `Manjeri Local Bazaar\n${title} - ${dispPrice}\n${productUrl}`;
             window.open(buildWhatsAppUrl(targetPhone, msg), '_blank');
         }
 
@@ -1789,25 +1907,27 @@
             if(currentLang === 'ml') {
                 langBtn.innerText = "English";
                 t.innerHTML = `നാട്ടുചന്ത <span class="text-emerald-200 font-normal text-[10px]">/ LocalBaazaar</span>`;
-                s.innerText = "മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട്";
+                s.innerText = selectedLocation === 'all' ? "കേരളം മുഴുവൻ (മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട്)" : `${selectedLocation} • മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട്`;
                 f.innerText = "🌟 ഓട്ടോ-സ്ലൈഡിംഗ് ഫീച്ചേർഡ് ബാനറുകൾ";
-                infoTitle.innerText = "ℹ️ വിവരങ്ങളും നിബന്ധനകളും";
+                infoTitle.innerText = "ℹ️ വിവരങ്ങളും നിബന്ധനകളും / Info & Disclaimer";
                 infoDesc.innerHTML = `
-                    <p><strong>മഞ്ചേരി ലോക്കൽ ബസാർ (നാട്ടുചന്ത)</strong> എന്നത് മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട് മേഖലകളിലെ വ്യാപാരികളെയും ഉപഭോക്താക്കളെയും ബന്ധിപ്പിക്കുന്ന 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ്.</p>
-                    <p><strong>നിരാകരണം:</strong> എല്ലാ പരസ്യങ്ങളും വിലവിവരങ്ങളും അതത് കടയുടമകൾ നേരിട്ട് നൽകുന്നതാണ്. ഇടപാടുകൾ നടത്തുമ്പോൾ ഉൽപ്പന്നത്തിന്റെ ഗുണനിലവാരം ഉറപ്പുവരുത്തുക.</p>`;
-                supportTitle.innerHTML = `<span>❤️</span> മഞ്ചേരി ലോക്കൽ ബസാറിനെ സഹായിക്കൂ (സന്തോഷത്തോടെയുള്ള സഹായം)`;
-                supportDesc.innerText = "ഇത് മഞ്ചേരിയുടെ സ്വന്തം 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ്. ഈ ബസാർ വഴി നിങ്ങൾക്ക് പ്രയോജനം ലഭിച്ചിട്ടുണ്ടെങ്കിൽ, ഞങ്ങളുടെ ഈ ചെറിയ സംരംഭത്തിനും സർവർ ചെലവുകൾക്കും നിങ്ങളുടെ ഇഷ്ടപ്രകാരം സംഭാവന നൽകാം.";
+                    <p><strong>മഞ്ചേരി ലോക്കൽ ബസാർ (നാട്ടുചന്ത)</strong> മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട് മേഖലകളിലെ വ്യാപാരികളെയും ഉപഭോക്താക്കളെയും ബന്ധിപ്പിക്കുന്ന 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ്.</p>
+                    <p><strong>നിരാകരണം:</strong> എല്ലാ പരസ്യങ്ങളും വിലവിവരങ്ങളും അതത് കടയുടമകൾ നേരിട്ട് നൽകുന്നതാണ്. ഇടപാടുകൾ നടത്തുമ്പോൾ ഉൽപ്പന്നത്തിന്റെ ഗുണനിലവാരം ഉറപ്പുവരുത്തുക.</p>
+                    <p class="text-sm text-gray-600"><strong>Manjeri Local Bazaar</strong> is a 0% commission local marketplace for Manjeri, Nilambur, and Pandikkad. Please verify details before any transaction.</p>`;
+                supportTitle.innerHTML = `<span>❤️</span> മഞ്ചേരി ലോക്കൽ ബസാറിനെ സഹായിക്കൂ / Support`;
+                supportDesc.innerText = "ഇത് മഞ്ചേരിയുടെ സ്വന്തം 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ്; ഇഷ്ടമുണ്ടെങ്കിൽ ചെറിയ സഹായമായി സംഭാവന നൽകാം. / Optional contribution to support Manjeri Local Bazaar.";
             } else {
                 langBtn.innerText = "മലയാളം";
                 t.innerHTML = `LocalBaazaar <span class="text-emerald-200 font-normal text-[10px]">/ നാട്ടുചന്ത</span>`;
-                s.innerText = "Manjeri, Nilambur, Pandikkad";
+                s.innerText = selectedLocation === 'all' ? "All Kerala • Manjeri, Nilambur, Pandikkad" : `${selectedLocation} • Manjeri, Nilambur, Pandikkad`;
                 f.innerText = "🌟 Auto-Sliding Featured Banners";
-                infoTitle.innerText = "ℹ️ Info & Disclaimer";
+                infoTitle.innerText = "ℹ️ Info & Disclaimer / വിവരങ്ങളും നിബന്ധനകളും";
                 infoDesc.innerHTML = `
-                    <p><strong>Manjeri Local Bazaar (നാട്ടുചന്ത)</strong> is a 0% commission direct peer-to-peer trading and information platform connecting buyers and sellers across Manjeri, Nilambur, and Pandikkad.</p>
-                    <p><strong>Disclaimer:</strong> All ads, prices, timings, and services are posted directly by local vendors or administrators. Please verify product quality and vendor authenticity before making any financial transactions.</p>`;
-                supportTitle.innerHTML = `<span>❤️</span> Support Manjeri Local Bazaar (खुशी से सहयोग)`;
-                supportDesc.innerText = "यह मंजीरी का अपना 0% कमीशन प्लेटफॉर्म है। अगर आपको इस बाज़ार से फायदा हुआ है और आप हमारे इस छोटे से परिवार और सर्वर खर्च में मदद करना चाहते हैं, तो आप अपनी मर्जी से जितना चाहें योगदान दे सकते हैं।";
+                    <p><strong>Manjeri Local Bazaar (മഞ്ചേരി ലോക്കൽ ബസാർ / നാട്ടുചന്ത)</strong> is a 0% commission direct peer-to-peer trading and information platform connecting buyers and sellers across Manjeri, Nilambur, and Pandikkad.</p>
+                    <p><strong>Disclaimer:</strong> All ads, prices, timings, and services are posted directly by local vendors or administrators. Please verify product quality and vendor authenticity before making any financial transactions.</p>
+                    <p class="text-emerald-900 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100">മഞ്ചേരി, നിലമ്പൂർ, പാണ്ടിക്കാട് മേഖലകളിലെ വ്യാപാരികളെയും ഉപഭോക്താക്കളെയും ബന്ധിപ്പിക്കുന്ന 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ് <strong>മഞ്ചേരി ലോക്കൽ ബസാർ</strong>. ഇടപാടുകൾ നടത്തുന്നതിന് മുൻപ് ഗുണനിലവാരം ഉറപ്പുവരുത്തുക.</p>`;
+                supportTitle.innerHTML = `<span>❤️</span> Support Manjeri Local Bazaar / സഹായിക്കൂ`;
+                supportDesc.innerText = "This is Manjeri's own 0% commission local platform. If you find it useful, you may optionally contribute as you wish. / ഇത് മഞ്ചേരിയുടെ സ്വന്തം 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ്; ഇഷ്ടമുണ്ടെങ്കിൽ ചെറിയ സഹായമായി സംഭാവന നൽകാം.";
             }
         }
 
@@ -1888,6 +2008,10 @@
         function closeSosModal() { document.getElementById('sosModal').classList.add('hidden'); }
         function openPostAdModal() {
             document.getElementById('userAdPhone').value = adminAlertPhone || "";
+            const locSel = document.getElementById('userAdLocation');
+            if (locSel && selectedLocation && selectedLocation !== 'all') {
+                locSel.value = selectedLocation;
+            }
             document.getElementById('postAdModal').classList.remove('hidden');
             renderCategoryDropdowns();
             renderCategorySpecificFields();
@@ -1909,7 +2033,10 @@
         }
         function closeAdminApprovalModal() { document.getElementById('adminApprovalModal').classList.add('hidden'); }
         function openAiAssistant() { document.getElementById('aiAssistantModal').classList.remove('hidden'); }
-        function closeAiAssistant() { document.getElementById('aiAssistantModal').classList.add('hidden'); }
+        function closeAiAssistant() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('aiAssistantModal').classList.add('hidden');
+        }
 
         function saveAdminUpi() {
             let newUpi = document.getElementById('adminUpiInput').value.trim();
@@ -1945,12 +2072,11 @@
                 );
 
                 if (hasLocalMatch && !q.includes('reel') && !q.includes('video')) {
+                    const dispPrice = formatRupeePrice(hasLocalMatch.price);
                     if (maveliLang === 'ml') {
-                        reply = `✅ <b>കണ്ടെത്തി:</b> ${hasLocalMatch.title}<br>💰 വില: <b>${hasLocalMatch.price}</b><br>📝 ${hasLocalMatch.desc}`;
-                    } else if (maveliLang === 'hi') {
-                        reply = `✅ <b>मिला:</b> ${hasLocalMatch.title}<br>💰 रेट: <b>${hasLocalMatch.price}</b><br>📝 ${hasLocalMatch.desc}`;
+                        reply = `✅ <b>കണ്ടെത്തി:</b> ${hasLocalMatch.title}<br>💰 വില: <b>${dispPrice}</b><br>📝 ${hasLocalMatch.desc}`;
                     } else {
-                        reply = `✅ <b>Found:</b> ${hasLocalMatch.title}<br>💰 Rate: <b>${hasLocalMatch.price}</b><br>📝 ${hasLocalMatch.desc}`;
+                        reply = `✅ <b>Found:</b> ${hasLocalMatch.title}<br>💰 Rate: <b>${dispPrice}</b><br>📝 ${hasLocalMatch.desc}`;
                     }
                 } else {
                     reply = buildMaveliReply(q);
@@ -1958,6 +2084,7 @@
 
                 box.innerHTML += `<div class="bg-emerald-100 text-emerald-900 p-2 rounded-xl">${reply}</div>`;
                 box.scrollTop = box.scrollHeight;
+                speakMaveliText(reply);
             }, 250);
         }
 
@@ -2044,16 +2171,36 @@
             select.innerHTML = categories.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
         }
 
+        function editCategoryName(index) {
+            const cat = categories[index];
+            if (!cat) return;
+            const updatedName = prompt("Edit Category Name:", cat.name);
+            if (updatedName && updatedName.trim()) {
+                const updatedIcon = prompt("Edit Emoji Icon:", cat.icon || "📁");
+                categories[index] = {
+                    ...cat,
+                    name: updatedName.trim(),
+                    icon: (updatedIcon && updatedIcon.trim()) ? updatedIcon.trim() : (cat.icon || "📁")
+                };
+                saveCategoryOrderNow(false);
+                renderCategoriesBar();
+                renderCategoryDropdowns();
+                renderAdminCategoriesList();
+                renderListings(activeCategory, document.getElementById('searchInput')?.value || '');
+            }
+        }
+
         function renderAdminCategoriesList() {
             let list = document.getElementById('adminCategoriesList');
             if(!list) return;
             list.innerHTML = categories.map((c, index) => `
-                <div class="flex justify-between items-center bg-white p-2 rounded border">
-                    <span>${c.icon} <b>${c.name}</b></span>
-                    <div class="flex items-center gap-1">
-                        ${index > 0 ? `<button onclick="moveCategory(${index}, -1)" class="bg-gray-200 px-2 py-0.5 rounded font-bold text-[10px]">⬆️</button>` : ''}
-                        ${index < categories.length - 1 ? `<button onclick="moveCategory(${index}, 1)" class="bg-gray-200 px-2 py-0.5 rounded font-bold text-[10px]">⬇️</button>` : ''}
-                        ${c.id !== 'all' ? `<button onclick="adminDeleteCategory('${c.id}')" class="bg-red-100 text-red-600 px-2 py-0.5 rounded font-bold text-[10px]">Delete</button>` : ''}
+                <div class="flex justify-between items-center bg-white p-2 rounded border gap-1">
+                    <span class="truncate"><b>${c.icon} ${c.name}</b></span>
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button onclick="editCategoryName(${index})" class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold text-[10px]">✏️ Edit</button>
+                        ${index > 0 ? `<button onclick="moveCategory(${index}, -1)" class="bg-gray-200 px-1.5 py-0.5 rounded font-bold text-[10px]">⬆️</button>` : ''}
+                        ${index < categories.length - 1 ? `<button onclick="moveCategory(${index}, 1)" class="bg-gray-200 px-1.5 py-0.5 rounded font-bold text-[10px]">⬇️</button>` : ''}
+                        ${c.id !== 'all' ? `<button onclick="adminDeleteCategory('${c.id}')" class="bg-red-100 text-red-600 px-2 py-0.5 rounded font-bold text-[10px]">Del</button>` : ''}
                     </div>
                 </div>
             `).join('');
@@ -2109,6 +2256,10 @@
 
         function initFirebaseSync() {
             initVisitCounter();
+            const locSel = document.getElementById('locationFilterSelect');
+            if (locSel) locSel.value = selectedLocation;
+            handleLocationChange(selectedLocation);
+
             let upiEl = document.getElementById('displayUpiId');
             if (upiEl) upiEl.innerText = globalUpiId;
 
@@ -2129,6 +2280,7 @@
                             return {
                                 id: key,
                                 category: row.category || 'others',
+                                location: row.location || 'Manjeri',
                                 title: row.title || 'Local Listing',
                                 desc: row.desc || '',
                                 phone: row.phone || '',
@@ -2213,7 +2365,7 @@
             db.ref('settings/categoriesOrder').on('value', (snapshot) => {
                 const remoteOrder = snapshot.val();
                 if (Array.isArray(remoteOrder) && remoteOrder.length >= 2) {
-                    categories = remoteOrder;
+                    categories = normalizeCategoriesList(remoteOrder);
                     try {
                         localStorage.setItem('manjeri_categories_v6', JSON.stringify(categories));
                     } catch (e) {}
@@ -2252,15 +2404,52 @@
             });
         }
 
+        function hideDefaultBanner(title) {
+            if (!isAdminLoggedIn) return;
+            if (confirm(`Remove default demo banner "${title}"?`)) {
+                if (!hiddenDefaultBannerTitles.includes(title)) {
+                    hiddenDefaultBannerTitles.push(title);
+                    localStorage.setItem('mlb_hidden_default_banners', JSON.stringify(hiddenDefaultBannerTitles));
+                }
+                loadPosters();
+            }
+        }
+
+        function restoreDefaultBanners() {
+            hiddenDefaultBannerTitles = [];
+            localStorage.setItem('mlb_hidden_default_banners', '[]');
+            loadPosters();
+        }
+
         function loadPosters() {
             let container = document.getElementById('featuredShopsContainer');
             if(!container) return;
+            const restoreBtn = document.getElementById('restoreDefaultBannersBtn');
+            if (restoreBtn) {
+                if (isAdminLoggedIn && hiddenDefaultBannerTitles.length > 0) restoreBtn.classList.remove('hidden');
+                else restoreBtn.classList.add('hidden');
+            }
+
             db.ref('posters').on('value', (snapshot) => {
                 let data = snapshot.val();
-                let postersToDisplay = data ? [...Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse(), ...defaultPosters] : defaultPosters;
+                let activeDefaults = defaultPosters.filter(dp => !hiddenDefaultBannerTitles.includes(dp.title));
+                let postersToDisplay = data ? [...Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse(), ...activeDefaults] : activeDefaults;
                 container.innerHTML = '';
+
+                if (!postersToDisplay.length) {
+                    container.innerHTML = `<div class="w-full bg-white border rounded-2xl p-3 text-xs text-gray-500">No featured banners active. Add from Admin or restore defaults.</div>`;
+                    return;
+                }
+
                 postersToDisplay.forEach((p) => {
-                    let delBtn = (isAdminLoggedIn && p.id) ? `<button onclick="deletePoster('${p.id}')" class="absolute top-2 right-2 bg-red-600 text-white text-[10px] px-2 py-1 rounded-lg font-bold shadow z-10">🗑️ Delete</button>` : '';
+                    let delBtn = '';
+                    if (isAdminLoggedIn) {
+                        if (p.id) {
+                            delBtn = `<button onclick="deletePoster('${p.id}')" class="absolute top-2 right-2 bg-red-600 text-white text-[10px] px-2 py-1 rounded-lg font-bold shadow z-10">🗑️ Delete</button>`;
+                        } else if (p.isDefault) {
+                            delBtn = `<button onclick="hideDefaultBanner('${String(p.title || '').replace(/'/g, "\\'")}')" class="absolute top-2 right-2 bg-red-600 text-white text-[10px] px-2 py-1 rounded-lg font-bold shadow z-10">🗑️ Delete</button>`;
+                        }
+                    }
                     const targetPhone = getTargetWhatsAppPhone(p.phone);
                     const msg = `Manjeri Local Bazaar\nHello regarding banner: ${p.title}`;
                     const waHref = buildWhatsAppUrl(targetPhone, msg);
@@ -2268,15 +2457,15 @@
                     container.innerHTML += `
                         <div class="relative min-w-[270px] max-w-[270px] h-44 rounded-2xl overflow-hidden shadow-md flex-shrink-0 bg-gray-900 group">
                             ${delBtn}
-                            <img src="${p.img}" onclick="openImageViewer('${p.img}')" class="w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105" alt="Banner">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-3 text-white">
+                            <img src="${p.img}" onclick="openImageViewer('${p.img}')" class="w-full h-full object-contain bg-gray-900 cursor-pointer transition-transform duration-300 group-hover:scale-105" alt="Banner">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-3 text-white pointer-events-none">
                                 <div class="flex justify-between items-center">
                                     <span class="text-[9px] bg-emerald-600 px-2 py-0.5 rounded font-bold uppercase">${p.badge || 'FEATURED'}</span>
                                     <span class="text-[10px] text-emerald-200 font-semibold">${p.phone ? '📞 ' + p.phone : 'Manjeri Bazaar'}</span>
                                 </div>
                                 <h3 class="font-bold text-sm mt-1 truncate">${p.title}</h3>
                                 <p class="text-[10px] text-gray-200 line-clamp-1">${p.desc}</p>
-                                <div class="mt-2 flex justify-end">
+                                <div class="mt-2 flex justify-end pointer-events-auto">
                                     <a href="${waHref}" target="_blank" onclick="logBookingInquiry('${p.title}', 'Banner', '${p.phone || ''}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-3 py-1 rounded-lg font-bold shadow">💬 WhatsApp Chat</a>
                                 </div>
                             </div>
@@ -2328,6 +2517,7 @@
 
         function submitUserAd() {
             let cat = document.getElementById('userAdCat').value;
+            let loc = document.getElementById('userAdLocation')?.value || 'Manjeri';
             let title = document.getElementById('userAdTitle').value.trim();
             let rawPrice = document.getElementById('userAdPrice').value.trim();
             let rawDesc = document.getElementById('userAdDesc').value.trim();
@@ -2339,6 +2529,7 @@
 
             const adPayload = {
                 category: cat,
+                location: loc,
                 title,
                 desc: finalDesc,
                 phone,
@@ -2348,7 +2539,7 @@
                 likes: 0
             };
 
-            const waUrl = buildWhatsAppApprovalUrl(`Ad (${cat})`, title, `${finalPrice}${phone ? ` | Phone: ${phone}` : ""}`, phone);
+            const waUrl = buildWhatsAppApprovalUrl(`Ad (${cat})`, title, `${finalPrice} (${loc})${phone ? ` | Phone: ${phone}` : ""}`, phone);
             updateInterestCounter("post_ad");
 
             db.ref('pending_ads').push(adPayload).then(() => {
@@ -2387,14 +2578,14 @@
                     <div class="flex items-center gap-2">
                         <img src="${item.images ? item.images[0] : ''}" class="w-12 h-12 rounded object-contain bg-gray-100 border">
                         <div>
-                            <h4 class="font-bold text-gray-900">${item.title} (${item.price})</h4>
-                            <span class="text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded uppercase font-bold">${item.category}</span>
+                            <h4 class="font-bold text-gray-900">${item.title} (${formatRupeePrice(item.price)})</h4>
+                            <span class="text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded uppercase font-bold">${item.category} • ${item.location || 'Manjeri'}</span>
                         </div>
                     </div>
                     <p class="text-[11px] text-gray-600">${item.desc}</p>
                     <div class="flex gap-1.5 pt-1">
                         <button onclick="approveAd('${item.id}')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg font-bold">✅ Approve</button>
-                        <button onclick="notifyAdminOnWhatsApp('Ad (${item.category})', '${item.title.replace(/'/g, "\\'")}', '${item.price}${item.phone ? ' | Phone: ' + item.phone : ''}', '${item.phone || ''}')" class="bg-green-100 text-green-800 px-2.5 py-1.5 rounded-lg font-bold">📲 WA</button>
+                        <button onclick="notifyAdminOnWhatsApp('Ad (${item.category})', '${item.title.replace(/'/g, "\\'")}', '${formatRupeePrice(item.price)}${item.phone ? ' | Phone: ' + item.phone : ''}', '${item.phone || ''}')" class="bg-green-100 text-green-800 px-2.5 py-1.5 rounded-lg font-bold">📲 WA</button>
                         <button onclick="rejectAd('${item.id}')" class="flex-1 bg-red-100 text-red-700 py-1.5 rounded-lg font-bold">❌ Reject</button>
                     </div>
                 </div>
@@ -2405,6 +2596,8 @@
             let item = cachedPending.find(p => p.id === id);
             if(!item) return;
             let { id: _, ...data } = item;
+            data.price = formatRupeePrice(data.price);
+            data.location = data.location || 'Manjeri';
             data.views = data.views || 0;
             data.likes = data.likes || 0;
             db.ref('listings').push(data).then(() => {
@@ -2483,7 +2676,7 @@
                 <div class="bg-white p-3 rounded-2xl shadow-sm border flex justify-between items-center">
                     <div class="flex items-center gap-3">
                         <img src="${item.images[0]}" class="w-12 h-12 rounded-xl object-contain bg-gray-100">
-                        <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-[11px] text-emerald-700 font-bold">${item.price}</p></div>
+                        <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-xs text-emerald-700 font-bold">${formatRupeePrice(item.price)}</p></div>
                     </div>
                     <button onclick="toggleWishlist('${item.id}')" class="text-red-500 text-xs font-bold px-2 py-1 bg-red-50 rounded-lg">Remove</button>
                 </div>
@@ -2494,16 +2687,17 @@
             let container = document.getElementById('cartContainer');
             if(!container) return;
             container.innerHTML = cart.length === 0 ? `<p class="text-xs text-gray-500 text-center py-6">Cart is empty 🛒</p>` : cart.map(item => {
+                const dispPrice = formatRupeePrice(item.price);
                 const targetPhone = getTargetWhatsAppPhone(item.phone);
-                const msg = `Manjeri Local Bazaar\nOrder Inquiry: ${item.title} (${item.price})`;
+                const msg = `Manjeri Local Bazaar\nOrder Inquiry: ${item.title} (${dispPrice})`;
                 const waHref = buildWhatsAppUrl(targetPhone, msg);
                 return `
                     <div class="bg-white p-3 rounded-2xl shadow-sm border flex justify-between items-center">
                         <div class="flex items-center gap-3">
                             <img src="${item.images[0]}" class="w-12 h-12 rounded-xl object-contain bg-gray-100">
-                            <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-[11px] text-emerald-700 font-bold">${item.price}</p></div>
+                            <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-xs text-emerald-700 font-bold">${dispPrice}</p></div>
                         </div>
-                        <a href="${waHref}" target="_blank" onclick="logBookingInquiry('${item.title}', '${item.price}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-[10px] px-3 py-1.5 rounded-xl font-bold">WhatsApp</a>
+                        <a href="${waHref}" target="_blank" onclick="logBookingInquiry('${item.title}', '${dispPrice}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-[10px] px-3 py-1.5 rounded-xl font-bold">WhatsApp</a>
                     </div>
                 `;
             }).join('');
@@ -2531,16 +2725,25 @@
                 let matchesCat = (cat === 'all' || item.category === cat || (mappedCat && item.category === mappedCat));
                 let titleStr = String(item.title || '').toLowerCase();
                 let descStr = String(item.desc || '').toLowerCase();
+                let itemLoc = String(item.location || 'Manjeri').toLowerCase();
+                let matchesLoc = (selectedLocation === 'all' || itemLoc === selectedLocation.toLowerCase() || itemLoc === 'all kerala' || titleStr.includes(selectedLocation.toLowerCase()) || descStr.includes(selectedLocation.toLowerCase()));
                 let matchesSearch = !queryLower || titleStr.includes(queryLower) || descStr.includes(queryLower) || (mappedCat && item.category === mappedCat);
-                return matchesCat && matchesSearch;
+                return matchesCat && matchesLoc && matchesSearch;
             });
+
+            if (!filtered.length && selectedLocation !== 'all' && !queryLower) {
+                filtered = sourceList.filter(item => item && (cat === 'all' || item.category === cat));
+            }
 
             if (!filtered.length && cat === 'all' && !queryLower) {
                 filtered = [...defaultListings];
             }
 
+            const catObj = categories.find(c => c.id === cat);
+            const catLabel = catObj ? catObj.name : cat;
+
             if (heading) {
-                heading.innerHTML = `📋 Listings: <span class="text-emerald-700 uppercase font-bold">${cat}</span> (${filtered.length})`;
+                heading.innerHTML = `📋 Listings: <span class="text-emerald-700 uppercase font-bold">${catLabel}</span> (${filtered.length})`;
             }
 
             if(filtered.length === 0) {
@@ -2571,9 +2774,12 @@
                 let isLiked = likedIds.includes(`listings_${item.id}`);
                 let viewsCount = item.views || 0;
                 let likesCount = item.likes || 0;
+                const dispPrice = formatRupeePrice(item.price);
+                const itemCatObj = categories.find(c => c.id === item.category);
+                const dispCatName = itemCatObj ? itemCatObj.name : item.category;
                 let adminDelBtn = isAdminLoggedIn ? `<button onclick="deleteListing('${item.id}')" class="bg-red-50 text-red-600 text-xs px-2 py-1 rounded-lg font-bold">🗑️</button>` : '';
                 const targetPhone = getTargetWhatsAppPhone(item.phone);
-                const msg = `Manjeri Local Bazaar\nInquiry: ${item.title} (${item.price})`;
+                const msg = `Manjeri Local Bazaar\nInquiry: ${item.title} (${dispPrice})`;
                 const waHref = buildWhatsAppUrl(targetPhone, msg);
 
                 const dotsHtml = imgList.length > 1
@@ -2586,17 +2792,17 @@
                     <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
                         <div class="relative bg-gray-900/95">
                             <div onscroll="handleCardTrackScroll(this, '${item.id}', ${imgList.length})" data-listing-id="${item.id}" data-total="${imgList.length}" data-active-idx="0" class="ad-card-slider-track flex overflow-x-auto snap-x snap-mandatory hide-scrollbar scroll-smooth">
-                                ${imgList.map((i, idx) => `<img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${idx});" class="w-full h-64 object-contain bg-gray-900 flex-shrink-0 snap-center cursor-pointer" title="Tap to view all photos full screen">`).join('')}
+                                ${imgList.map((i, idx) => `<img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${idx});" class="w-full h-72 object-contain bg-gray-900 flex-shrink-0 snap-center cursor-pointer" title="Tap to view all photos full screen">`).join('')}
                             </div>
                             <button onclick="toggleWishlist('${item.id}')" class="absolute top-2 left-2 bg-white/85 p-1.5 rounded-full text-sm z-10">${isWish ? '❤️' : '🤍'}</button>
                             <span id="card-img-badge-${item.id}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', 0);" class="cursor-pointer absolute top-2 right-2 bg-black/70 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold z-10">📷 1/${imgList.length} • Full View</span>
-                            <span class="absolute bottom-2 left-2 bg-emerald-700 text-white text-[10px] px-2.5 py-0.5 rounded-lg font-bold z-10">${item.price}</span>
+                            <span class="absolute bottom-2 left-2 bg-emerald-700 text-white text-xs px-3 py-1 rounded-xl font-bold shadow z-10">${dispPrice}</span>
                             ${dotsHtml}
                         </div>
                         <div class="p-3.5 space-y-2">
                             <div class="flex justify-between items-start gap-2">
                                 <h4 class="font-bold text-sm text-gray-800">${item.title}</h4>
-                                <span class="text-[9px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-bold uppercase flex-shrink-0">${item.category}</span>
+                                <span class="text-[9px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-bold uppercase flex-shrink-0">${dispCatName}</span>
                             </div>
                             <p class="text-xs text-gray-600">${item.desc}</p>
                             <div class="flex justify-between items-center text-[11px] text-gray-600 pt-1">
@@ -2606,12 +2812,12 @@
                                 </button>
                             </div>
                             <div class="flex justify-between items-center pt-2 border-t">
-                                <span class="text-[11px] text-gray-500 font-medium">${item.phone ? '📞 ' + item.phone : 'Manjeri Bazaar'}</span>
+                                <span class="text-[11px] text-gray-500 font-medium">${item.phone ? '📞 ' + item.phone : (item.location || 'Manjeri Bazaar')}</span>
                                 <div class="flex gap-1.5 items-center">
                                     ${adminDelBtn}
-                                    <button onclick="shareListing('${item.id}', '${String(item.title || '').replace(/'/g, "\\'")}', '${String(item.price || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="text-blue-600 text-xs px-2 py-1 font-bold">Share</button>
+                                    <button onclick="shareListing('${item.id}', '${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="text-blue-600 text-xs px-2 py-1 font-bold">Share</button>
                                     <button onclick="addToCart('${item.id}')" class="bg-amber-600 text-white text-xs px-2.5 py-1.5 rounded-xl font-bold">Cart</button>
-                                    <a href="${waHref}" target="_blank" onclick="recordViewOnce('listings', '${item.id}'); logBookingInquiry('${String(item.title || '').replace(/'/g, "\\'")}', '${String(item.price || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold">WhatsApp</a>
+                                    <a href="${waHref}" target="_blank" onclick="recordViewOnce('listings', '${item.id}'); logBookingInquiry('${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold">WhatsApp</a>
                                 </div>
                             </div>
                         </div>
@@ -2649,4 +2855,3 @@
     </script>
 </body>
 </html>
-
