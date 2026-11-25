@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif' font-size=%2722%27 font-weight=%27bold' fill=%27%23ffffff%27 text-anchor=%27middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif%27 font-size=%2722%27 font-weight=%27bold%27 fill=%27%23ffffff%27 text-anchor=%27middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
@@ -226,7 +226,7 @@
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
                 <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search sugar, room, gold, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-2.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
             </div>
-            <button type="button" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2.5 rounded-xl flex items-center justify-center gap-1 shadow-md text-xs font-bold flex-shrink-0">
+            <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3.5 py-2.5 rounded-xl flex items-center justify-center gap-1 shadow-md text-xs font-bold flex-shrink-0 cursor-pointer">
                 <span>➕</span> <span>Post Ad</span>
             </button>
             <button type="button" onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md text-base flex-shrink-0">
@@ -736,7 +736,6 @@
                 <button type="button" onclick="closePostAdModal()" class="text-gray-400 font-bold">✕</button>
             </div>
 
-            <!-- 1. Photo First (Fastest like Used Product) -->
             <div>
                 <div class="grid grid-cols-2 gap-2">
                     <label class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-xl text-center font-bold cursor-pointer flex items-center justify-center gap-1 hover:bg-emerald-100">
@@ -755,7 +754,6 @@
                 </div>
             </div>
 
-            <!-- 2. Name & Rate / WhatsApp -->
             <div>
                 <label class="font-semibold text-gray-600" id="adTitleLabel">Item / Ad Title:</label>
                 <input type="text" id="userAdTitle" placeholder="e.g. Tomato / Sofa / Room / Phone" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
@@ -777,7 +775,6 @@
                 <textarea id="userAdDesc" placeholder="Write quick details..." class="w-full p-2 border rounded-xl mt-1 h-14 bg-white text-gray-900"></textarea>
             </div>
 
-            <!-- 3. Category Selection (Adapts Optional Helper Box Below) -->
             <div>
                 <label class="font-semibold text-gray-600">Category:</label>
                 <select id="userAdCat" onchange="renderCategorySpecificFields()" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900"></select>
@@ -785,7 +782,6 @@
 
             <div id="categorySpecificFieldsBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 space-y-2"></div>
 
-            <!-- 4. Optional Extra Settings (Collapsed by Default so Form Stays Light) -->
             <button type="button" onclick="toggleExtraPostOptions()" id="toggleExtraOptionsBtn" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-1.5 rounded-xl font-bold text-[11px]">
                 + More Options (District, Old Rate, Map, 15s Video)
             </button>
@@ -2048,19 +2044,21 @@
         }
 
         function renderCategorySpecificFields() {
-            const cat = document.getElementById('userAdCat').value;
+            const catEl = document.getElementById('userAdCat');
+            const cat = catEl ? catEl.value : 'all';
             const box = document.getElementById('categorySpecificFieldsBox');
             const priceWrapper = document.getElementById('adPriceFieldWrapper');
             const priceLabel = document.getElementById('adPriceLabel');
             const titleLabel = document.getElementById('adTitleLabel');
 
-            priceWrapper.classList.remove('hidden');
-            priceLabel.innerText = "Offer Price / Rate (₹):";
-            titleLabel.innerText = "Item / Ad Title:";
+            if (priceWrapper) priceWrapper.classList.remove('hidden');
+            if (priceLabel) priceLabel.innerText = "Rate / Price (₹):";
+            if (titleLabel) titleLabel.innerText = "Item / Ad Title:";
+            if (!box) return;
 
             if (cat === 'shop') {
-                titleLabel.innerText = "Shop / Store Name:";
-                priceLabel.innerText = "Offer / Tagline (Optional):";
+                if (titleLabel) titleLabel.innerText = "Shop / Store Name:";
+                if (priceLabel) priceLabel.innerText = "Offer / Tagline (Optional):";
                 if (!draftShopProducts.length) {
                     draftShopProducts = [{ name: '', unit: 'Piece', rate: '', sold: false, img: '', videoUrl: '' }];
                 }
@@ -2073,7 +2071,7 @@
                 `;
                 renderDraftShopProductsList();
             } else if (cat === 'veg' || cat === 'groceries' || cat === 'foodnonveg' || cat === 'foodveg') {
-                priceLabel.innerText = "Rate (₹):";
+                if (priceLabel) priceLabel.innerText = "Rate (₹):";
                 box.innerHTML = `
                     <p class="text-[10px] font-bold text-emerald-800">⚖️ Unit / Weight (Optional):</p>
                     <div class="grid grid-cols-2 gap-1.5">
@@ -2105,8 +2103,8 @@
                     <input type="text" id="dynCustomModelInput" placeholder="Model / Type (optional)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                 `;
             } else if (cat === 'matrimonial') {
-                titleLabel.innerText = "Profile Name / Bureau:";
-                priceWrapper.classList.add('hidden');
+                if (titleLabel) titleLabel.innerText = "Profile Name / Bureau:";
+                if (priceWrapper) priceWrapper.classList.add('hidden');
                 box.innerHTML = `
                     <p class="text-[10px] font-bold text-emerald-800">💍 Profile Info (Optional):</p>
                     <div class="grid grid-cols-2 gap-1.5">
@@ -2450,19 +2448,25 @@
                     window.URL.revokeObjectURL(vid.src);
                     const secs = Math.round(vid.duration);
                     if (secs > MAX_AD_VIDEO_SECONDS) {
-                        statusEl.textContent = `Clip "${file.name}" is ${secs}s. Max allowed per ad clip is ${MAX_AD_VIDEO_SECONDS}s.`;
-                        statusEl.className = "text-[10px] text-red-600 font-bold";
+                        if (statusEl) {
+                            statusEl.textContent = `Clip "${file.name}" is ${secs}s. Max allowed per ad clip is ${MAX_AD_VIDEO_SECONDS}s.`;
+                            statusEl.className = "text-[10px] text-red-600 font-bold";
+                        }
                     } else if (validAdVideoFiles.length < MAX_AD_VIDEOS_COUNT) {
                         validAdVideoFiles.push({ file, secs });
-                        statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} short video(s) attached (max ${MAX_AD_VIDEO_SECONDS}s each).`;
-                        statusEl.className = "text-[10px] text-emerald-700 font-bold";
+                        if (statusEl) {
+                            statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} short video(s) attached (max ${MAX_AD_VIDEO_SECONDS}s each).`;
+                            statusEl.className = "text-[10px] text-emerald-700 font-bold";
+                        }
                     }
                 };
                 vid.onerror = function () {
                     if (validAdVideoFiles.length < MAX_AD_VIDEOS_COUNT) {
                         validAdVideoFiles.push({ file, secs: 15 });
-                        statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} short video(s) attached.`;
-                        statusEl.className = "text-[10px] text-emerald-700 font-bold";
+                        if (statusEl) {
+                            statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} short video(s) attached.`;
+                            statusEl.className = "text-[10px] text-emerald-700 font-bold";
+                        }
                     }
                 };
                 vid.src = URL.createObjectURL(file);
@@ -2987,13 +2991,15 @@
         function renderUserPhotoPreviews() {
             let box = document.getElementById('userPhotoPreviewContainer');
             let countTxt = document.getElementById('userPhotoCountText');
-            box.innerHTML = selectedUserPhotos.map((img, i) => `
-                <div class="relative flex-shrink-0">
-                    <img src="${img}" class="w-16 h-16 object-cover bg-emerald-50 rounded-lg border border-emerald-400">
-                    <span class="absolute -top-1 -right-1 bg-emerald-700 text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full">${i+1}</span>
-                </div>
-            `).join('');
-            countTxt.innerText = `${selectedUserPhotos.length} / 4 photos selected`;
+            if (box) {
+                box.innerHTML = selectedUserPhotos.map((img, i) => `
+                    <div class="relative flex-shrink-0">
+                        <img src="${img}" class="w-16 h-16 object-cover bg-emerald-50 rounded-lg border border-emerald-400">
+                        <span class="absolute -top-1 -right-1 bg-emerald-700 text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full">${i+1}</span>
+                    </div>
+                `).join('');
+            }
+            if (countTxt) countTxt.innerText = `${selectedUserPhotos.length} / 4 photos`;
         }
 
         function clearUserPhotos() {
@@ -3359,24 +3365,34 @@
 
         function openSosModal() { document.getElementById('sosModal').classList.remove('hidden'); }
         function closeSosModal() { document.getElementById('sosModal').classList.add('hidden'); }
+
         function openPostAdModal() {
             draftShopProducts = [];
             validAdVideoFiles = [];
-            document.getElementById('userAdOldPrice').value = '';
-            document.getElementById('userAdMapLink').value = '';
-            document.getElementById('userAdCondition').value = 'New';
+            const modal = document.getElementById('postAdModal');
+            if (!modal) return;
+
+            const oldPriceEl = document.getElementById('userAdOldPrice');
+            const mapLinkEl = document.getElementById('userAdMapLink');
             const extraBox = document.getElementById('extraPostOptionsBox');
             const extraBtn = document.getElementById('toggleExtraOptionsBtn');
+            const vidStatus = document.getElementById('adVideoStatusText');
+            const phoneEl = document.getElementById('userAdPhone');
+            const locSel = document.getElementById('userAdLocation');
+
+            if (oldPriceEl) oldPriceEl.value = '';
+            if (mapLinkEl) mapLinkEl.value = '';
             if (extraBox) extraBox.classList.add('hidden');
             if (extraBtn) extraBtn.innerText = "+ More Options (District, Old Rate, Map, 15s Video)";
-            document.getElementById('adVideoStatusText').textContent = `0 / ${MAX_AD_VIDEOS_COUNT} short videos attached (max ${MAX_AD_VIDEO_SECONDS}s each).`;
-            document.getElementById('userAdPhone').value = adminAlertPhone || "";
-            const locSel = document.getElementById('userAdLocation');
+            if (vidStatus) vidStatus.textContent = `0 / ${MAX_AD_VIDEOS_COUNT} short videos attached (max ${MAX_AD_VIDEO_SECONDS}s each).`;
+            if (phoneEl) phoneEl.value = adminAlertPhone || "";
             if (locSel) {
                 locSel.value = (selectedLocation && selectedLocation !== 'all') ? selectedLocation : 'all';
             }
-            document.getElementById('postAdModal').classList.remove('hidden');
+
+            modal.classList.remove('hidden');
             renderCategoryDropdowns();
+
             if (activeCategory && activeCategory !== 'all') {
                 const catSel = document.getElementById('userAdCat');
                 if (catSel && Array.from(catSel.options).some(o => o.value === activeCategory)) {
@@ -3385,7 +3401,11 @@
             }
             renderCategorySpecificFields();
         }
-        function closePostAdModal() { document.getElementById('postAdModal').classList.add('hidden'); }
+
+        function closePostAdModal() {
+            const modal = document.getElementById('postAdModal');
+            if (modal) modal.classList.add('hidden');
+        }
         
         function openAdminApprovalModal() {
             if(!isAdminLoggedIn || currentUser !== SUPER_ADMIN) {
@@ -3906,7 +3926,6 @@
         async function submitUserAd() {
             let cat = document.getElementById('userAdCat').value;
             let loc = document.getElementById('userAdLocation')?.value || 'all';
-            let condition = document.getElementById('userAdCondition')?.value || 'New';
             let title = document.getElementById('userAdTitle').value.trim();
             let rawOldPrice = document.getElementById('userAdOldPrice')?.value.trim() || '';
             let rawPrice = document.getElementById('userAdPrice').value.trim();
@@ -3936,7 +3955,7 @@
             const adPayload = {
                 category: cat,
                 location: loc,
-                condition,
+                condition: 'New',
                 isSold: false,
                 oldPrice: rawOldPrice ? formatRupeePrice(rawOldPrice) : '',
                 mapLink,
