@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif%27 font-size=%2722%27 font-weight=%27bold%27 fill=%27%23ffffff%27 text-anchor=%27middle%27%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif' font-size=%2722%27 font-weight=%27bold' fill=%27%23ffffff%27 text-anchor=%27middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
@@ -91,7 +91,6 @@
     <!-- Top Header -->
     <header id="appMainHeader" class="bg-emerald-700 text-white px-3 pb-3 safe-top-header shadow-md sticky top-0 z-40 transition-colors duration-300">
         <div class="max-w-md mx-auto flex flex-col gap-2">
-            <!-- Auto Festive Strip -->
             <div id="festiveThemeBar" class="hidden bg-white/15 backdrop-blur-xs rounded-lg px-2.5 py-1 flex justify-between items-center text-[10px] font-semibold">
                 <span id="festiveThemeText">🌙 Manjeri Bazaar Special Season</span>
                 <span class="bg-amber-400 text-emerald-950 px-1.5 py-0.2 rounded font-bold">0% Fee</span>
@@ -386,7 +385,7 @@
         </div>
     </div>
 
-    <!-- Edit Listing Modal (Admin or Item Owner Only) -->
+    <!-- Edit Listing Modal -->
     <div id="editListingModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
         <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-2.5 max-h-[88vh] overflow-y-auto text-xs pb-6">
             <div class="flex justify-between items-center border-b pb-2">
@@ -535,7 +534,6 @@
                 <p id="reelDurationStatus" class="text-[11px] text-gray-600 mt-1.5">Tap "Record Camera" or "Pick from Gallery" (Max 15s).</p>
             </div>
 
-            <!-- Admin-Only Local Preview & Save Box -->
             <div id="adminLocalVideoBox" class="hidden mlb-fine-video-line bg-black p-2 space-y-2">
                 <div class="flex justify-between items-center text-white px-1">
                     <span class="text-[10px] font-bold">Manjeri Local Bazaar</span>
@@ -727,118 +725,125 @@
         </div>
     </div>
 
-    <!-- Post Ad Modal -->
+    <!-- Fast & Category-Smart Post Ad Modal -->
     <div id="postAdModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
-        <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-3 max-h-[88vh] overflow-y-auto text-xs pb-6">
+        <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-2.5 max-h-[88vh] overflow-y-auto text-xs pb-6">
             <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-bold text-emerald-800">➕ Post Ad / Shop Storefront</h3>
+                <div>
+                    <h3 class="font-bold text-emerald-800">⚡ Quick Post Ad</h3>
+                    <p class="text-[10px] text-gray-500">Photo + Name + Rate/WhatsApp — done in 20s</p>
+                </div>
                 <button type="button" onclick="closePostAdModal()" class="text-gray-400 font-bold">✕</button>
             </div>
-            <div>
-                <label class="font-semibold text-gray-600">Select Category:</label>
-                <select id="userAdCat" onchange="renderCategorySpecificFields()" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900"></select>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-                <div>
-                    <label class="font-semibold text-gray-600">District / Location:</label>
-                    <select id="userAdLocation" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-                        <option value="all" selected>All Kerala</option>
-                        <option value="Thiruvananthapuram">Thiruvananthapuram</option>
-                        <option value="Kollam">Kollam</option>
-                        <option value="Pathanamthitta">Pathanamthitta</option>
-                        <option value="Alappuzha">Alappuzha</option>
-                        <option value="Kottayam">Kottayam</option>
-                        <option value="Idukki">Idukki</option>
-                        <option value="Ernakulam">Ernakulam</option>
-                        <option value="Thrissur">Thrissur</option>
-                        <option value="Palakkad">Palakkad</option>
-                        <option value="Malappuram">Malappuram</option>
-                        <option value="Kozhikode">Kozhikode</option>
-                        <option value="Wayanad">Wayanad</option>
-                        <option value="Kannur">Kannur</option>
-                        <option value="Kasaragod">Kasaragod</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="font-semibold text-gray-600">Item Condition:</label>
-                    <select id="userAdCondition" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-                        <option value="New">New</option>
-                        <option value="Second-Hand">Second-Hand</option>
-                        <option value="Shop / Service">Shop / Service</option>
-                    </select>
-                </div>
-            </div>
-            <div>
-                <label class="font-semibold text-gray-600" id="adTitleLabel">Ad Title / Shop Name:</label>
-                <input type="text" id="userAdTitle" placeholder="e.g. Kerala Super Store / 2 BHK House" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-            </div>
 
-            <div id="categorySpecificFieldsBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-2"></div>
-
-            <div id="adPriceFieldWrapper" class="grid grid-cols-2 gap-2">
-                <div>
-                    <label class="font-semibold text-gray-600" id="adOldPriceLabel">Old Price (Cut):</label>
-                    <input type="text" id="userAdOldPrice" placeholder="e.g. 12500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-                </div>
-                <div>
-                    <label class="font-semibold text-gray-600" id="adPriceLabel">Offer Price / Rate (₹):</label>
-                    <input type="text" id="userAdPrice" placeholder="e.g. 11500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-                </div>
-            </div>
+            <!-- 1. Photo First (Fastest like Used Product) -->
             <div>
-                <div class="flex justify-between items-center gap-1">
-                    <label class="font-semibold text-gray-600">Direction / Location Link:</label>
-                    <div class="flex gap-1">
-                        <button type="button" onclick="setCurrentLocationIntoInput('userAdMapLink', 'userAdTitle')" class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold text-[10px]">📍 Current Location</button>
-                        <button type="button" onclick="searchPlaceIntoInput('userAdMapLink', 'userAdTitle')" class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold text-[10px]">🔍 Search Place</button>
-                    </div>
-                </div>
-                <input type="text" id="userAdMapLink" placeholder="Tap Current Location or Search Place" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-            </div>
-            <div>
-                <label class="font-semibold text-gray-600">Description / Timings / Details:</label>
-                <textarea id="userAdDesc" placeholder="Write full details..." class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
-            </div>
-            <div>
-                <label class="font-semibold text-gray-600">WhatsApp Phone Number:</label>
-                <input type="text" id="userAdPhone" placeholder="919876543210" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-            </div>
-
-            <div>
-                <label class="font-semibold text-gray-600 block mb-1">Add Photos (Up to 4 Photos):</label>
                 <div class="grid grid-cols-2 gap-2">
-                    <label class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-xl text-center font-bold cursor-pointer flex flex-col items-center gap-0.5 hover:bg-emerald-100">
-                        <span class="text-base">📷</span> Camera Photo
+                    <label class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-xl text-center font-bold cursor-pointer flex items-center justify-center gap-1 hover:bg-emerald-100">
+                        <span>📷</span> Camera
                         <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleUserPhotoSelect(this)">
                     </label>
-                    <label class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-xl text-center font-bold cursor-pointer flex flex-col items-center gap-0.5 hover:bg-emerald-100">
-                        <span class="text-base">🖼️</span> Gallery Photos
+                    <label class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-xl text-center font-bold cursor-pointer flex items-center justify-center gap-1 hover:bg-emerald-100">
+                        <span>🖼️</span> Gallery
                         <input type="file" accept="image/*" multiple class="hidden" onchange="handleUserPhotoSelect(this)">
                     </label>
                 </div>
-                <div id="userPhotoPreviewContainer" class="flex gap-2 mt-2 overflow-x-auto pb-1"></div>
-                <div class="flex justify-between items-center mt-1">
-                    <span id="userPhotoCountText" class="text-[10px] text-gray-500">0 / 4 photos selected</span>
-                    <button type="button" onclick="clearUserPhotos()" class="text-[10px] text-red-600 font-bold">Clear Photos</button>
+                <div id="userPhotoPreviewContainer" class="flex gap-2 mt-1.5 overflow-x-auto pb-1"></div>
+                <div class="flex justify-between items-center mt-0.5">
+                    <span id="userPhotoCountText" class="text-[10px] text-gray-500">0 / 4 photos</span>
+                    <button type="button" onclick="clearUserPhotos()" class="text-[10px] text-red-600 font-bold">Clear</button>
                 </div>
             </div>
 
-            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
-                <label class="font-bold text-amber-900 block">🎬 Short Ad Videos (1 to 2 clips, up to 15s each):</label>
+            <!-- 2. Name & Rate / WhatsApp -->
+            <div>
+                <label class="font-semibold text-gray-600" id="adTitleLabel">Item / Ad Title:</label>
+                <input type="text" id="userAdTitle" placeholder="e.g. Tomato / Sofa / Room / Phone" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div id="adPriceFieldWrapper">
+                    <label class="font-semibold text-gray-600" id="adPriceLabel">Rate / Price (₹):</label>
+                    <input type="text" id="userAdPrice" placeholder="e.g. 60 or 8500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                </div>
+                <div>
+                    <label class="font-semibold text-gray-600">WhatsApp Number:</label>
+                    <input type="text" id="userAdPhone" placeholder="919876543210" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                </div>
+            </div>
+
+            <div>
+                <label class="font-semibold text-gray-600">Details / Notes:</label>
+                <textarea id="userAdDesc" placeholder="Write quick details..." class="w-full p-2 border rounded-xl mt-1 h-14 bg-white text-gray-900"></textarea>
+            </div>
+
+            <!-- 3. Category Selection (Adapts Optional Helper Box Below) -->
+            <div>
+                <label class="font-semibold text-gray-600">Category:</label>
+                <select id="userAdCat" onchange="renderCategorySpecificFields()" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900"></select>
+            </div>
+
+            <div id="categorySpecificFieldsBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 space-y-2"></div>
+
+            <!-- 4. Optional Extra Settings (Collapsed by Default so Form Stays Light) -->
+            <button type="button" onclick="toggleExtraPostOptions()" id="toggleExtraOptionsBtn" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-1.5 rounded-xl font-bold text-[11px]">
+                + More Options (District, Old Rate, Map, 15s Video)
+            </button>
+
+            <div id="extraPostOptionsBox" class="hidden space-y-2 pt-1">
                 <div class="grid grid-cols-2 gap-2">
-                    <label class="bg-white border border-amber-300 text-amber-900 p-2 rounded-lg text-center font-bold cursor-pointer">
-                        📹 Record 15s
-                        <input type="file" accept="video/*" capture="environment" class="hidden" onchange="handleAdVideoSelect(this)">
-                    </label>
-                    <label class="bg-white border border-amber-300 text-amber-900 p-2 rounded-lg text-center font-bold cursor-pointer">
-                        🎞️ Pick 1–2 Clips
-                        <input type="file" accept="video/*" multiple class="hidden" onchange="handleAdVideoSelect(this)">
-                    </label>
+                    <div>
+                        <label class="font-semibold text-gray-600">District:</label>
+                        <select id="userAdLocation" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                            <option value="all" selected>All Kerala</option>
+                            <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                            <option value="Kollam">Kollam</option>
+                            <option value="Pathanamthitta">Pathanamthitta</option>
+                            <option value="Alappuzha">Alappuzha</option>
+                            <option value="Kottayam">Kottayam</option>
+                            <option value="Idukki">Idukki</option>
+                            <option value="Ernakulam">Ernakulam</option>
+                            <option value="Thrissur">Thrissur</option>
+                            <option value="Palakkad">Palakkad</option>
+                            <option value="Malappuram">Malappuram</option>
+                            <option value="Kozhikode">Kozhikode</option>
+                            <option value="Wayanad">Wayanad</option>
+                            <option value="Kannur">Kannur</option>
+                            <option value="Kasaragod">Kasaragod</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-semibold text-gray-600">Old Price (Cut):</label>
+                        <input type="text" id="userAdOldPrice" placeholder="Optional" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                    </div>
                 </div>
-                <p id="adVideoStatusText" class="text-[10px] text-gray-600">0 / 2 short videos attached (max 15s each).</p>
+                <div>
+                    <div class="flex justify-between items-center gap-1">
+                        <label class="font-semibold text-gray-600">Direction Link:</label>
+                        <div class="flex gap-1">
+                            <button type="button" onclick="setCurrentLocationIntoInput('userAdMapLink', 'userAdTitle')" class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold text-[10px]">📍 GPS</button>
+                            <button type="button" onclick="searchPlaceIntoInput('userAdMapLink', 'userAdTitle')" class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold text-[10px]">🔍 Place</button>
+                        </div>
+                    </div>
+                    <input type="text" id="userAdMapLink" placeholder="Optional map link" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                </div>
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2 space-y-1">
+                    <label class="font-bold text-amber-900 block">🎬 Short Ad Videos (1–2 clips, max 15s):</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="bg-white border border-amber-300 text-amber-900 p-1.5 rounded-lg text-center font-bold cursor-pointer">
+                            📹 Record 15s
+                            <input type="file" accept="video/*" capture="environment" class="hidden" onchange="handleAdVideoSelect(this)">
+                        </label>
+                        <label class="bg-white border border-amber-300 text-amber-900 p-1.5 rounded-lg text-center font-bold cursor-pointer">
+                            🎞️ Pick 1–2 Clips
+                            <input type="file" accept="video/*" multiple class="hidden" onchange="handleAdVideoSelect(this)">
+                        </label>
+                    </div>
+                    <p id="adVideoStatusText" class="text-[10px] text-gray-600">0 / 2 short videos attached (max 15s each).</p>
+                </div>
             </div>
 
-            <button type="button" id="submitUserAdBtn" onclick="submitUserAd()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold shadow">Submit for Approval</button>
+            <button type="button" id="submitUserAdBtn" onclick="submitUserAd()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold shadow">Post Ad Now</button>
         </div>
     </div>
 
@@ -1077,6 +1082,20 @@
             todayVisits: parseInt(localStorage.getItem('mlb_today_visits') || '0', 10),
             interestClicks: parseInt(localStorage.getItem('mlb_interest_clicks') || '0', 10)
         };
+
+        function toggleExtraPostOptions() {
+            const box = document.getElementById('extraPostOptionsBox');
+            const btn = document.getElementById('toggleExtraOptionsBtn');
+            if (!box || !btn) return;
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.innerText = "− Hide Extra Options";
+            } else {
+                box.classList.add('hidden');
+                btn.innerText = "+ More Options (District, Old Rate, Map, 15s Video)";
+            }
+        }
 
         function canEditItem(item) {
             if (!item) return false;
@@ -2032,14 +2051,12 @@
             const cat = document.getElementById('userAdCat').value;
             const box = document.getElementById('categorySpecificFieldsBox');
             const priceWrapper = document.getElementById('adPriceFieldWrapper');
-            const oldPriceLabel = document.getElementById('adOldPriceLabel');
             const priceLabel = document.getElementById('adPriceLabel');
             const titleLabel = document.getElementById('adTitleLabel');
 
             priceWrapper.classList.remove('hidden');
-            if (oldPriceLabel) oldPriceLabel.innerText = "Old Price (Cut):";
             priceLabel.innerText = "Offer Price / Rate (₹):";
-            titleLabel.innerText = "Ad Title / Business Name:";
+            titleLabel.innerText = "Item / Ad Title:";
 
             if (cat === 'shop') {
                 titleLabel.innerText = "Shop / Store Name:";
@@ -2049,19 +2066,18 @@
                 }
                 box.innerHTML = `
                     <div class="flex justify-between items-center">
-                        <p class="text-[10px] font-bold text-emerald-900">🏬 Shop Stock (9-Grid + Full List):</p>
-                        <button type="button" onclick="addDraftShopProductRow()" class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow">+ Add More Item</button>
+                        <p class="text-[10px] font-bold text-emerald-900">🏬 Shop Stock (Optional):</p>
+                        <button type="button" onclick="addDraftShopProductRow()" class="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">+ Add Item</button>
                     </div>
-                    <div id="draftShopProductsContainer" class="space-y-2"></div>
+                    <div id="draftShopProductsContainer" class="space-y-1.5"></div>
                 `;
                 renderDraftShopProductsList();
             } else if (cat === 'veg' || cat === 'groceries' || cat === 'foodnonveg' || cat === 'foodveg') {
-                if (oldPriceLabel) oldPriceLabel.innerText = "Market Rate (₹):";
-                priceLabel.innerText = "Offer Rate (₹):";
+                priceLabel.innerText = "Rate (₹):";
                 box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">⚖️ Quantity / Unit & Rate:</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <select id="dynUnitType" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    <p class="text-[10px] font-bold text-emerald-800">⚖️ Unit / Weight (Optional):</p>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <select id="dynUnitType" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                             <option value="1 kg">1 kg</option>
                             <option value="500 g">500 g</option>
                             <option value="2 kg">2 kg</option>
@@ -2070,89 +2086,44 @@
                             <option value="Bundle / Packet">Bundle / Packet</option>
                             <option value="Per Piece / Plate">Per Piece / Plate</option>
                         </select>
-                        <input type="text" id="dynCustomQty" placeholder="Custom qty (e.g. 250g / box)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynCustomQty" placeholder="Qty (optional)" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
                 `;
-            } else if (cat === 'transport' || cat === 'delivery' || cat === 'vehicles') {
-                const brandOptions = Object.keys(brandModelsMap).map(b => `<option value="${b}">${b}</option>`).join('');
-                priceLabel.innerText = "Rate / Fare (₹):";
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">🛺 / 🚗 Vehicle, Route & Rate Details:</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="">-- Brand / Type --</option>
-                            ${brandOptions}
-                        </select>
-                        <select id="dynModelSelect" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="">-- Select Model --</option>
-                        </select>
-                    </div>
-                    <input type="text" id="dynCustomModelInput" placeholder="Vehicle type (Auto / Taxi / Car / Goods)" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    <div class="grid grid-cols-3 gap-2">
-                        <input type="text" id="dynVehYear" placeholder="Year / Age" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehFuel" placeholder="Route / Fuel" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehKm" placeholder="Per KM / Trip" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
-                `;
-            } else if (cat === 'olx' || cat === 'furniture') {
+            } else if (cat === 'vehicles' || cat === 'transport' || cat === 'delivery' || cat === 'olx' || cat === 'furniture') {
                 const brandOptions = Object.keys(brandModelsMap).map(b => `<option value="${b}">${b}</option>`).join('');
                 box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">🛋️ / 📦 Item & Condition Details:</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="">-- Company / Brand --</option>
+                    <p class="text-[10px] font-bold text-emerald-800">🚗 / 🛋️ Brand & Model (Optional):</p>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                            <option value="">-- Brand --</option>
                             ${brandOptions}
                         </select>
-                        <select id="dynModelSelect" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="">-- Select Model --</option>
+                        <select id="dynModelSelect" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                            <option value="">-- Model --</option>
                         </select>
                     </div>
-                    <input type="text" id="dynCustomModelInput" placeholder="Item / Model name" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="dynVehYear" placeholder="Age / Usage" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehKm" placeholder="Material / Condition" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
+                    <input type="text" id="dynCustomModelInput" placeholder="Model / Type (optional)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                 `;
             } else if (cat === 'matrimonial') {
                 titleLabel.innerText = "Profile Name / Bureau:";
                 priceWrapper.classList.add('hidden');
                 box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">💍 Matrimonial Profile Details:</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="dynMatAge" placeholder="Age (e.g. 25 yrs)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynMatEdu" placeholder="Education / Job" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
-                    <input type="text" id="dynMatPlace" placeholder="Place / District & Preference" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                `;
-            } else if (cat === 'rooms') {
-                priceLabel.innerText = "Monthly Rent (₹):";
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">🏠 Room / House Details:</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="dynMatAge" placeholder="Type (1 BHK / 2 BHK / Room)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynMatEdu" placeholder="Advance / Parking" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    <p class="text-[10px] font-bold text-emerald-800">💍 Profile Info (Optional):</p>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <input type="text" id="dynMatAge" placeholder="Age (e.g. 25)" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynMatEdu" placeholder="Education / Job" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
                 `;
-            } else if (cat === 'jobs' || cat === 'tuition') {
-                priceLabel.innerText = cat === 'tuition' ? "Monthly Fee (₹):" : "Salary / Pay (₹):";
+            } else if (cat === 'rooms' || cat === 'jobs' || cat === 'tuition' || cat === 'bus') {
                 box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">📚 / 💼 ${cat === 'tuition' ? 'Class / Subject Details:' : 'Role / Qualification:'}</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="dynBusRoute" placeholder="${cat === 'tuition' ? 'Subjects / Madrasa' : 'Job Role / Vacancy'}" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynBusTiming" placeholder="Timing / Shift" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
-                `;
-            } else if (cat === 'bus') {
-                priceLabel.innerText = "Today's Bus Fare / Rate (₹):";
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">🚌 Bus Route & Timing:</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="dynBusRoute" placeholder="Route (e.g. Kochi - Thrissur)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynBusTiming" placeholder="Timing (e.g. 08:30 AM / Every 15m)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    <p class="text-[10px] font-bold text-emerald-800">📌 Quick Info (Optional):</p>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <input type="text" id="dynBusRoute" placeholder="Route / Role / Type" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynBusTiming" placeholder="Timing / Rent" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
                 `;
             } else {
-                box.innerHTML = `<p class="text-[10px] text-gray-500">Fill standard details below.</p>`;
+                box.innerHTML = `<p class="text-[10px] text-gray-500">Ready to post quickly — extra details optional.</p>`;
             }
         }
 
@@ -2181,10 +2152,7 @@
                 const selectedModel = (document.getElementById('dynModelSelect')?.value || '').trim();
                 const customModel = (document.getElementById('dynCustomModelInput')?.value || '').trim();
                 const model = customModel || (selectedModel && selectedModel !== 'Other' ? selectedModel : '');
-                const year = (document.getElementById('dynVehYear')?.value || '').trim();
-                const fuel = (document.getElementById('dynVehFuel')?.value || '').trim();
-                const km = (document.getElementById('dynVehKm')?.value || '').trim();
-                const infoParts = [brand, model, year ? `Age/Year: ${year}` : '', fuel, km ? `${km}` : ''].filter(Boolean);
+                const infoParts = [brand, model].filter(Boolean);
                 if (infoParts.length) {
                     finalDesc = `${infoParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
                 }
@@ -2195,18 +2163,15 @@
                 if (unitText && rawPrice) {
                     finalPrice = `${formattedRate} / ${unitText}`;
                 }
-            } else if (cat === 'matrimonial' || cat === 'rooms') {
+            } else if (cat === 'matrimonial') {
                 const age = (document.getElementById('dynMatAge')?.value || '').trim();
                 const edu = (document.getElementById('dynMatEdu')?.value || '').trim();
-                const place = (document.getElementById('dynMatPlace')?.value || '').trim();
-                const matParts = [age ? (cat === 'matrimonial' ? `Age: ${age}` : age) : '', edu, place].filter(Boolean);
-                if (cat === 'matrimonial') {
-                    finalPrice = age ? `Age: ${age}` : 'Proposal';
-                }
+                const matParts = [age ? `Age: ${age}` : '', edu].filter(Boolean);
+                finalPrice = age ? `Age: ${age}` : 'Proposal';
                 if (matParts.length) {
                     finalDesc = `${matParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
                 }
-            } else if (cat === 'bus' || cat === 'jobs' || cat === 'tuition') {
+            } else if (cat === 'bus' || cat === 'jobs' || cat === 'tuition' || cat === 'rooms') {
                 const route = (document.getElementById('dynBusRoute')?.value || '').trim();
                 const timing = (document.getElementById('dynBusTiming')?.value || '').trim();
                 const busParts = [route, timing ? `Timing: ${timing}` : ''].filter(Boolean);
@@ -3400,6 +3365,10 @@
             document.getElementById('userAdOldPrice').value = '';
             document.getElementById('userAdMapLink').value = '';
             document.getElementById('userAdCondition').value = 'New';
+            const extraBox = document.getElementById('extraPostOptionsBox');
+            const extraBtn = document.getElementById('toggleExtraOptionsBtn');
+            if (extraBox) extraBox.classList.add('hidden');
+            if (extraBtn) extraBtn.innerText = "+ More Options (District, Old Rate, Map, 15s Video)";
             document.getElementById('adVideoStatusText').textContent = `0 / ${MAX_AD_VIDEOS_COUNT} short videos attached (max ${MAX_AD_VIDEO_SECONDS}s each).`;
             document.getElementById('userAdPhone').value = adminAlertPhone || "";
             const locSel = document.getElementById('userAdLocation');
@@ -3408,6 +3377,12 @@
             }
             document.getElementById('postAdModal').classList.remove('hidden');
             renderCategoryDropdowns();
+            if (activeCategory && activeCategory !== 'all') {
+                const catSel = document.getElementById('userAdCat');
+                if (catSel && Array.from(catSel.options).some(o => o.value === activeCategory)) {
+                    catSel.value = activeCategory;
+                }
+            }
             renderCategorySpecificFields();
         }
         function closePostAdModal() { document.getElementById('postAdModal').classList.add('hidden'); }
@@ -3986,7 +3961,7 @@
                     localStorage.setItem('mlb_my_posted_ids_v1', JSON.stringify(myPostedIds));
                 }
                 btn.disabled = false;
-                btn.innerText = "Submit for Approval";
+                btn.innerText = "Post Ad Now";
                 const openWa = confirm("Submitted for Admin approval! Open WhatsApp to notify Admin now?");
                 if (openWa) {
                     const win = window.open(waUrl, '_blank');
@@ -4001,7 +3976,7 @@
                 closePostAdModal();
             }).catch(() => {
                 btn.disabled = false;
-                btn.innerText = "Submit for Approval";
+                btn.innerText = "Post Ad Now";
                 const tempId = "pad_" + Date.now();
                 if (!myPostedIds.includes(tempId)) {
                     myPostedIds.push(tempId);
