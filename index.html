@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif' font-size=%2722%27 font-weight=%27bold' fill=%27%23ffffff%27 text-anchor=%27middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif%27 font-size=%2722%27 font-weight=%27bold%27 fill=%27%23ffffff%27 text-anchor=%27middle%27%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
@@ -128,13 +128,24 @@
             </div>
 
             <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-emerald-600/60 text-[10px]">
-                <div class="flex items-center gap-1 bg-emerald-800/90 px-2 py-1 rounded-lg border border-emerald-500/40">
+                <div class="flex items-center gap-1 bg-emerald-800/90 px-2 py-1 rounded-lg border border-emerald-500/40 max-w-[165px]">
                     <span>📍</span>
-                    <select id="locationFilterSelect" onchange="handleLocationChange(this.value)" class="bg-transparent text-white font-semibold focus:outline-none text-[10px]">
+                    <select id="locationFilterSelect" onchange="handleLocationChange(this.value)" class="bg-transparent text-white font-semibold focus:outline-none text-[10px] w-full truncate">
                         <option value="all" class="text-gray-900" selected>All Kerala</option>
+                        <option value="Thiruvananthapuram" class="text-gray-900">Thiruvananthapuram</option>
+                        <option value="Kollam" class="text-gray-900">Kollam</option>
+                        <option value="Pathanamthitta" class="text-gray-900">Pathanamthitta</option>
+                        <option value="Alappuzha" class="text-gray-900">Alappuzha</option>
+                        <option value="Kottayam" class="text-gray-900">Kottayam</option>
+                        <option value="Idukki" class="text-gray-900">Idukki</option>
+                        <option value="Ernakulam" class="text-gray-900">Ernakulam</option>
+                        <option value="Thrissur" class="text-gray-900">Thrissur</option>
+                        <option value="Palakkad" class="text-gray-900">Palakkad</option>
                         <option value="Malappuram" class="text-gray-900">Malappuram</option>
-                        <option value="Kochi" class="text-gray-900">Kochi</option>
                         <option value="Kozhikode" class="text-gray-900">Kozhikode</option>
+                        <option value="Wayanad" class="text-gray-900">Wayanad</option>
+                        <option value="Kannur" class="text-gray-900">Kannur</option>
+                        <option value="Kasaragod" class="text-gray-900">Kasaragod</option>
                     </select>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -210,12 +221,15 @@
         <!-- Category Chips with Real Photos -->
         <div class="flex gap-2.5 overflow-x-auto hide-scrollbar py-1 mb-1" id="categoryContainer"></div>
 
-        <!-- Search Bar with Voice Mic & Malayalam Script Support -->
-        <div class="relative mb-2 flex items-center gap-2">
-            <div class="relative flex-1">
+        <!-- Top Search Bar + Large Easy Post Ad Button + Voice Mic -->
+        <div class="relative mb-2 flex items-center gap-1.5">
+            <div class="relative flex-1 min-w-0">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
-                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search sugar, chudidar, room, gold, പഞ്ചസാര, റൂം..." class="w-full pl-9 pr-4 py-2.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
+                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search sugar, room, gold, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-2.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
             </div>
+            <button type="button" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2.5 rounded-xl flex items-center justify-center gap-1 shadow-md text-xs font-bold flex-shrink-0">
+                <span>➕</span> <span>Post Ad</span>
+            </button>
             <button type="button" onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md text-base flex-shrink-0">
                 🎙️
             </button>
@@ -285,13 +299,10 @@
             </div>
         </div>
 
-        <!-- Category Listings with Prominent Post Ad Button -->
+        <!-- Category Listings -->
         <div class="mt-2 mb-6">
             <div class="flex justify-between items-center gap-2 mb-3">
                 <h3 class="font-bold text-xs text-gray-700 uppercase" id="categoryTitleHeading">📋 All Category Listings</h3>
-                <button type="button" onclick="openPostAdModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-md transition flex items-center gap-1.5 flex-shrink-0">
-                    <span class="text-sm">➕</span> <span>Post Ad</span>
-                </button>
             </div>
             <div id="listingsContainer" class="space-y-4"></div>
         </div>
@@ -584,7 +595,7 @@
         </div>
     </div>
 
-    <!-- True 100vh Full-Screen Multi-Photo & Ad-Video Viewer Modal (Clean Full-Screen Like Video) -->
+    <!-- True 100vh Full-Screen Multi-Photo & Ad-Video Viewer Modal -->
     <div id="imageViewerModal" class="fixed inset-0 bg-black z-[999999] hidden flex flex-col justify-between" onclick="closeImageViewer()">
         <div class="w-full max-w-md mx-auto flex justify-between items-center p-3 z-20 bg-gradient-to-b from-black/75 to-transparent" onclick="event.stopPropagation()">
             <div class="flex items-center gap-2">
@@ -729,12 +740,23 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
-                    <label class="font-semibold text-gray-600">Area / Location:</label>
+                    <label class="font-semibold text-gray-600">District / Location:</label>
                     <select id="userAdLocation" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-                        <option value="All Kerala" selected>All Kerala</option>
+                        <option value="all" selected>All Kerala</option>
+                        <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                        <option value="Kollam">Kollam</option>
+                        <option value="Pathanamthitta">Pathanamthitta</option>
+                        <option value="Alappuzha">Alappuzha</option>
+                        <option value="Kottayam">Kottayam</option>
+                        <option value="Idukki">Idukki</option>
+                        <option value="Ernakulam">Ernakulam</option>
+                        <option value="Thrissur">Thrissur</option>
+                        <option value="Palakkad">Palakkad</option>
                         <option value="Malappuram">Malappuram</option>
-                        <option value="Kochi">Kochi</option>
                         <option value="Kozhikode">Kozhikode</option>
+                        <option value="Wayanad">Wayanad</option>
+                        <option value="Kannur">Kannur</option>
+                        <option value="Kasaragod">Kasaragod</option>
                     </select>
                 </div>
                 <div>
@@ -755,7 +777,7 @@
 
             <div id="adPriceFieldWrapper" class="grid grid-cols-2 gap-2">
                 <div>
-                    <label class="font-semibold text-gray-600">Old Price (Cut):</label>
+                    <label class="font-semibold text-gray-600" id="adOldPriceLabel">Old Price (Cut):</label>
                     <input type="text" id="userAdOldPrice" placeholder="e.g. 12500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
                 </div>
                 <div>
@@ -2010,10 +2032,12 @@
             const cat = document.getElementById('userAdCat').value;
             const box = document.getElementById('categorySpecificFieldsBox');
             const priceWrapper = document.getElementById('adPriceFieldWrapper');
+            const oldPriceLabel = document.getElementById('adOldPriceLabel');
             const priceLabel = document.getElementById('adPriceLabel');
             const titleLabel = document.getElementById('adTitleLabel');
 
             priceWrapper.classList.remove('hidden');
+            if (oldPriceLabel) oldPriceLabel.innerText = "Old Price (Cut):";
             priceLabel.innerText = "Offer Price / Rate (₹):";
             titleLabel.innerText = "Ad Title / Business Name:";
 
@@ -2031,10 +2055,49 @@
                     <div id="draftShopProductsContainer" class="space-y-2"></div>
                 `;
                 renderDraftShopProductsList();
-            } else if (cat === 'vehicles' || cat === 'olx') {
+            } else if (cat === 'veg' || cat === 'groceries' || cat === 'foodnonveg' || cat === 'foodveg') {
+                if (oldPriceLabel) oldPriceLabel.innerText = "Market Rate (₹):";
+                priceLabel.innerText = "Offer Rate (₹):";
+                box.innerHTML = `
+                    <p class="text-[10px] font-bold text-emerald-800">⚖️ Quantity / Unit & Rate:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="dynUnitType" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                            <option value="1 kg">1 kg</option>
+                            <option value="500 g">500 g</option>
+                            <option value="2 kg">2 kg</option>
+                            <option value="5 kg">5 kg</option>
+                            <option value="1 Litre">1 Litre</option>
+                            <option value="Bundle / Packet">Bundle / Packet</option>
+                            <option value="Per Piece / Plate">Per Piece / Plate</option>
+                        </select>
+                        <input type="text" id="dynCustomQty" placeholder="Custom qty (e.g. 250g / box)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    </div>
+                `;
+            } else if (cat === 'transport' || cat === 'delivery' || cat === 'vehicles') {
+                const brandOptions = Object.keys(brandModelsMap).map(b => `<option value="${b}">${b}</option>`).join('');
+                priceLabel.innerText = "Rate / Fare (₹):";
+                box.innerHTML = `
+                    <p class="text-[10px] font-bold text-emerald-800">🛺 / 🚗 Vehicle, Route & Rate Details:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                            <option value="">-- Brand / Type --</option>
+                            ${brandOptions}
+                        </select>
+                        <select id="dynModelSelect" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                            <option value="">-- Select Model --</option>
+                        </select>
+                    </div>
+                    <input type="text" id="dynCustomModelInput" placeholder="Vehicle type (Auto / Taxi / Car / Goods)" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="text" id="dynVehYear" placeholder="Year / Age" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynVehFuel" placeholder="Route / Fuel" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynVehKm" placeholder="Per KM / Trip" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    </div>
+                `;
+            } else if (cat === 'olx' || cat === 'furniture') {
                 const brandOptions = Object.keys(brandModelsMap).map(b => `<option value="${b}">${b}</option>`).join('');
                 box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">🚗 / 📱 Company & Model Selection:</p>
+                    <p class="text-[10px] font-bold text-emerald-800">🛋️ / 📦 Item & Condition Details:</p>
                     <div class="grid grid-cols-2 gap-2">
                         <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
                             <option value="">-- Company / Brand --</option>
@@ -2044,28 +2107,10 @@
                             <option value="">-- Select Model --</option>
                         </select>
                     </div>
-                    <input type="text" id="dynCustomModelInput" placeholder="Or type model name if not listed" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    <div class="grid grid-cols-3 gap-2">
-                        <input type="text" id="dynVehYear" placeholder="Years Old / Year" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehFuel" placeholder="Fuel / Storage" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynVehKm" placeholder="KM / Condition" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
-                `;
-            } else if (cat === 'groceries' || cat === 'veg' || cat === 'foodnonveg' || cat === 'foodveg') {
-                priceLabel.innerText = "Offer Rate for Qty (₹):";
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">⚖️ Weight / Volume Unit:</p>
+                    <input type="text" id="dynCustomModelInput" placeholder="Item / Model name" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
                     <div class="grid grid-cols-2 gap-2">
-                        <select id="dynUnitType" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="1 kg">1 kg</option>
-                            <option value="2 kg">2 kg</option>
-                            <option value="5 kg">5 kg</option>
-                            <option value="500 g">500 g</option>
-                            <option value="1 Litre">1 Litre</option>
-                            <option value="2 Litre">2 Litre</option>
-                            <option value="Per Piece / Plate">Per Piece / Plate</option>
-                        </select>
-                        <input type="text" id="dynCustomQty" placeholder="Custom qty (optional)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynVehYear" placeholder="Age / Usage" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynVehKm" placeholder="Material / Condition" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
                 `;
             } else if (cat === 'matrimonial') {
@@ -2077,7 +2122,25 @@
                         <input type="text" id="dynMatAge" placeholder="Age (e.g. 25 yrs)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
                         <input type="text" id="dynMatEdu" placeholder="Education / Job" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
-                    <input type="text" id="dynMatPlace" placeholder="Place / Locality" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    <input type="text" id="dynMatPlace" placeholder="Place / District & Preference" class="w-full p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                `;
+            } else if (cat === 'rooms') {
+                priceLabel.innerText = "Monthly Rent (₹):";
+                box.innerHTML = `
+                    <p class="text-[10px] font-bold text-emerald-800">🏠 Room / House Details:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" id="dynMatAge" placeholder="Type (1 BHK / 2 BHK / Room)" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynMatEdu" placeholder="Advance / Parking" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    </div>
+                `;
+            } else if (cat === 'jobs' || cat === 'tuition') {
+                priceLabel.innerText = cat === 'tuition' ? "Monthly Fee (₹):" : "Salary / Pay (₹):";
+                box.innerHTML = `
+                    <p class="text-[10px] font-bold text-emerald-800">📚 / 💼 ${cat === 'tuition' ? 'Class / Subject Details:' : 'Role / Qualification:'}</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" id="dynBusRoute" placeholder="${cat === 'tuition' ? 'Subjects / Madrasa' : 'Job Role / Vacancy'}" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynBusTiming" placeholder="Timing / Shift" class="p-2 border rounded-lg bg-white text-gray-900 text-xs">
+                    </div>
                 `;
             } else if (cat === 'bus') {
                 priceLabel.innerText = "Today's Bus Fare / Rate (₹):";
@@ -2113,7 +2176,7 @@
                 if (!rawDesc && cleanProducts.length) {
                     finalDesc = cleanProducts.slice(0, 4).map(p => `${p.name}: ₹${p.rate}/${p.unit}${p.sold ? ' (Sold)' : ''}`).join(' • ');
                 }
-            } else if (cat === 'vehicles' || cat === 'olx') {
+            } else if (cat === 'vehicles' || cat === 'transport' || cat === 'delivery' || cat === 'olx' || cat === 'furniture') {
                 const brand = (document.getElementById('dynBrandSelect')?.value || '').trim();
                 const selectedModel = (document.getElementById('dynModelSelect')?.value || '').trim();
                 const customModel = (document.getElementById('dynCustomModelInput')?.value || '').trim();
@@ -2132,19 +2195,21 @@
                 if (unitText && rawPrice) {
                     finalPrice = `${formattedRate} / ${unitText}`;
                 }
-            } else if (cat === 'matrimonial') {
+            } else if (cat === 'matrimonial' || cat === 'rooms') {
                 const age = (document.getElementById('dynMatAge')?.value || '').trim();
                 const edu = (document.getElementById('dynMatEdu')?.value || '').trim();
                 const place = (document.getElementById('dynMatPlace')?.value || '').trim();
-                const matParts = [age ? `Age: ${age}` : '', edu, place].filter(Boolean);
-                finalPrice = age ? `Age: ${age}` : 'Proposal';
+                const matParts = [age ? (cat === 'matrimonial' ? `Age: ${age}` : age) : '', edu, place].filter(Boolean);
+                if (cat === 'matrimonial') {
+                    finalPrice = age ? `Age: ${age}` : 'Proposal';
+                }
                 if (matParts.length) {
                     finalDesc = `${matParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
                 }
-            } else if (cat === 'bus') {
+            } else if (cat === 'bus' || cat === 'jobs' || cat === 'tuition') {
                 const route = (document.getElementById('dynBusRoute')?.value || '').trim();
                 const timing = (document.getElementById('dynBusTiming')?.value || '').trim();
-                const busParts = [route ? `Route: ${route}` : '', timing ? `Timing: ${timing}` : ''].filter(Boolean);
+                const busParts = [route, timing ? `Timing: ${timing}` : ''].filter(Boolean);
                 if (busParts.length) {
                     finalDesc = `${busParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
                 }
@@ -3024,7 +3089,7 @@
         function toggleViewerFitMode() {
             viewerFillMode = !viewerFillMode;
             const btn = document.getElementById('viewerFitToggleBtn');
-            if (btn) btn.innerText = viewerFillMode ? '⛶ Full Fill' : '🖼️ Fit Whole';
+            if (btn) btn.innerText = viewerFillMode ? '🖼️ Fit Whole' : '⛶ Full Fill';
             renderViewerTrackMedia();
         }
 
