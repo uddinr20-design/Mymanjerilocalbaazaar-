@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23047857'/%3E%3Cpath d='M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z' fill='%23f59e0b'/%3E%3Ctext x='96' y='168' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif%27 font-size=%2722%27 font-weight=%27bold%27 fill=%27%23ffffff%27 text-anchor=%27middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Manjeri Local Bazaar","short_name":"Manjeri Bazaar","start_url":".","display":"standalone","background_color":"#047857","theme_color":"#047857","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23047857%27/%3E%3Cpath d=%27M48 74h96l-8-26H56l-8 26zm6 8h84v56H54V82zm22 14v42h40V96H76z%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2796%27 y=%27168%27 font-family=%27Arial,sans-serif%27 font-size=%2722%27 font-weight=%27bold' fill=%27%23ffffff%27 text-anchor=%27middle'%3EManjeri Bazaar%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
@@ -914,9 +914,9 @@
             </div>
 
             <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-2">
-                <h4 class="font-bold text-amber-900">➕ Add New Category</h4>
-                <input type="text" id="adminCatName" placeholder="Category Name" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
-                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 🏷️)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <h4 class="font-bold text-amber-900">➕ Add New Category (Live on All Phones)</h4>
+                <input type="text" id="adminCatName" placeholder="Category Name (e.g. Mobile & Electronics)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 📱)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <button type="button" onclick="adminAddCategory()" class="w-full bg-amber-600 text-white py-1.5 rounded-lg font-bold">Save Category Live</button>
             </div>
 
@@ -3513,9 +3513,9 @@
         function saveCategoryOrderNow(showMsg = false) {
             try { localStorage.setItem('manjeri_categories_v6', JSON.stringify(categories)); } catch (e) {}
             db.ref('settings/categoriesOrder').set(categories).then(() => {
-                if (showMsg) alert("Category order saved!");
+                if (showMsg) alert("Category order saved live on all phones!");
             }).catch(() => {
-                if (showMsg) alert("Category order saved locally!");
+                if (showMsg) alert("Saved locally; check Firebase connection for other phones.");
             });
         }
 
@@ -3595,6 +3595,7 @@
             categories[targetIndex] = temp;
             saveCategoryOrderNow(false);
             renderCategoriesBar();
+            renderCategoryDropdowns();
             renderAdminCategoriesList();
         }
 
@@ -3610,7 +3611,7 @@
             renderAdminCategoriesList();
             document.getElementById('adminCatName').value = '';
             document.getElementById('adminCatIcon').value = '';
-            alert('Category added live!');
+            alert('Category saved & synced live!');
         }
 
         function adminDeleteCategory(id) {
@@ -3776,9 +3777,11 @@
                     categories = normalizeCategoriesList(remoteOrder);
                     try { localStorage.setItem('manjeri_categories_v6', JSON.stringify(categories)); } catch (e) {}
                     renderCategoriesBar();
+                    renderCategoryDropdowns();
                     if (!document.getElementById('adminApprovalModal').classList.contains('hidden')) {
                         renderAdminCategoriesList();
                     }
+                    renderListings(activeCategory, document.getElementById('searchInput')?.value || '');
                 }
             });
 
