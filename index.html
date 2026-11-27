@@ -182,7 +182,7 @@
                         <span class="text-base">📅</span>
                         <div>
                             <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
-                            <p class="text-[11px] font-semibold text-amber-800">Nov 25, 2026 | Vrischikam 10</p>
+                            <p class="text-[11px] font-semibold text-amber-800">Nov 27, 2026 | Vrischikam 12</p>
                         </div>
                     </div>
                     <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">View</span>
@@ -224,7 +224,7 @@
         <div class="relative mb-2 flex items-center gap-1.5">
             <div class="relative flex-1 min-w-0">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
-                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search sugar, room, gold, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-2.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
+                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search AC, solar, seeds, mobile, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-2.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
             </div>
             <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3.5 py-2.5 rounded-xl flex items-center justify-center gap-1 shadow-md text-xs font-bold flex-shrink-0 cursor-pointer">
                 <span>➕</span> <span>Post Ad</span>
@@ -652,15 +652,15 @@
             <div class="space-y-2 text-gray-700">
                 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                     <p class="font-bold text-amber-900">🇬🇧 Gregorian Date:</p>
-                    <p>Wednesday, November 25, 2026</p>
+                    <p>Friday, November 27, 2026</p>
                 </div>
                 <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                     <p class="font-bold text-amber-900">🌴 Malayalam Era (Kollavarsham):</p>
-                    <p>Vrischikam 10, 1202</p>
+                    <p>Vrischikam 12, 1202</p>
                 </div>
                 <div class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">
                     <p class="font-bold text-emerald-900">🕌 Hijri Date (Islamic Calendar):</p>
-                    <p>Jumada al-Thani 15, 1448 AH</p>
+                    <p>Jumada al-Thani 17, 1448 AH</p>
                 </div>
             </div>
             <button type="button" onclick="closeCalendarModal()" class="w-full bg-amber-600 text-white py-2 rounded-xl font-bold shadow">Close Calendar</button>
@@ -712,7 +712,7 @@
             </div>
             <div class="h-56 bg-gray-50 border rounded-xl p-2.5 overflow-y-auto text-xs space-y-2" id="aiChatBox">
                 <div class="bg-emerald-100 text-emerald-900 p-2 rounded-xl" id="maveliWelcomeMsg">
-                    നമസ്കാരം! 🙏 ഞാൻ <b>മാവേലി AI</b> ആണ്. പഞ്ചസാര വില, കടകൾ, ബിരിയാണി, റൂം, ഓട്ടോ, ഫർണിച്ചർ അല്ലെങ്കിൽ റീൽസ് ചോദിക്കാം!
+                    നമസ്കാരം! 🙏 ഞാൻ <b>മാവേലി AI</b> ആണ്. പഞ്ചസാര വില, എസി/സോളാർ, വിത്ത്, കടകൾ, ബിരിയാണി, റൂം, ഓട്ടോ അല്ലെങ്കിൽ റീൽസ് ചോദിക്കാം!
                 </div>
             </div>
             <div class="flex gap-1.5 items-center">
@@ -731,7 +731,7 @@
             <div class="flex justify-between items-center border-b pb-2">
                 <div>
                     <h3 class="font-bold text-emerald-800">⚡ Quick Post Ad</h3>
-                    <p class="text-[10px] text-gray-500">Photo + Name + Rate/WhatsApp — done in 20s</p>
+                    <p class="text-[10px] text-gray-500">Photo or 15s Video + Name + Rate/WhatsApp</p>
                 </div>
                 <button type="button" onclick="closePostAdModal()" class="text-gray-400 font-bold">✕</button>
             </div>
@@ -756,13 +756,13 @@
 
             <div>
                 <label class="font-semibold text-gray-600" id="adTitleLabel">Item / Ad Title:</label>
-                <input type="text" id="userAdTitle" placeholder="e.g. Tomato / Sofa / Room / Phone" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="userAdTitle" placeholder="e.g. AC Repair / Solar / Seeds / Mobile" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
 
             <div class="grid grid-cols-2 gap-2">
                 <div id="adPriceFieldWrapper">
                     <label class="font-semibold text-gray-600" id="adPriceLabel">Rate / Price (₹):</label>
-                    <input type="text" id="userAdPrice" placeholder="e.g. 60 or 8500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                    <input type="text" id="userAdPrice" placeholder="e.g. 500 or 8500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
                 </div>
                 <div>
                     <label class="font-semibold text-gray-600">WhatsApp Number:</label>
@@ -915,8 +915,8 @@
 
             <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-2">
                 <h4 class="font-bold text-amber-900">➕ Add New Category (Live on All Phones)</h4>
-                <input type="text" id="adminCatName" placeholder="Category Name (e.g. Mobile & Electronics)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
-                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 📱)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatName" placeholder="Category Name (e.g. AC & Solar)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. ❄️)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <button type="button" onclick="adminAddCategory()" class="w-full bg-amber-600 text-white py-1.5 rounded-lg font-bold">Save Category Live</button>
             </div>
 
@@ -1047,6 +1047,7 @@
         let activeTheme = localStorage.getItem('mlb_active_theme') || "default";
         let autoSlideTimer = null;
         let cardAutoSlideTimer = null;
+        let screenAutoPlayObserver = null;
         let viewerMediaItems = [];
         let viewerCurrentIdx = 0;
         let viewerFillMode = true;
@@ -1078,6 +1079,88 @@
             todayVisits: parseInt(localStorage.getItem('mlb_today_visits') || '0', 10),
             interestClicks: parseInt(localStorage.getItem('mlb_interest_clicks') || '0', 10)
         };
+
+        // Fix admin panel video download failure (Cloudinary CORS / fl_attachment fallback)
+        function buildAttachmentDownloadUrl(rawUrl, filename) {
+            const safeName = (filename || 'manjeri-bazaar-video').replace(/[^a-z0-9_-]/gi, '_');
+            if (/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(rawUrl)) {
+                if (rawUrl.includes('/upload/fl_attachment')) return rawUrl;
+                return rawUrl.replace('/upload/', `/upload/fl_attachment:${safeName}/`);
+            }
+            return rawUrl;
+        }
+
+        async function downloadRemoteVideo(url, title = 'manjeri-local-bazaar') {
+            if (!url) {
+                alert("Video link not available.");
+                return;
+            }
+            const cleanBase = String(title || 'manjeri-local-bazaar').trim().replace(/[^a-z0-9_-]/gi, '_') || 'manjeri_video';
+            const fileName = `${cleanBase}.mp4`;
+
+            // Try Blob download first so browser saves file directly without CORS failure
+            try {
+                const resp = await fetch(url, { mode: 'cors' });
+                if (resp.ok) {
+                    const blob = await resp.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+                    return;
+                }
+            } catch (e) {
+                // Fallback below
+            }
+
+            // Fallback: Cloudinary fl_attachment URL
+            const attachUrl = buildAttachmentDownloadUrl(url, cleanBase);
+            const a = document.createElement('a');
+            a.href = attachUrl;
+            a.download = fileName;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Autoplay muted video when visible on screen
+        function initScreenVideoAutoplay() {
+            if (screenAutoPlayObserver) {
+                screenAutoPlayObserver.disconnect();
+            }
+            if (!('IntersectionObserver' in window)) return;
+
+            screenAutoPlayObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const vid = entry.target;
+                    if (!vid || vid.tagName !== 'VIDEO') return;
+                    vid.muted = true;
+                    vid.playsInline = true;
+                    vid.loop = true;
+
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+                        const playPromise = vid.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {});
+                        }
+                    } else {
+                        try { vid.pause(); } catch (e) {}
+                    }
+                });
+            }, { threshold: [0, 0.45] });
+
+            document.querySelectorAll('video.auto-screen-video').forEach(vid => {
+                vid.muted = true;
+                vid.playsInline = true;
+                screenAutoPlayObserver.observe(vid);
+            });
+        }
 
         function toggleExtraPostOptions() {
             const box = document.getElementById('extraPostOptionsBox');
@@ -1153,6 +1236,9 @@
         const categoryPhotoMap = {
             all: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=120",
             shop: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=120",
+            services_repair: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120",
+            farming_seeds: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
+            mobiles_tech: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
             gold: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=120",
             rooms: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120",
             footwear: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=120",
@@ -1206,82 +1292,107 @@
             return "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400";
         }
 
+        // Simplified & easy categories while keeping compatibility with existing customer ads
         let defaultCategories = [
             { id: 'all', name: 'All Ads', icon: '🌟' },
-            { id: 'shop', name: 'Shop & Stock View', icon: '🏬' },
-            { id: 'gold', name: 'Gold & Jewellery', icon: '✨' },
+            { id: 'shop', name: 'Shops & Stock', icon: '🏬' },
+            { id: 'services_repair', name: 'AC, Solar & Repair', icon: '❄️' },
+            { id: 'farming_seeds', name: 'Farming & Seeds', icon: '🌱' },
+            { id: 'mobiles_tech', name: 'Mobiles & Tech', icon: '📱' },
+            { id: 'groceries', name: 'Food & Grocery', icon: '🛒' },
             { id: 'rooms', name: 'Rooms & House', icon: '🏠' },
-            { id: 'footwear', name: 'Footwear & Shoes', icon: '👟' },
-            { id: 'groceries', name: 'Groceries & Daily', icon: '🛒' },
-            { id: 'palliative', name: 'Palliative Care', icon: '♿' },
-            { id: 'crockery', name: 'Crockery Items', icon: '🍽️' },
-            { id: 'others', name: 'Others / Misc', icon: '📦' },
-            { id: 'transport', name: 'Auto & Taxi (GPS)', icon: '🛺' },
-            { id: 'foodnonveg', name: 'Food (Non-Veg)', icon: '🍗' },
-            { id: 'foodveg', name: 'Food (Veg)', icon: '🥗' },
-            { id: 'dress', name: 'Dress & Fancy', icon: '👗' },
-            { id: 'olx', name: 'Used Product', icon: '🏷️' },
-            { id: 'vehicles', name: 'Vehicles (Cars & Bikes)', icon: '🚗' },
+            { id: 'vehicles', name: 'Auto, Taxi & Vehicles', icon: '🛺' },
+            { id: 'dress', name: 'Dress & Footwear', icon: '👗' },
+            { id: 'furniture', name: 'Furniture & Home', icon: '🛋️' },
+            { id: 'gold', name: 'Gold & Jewellery', icon: '✨' },
             { id: 'jobs', name: 'Jobs & Workers', icon: '💼' },
-            { id: 'tiles', name: 'Tiles & Sanitary', icon: '🧱' },
-            { id: 'beauty', name: 'Beauty & Fashion', icon: '💅' },
-            { id: 'tailors', name: 'Tailors', icon: '🪡' },
-            { id: 'tuition', name: 'Madrasa & Tuition', icon: '📖' },
-            { id: 'delivery', name: 'Porter & Delivery', icon: '🛵' },
-            { id: 'furniture', name: 'Furniture', icon: '🛋️' },
-            { id: 'veg', name: 'Vegetables Market', icon: '🥦' },
-            { id: 'bus', name: 'Bus Times', icon: '🚌' },
-            { id: 'matrimonial', name: 'Matrimonial', icon: '💍' },
-            { id: 'travels', name: 'Tours & Travels', icon: '✈️' },
-            { id: 'gym', name: 'Gym & Sports', icon: '🏋️‍♂️' },
-            { id: 'music', name: 'Music & Dance', icon: '🎵' },
-            { id: 'videographer', name: 'Auditorium Videographer', icon: '🎥' },
-            { id: 'workers', name: 'Home Made & Workers', icon: '👷‍♂️' },
-            { id: 'books', name: 'Books & Library', icon: '📚' },
-            { id: 'emergency', name: 'Emergency Services', icon: '🚨' },
-            { id: 'namaz', name: 'Namaz Time', icon: '🕌' }
+            { id: 'tuition', name: 'Tuition & Classes', icon: '📖' },
+            { id: 'olx', name: 'Used Items', icon: '🏷️' },
+            { id: 'others', name: 'Other Services', icon: '📦' }
         ];
+
+        // Map legacy/split category IDs to simplified categories when displaying
+        const legacyCategoryMap = {
+            foodnonveg: 'groceries',
+            foodveg: 'groceries',
+            veg: 'farming_seeds',
+            transport: 'vehicles',
+            bus: 'vehicles',
+            delivery: 'vehicles',
+            travels: 'vehicles',
+            footwear: 'dress',
+            beauty: 'dress',
+            tailors: 'dress',
+            crockery: 'furniture',
+            tiles: 'furniture',
+            workers: 'jobs',
+            tuition: 'tuition',
+            books: 'tuition',
+            palliative: 'others',
+            matrimonial: 'others',
+            gym: 'others',
+            music: 'others',
+            videographer: 'others',
+            emergency: 'others',
+            namaz: 'others'
+        };
+
+        function resolveCategoryId(rawCat) {
+            const c = String(rawCat || 'others').trim();
+            if (categories.some(item => item.id === c)) return c;
+            if (legacyCategoryMap[c]) return legacyCategoryMap[c];
+            return 'others';
+        }
 
         function normalizeCategoriesList(list) {
             if (!Array.isArray(list) || list.length < 2) return defaultCategories;
             let mapped = list.map(cat => {
                 if (!cat || typeof cat !== 'object') return null;
                 if (cat.id === 'olx' && (!cat.name || cat.name.toLowerCase().includes('olx'))) {
-                    return { ...cat, name: 'Used Product' };
+                    return { ...cat, name: 'Used Items' };
                 }
                 return cat;
             }).filter(Boolean);
             if (!mapped.some(c => c.id === 'shop')) {
-                mapped.splice(1, 0, { id: 'shop', name: 'Shop & Stock View', icon: '🏬' });
+                mapped.splice(1, 0, { id: 'shop', name: 'Shops & Stock', icon: '🏬' });
             }
-            if (!mapped.some(c => c.id === 'gold')) {
-                mapped.splice(2, 0, { id: 'gold', name: 'Gold & Jewellery', icon: '✨' });
+            if (!mapped.some(c => c.id === 'services_repair')) {
+                mapped.splice(2, 0, { id: 'services_repair', name: 'AC, Solar & Repair', icon: '❄️' });
+            }
+            if (!mapped.some(c => c.id === 'farming_seeds')) {
+                mapped.splice(3, 0, { id: 'farming_seeds', name: 'Farming & Seeds', icon: '🌱' });
             }
             return mapped;
         }
 
-        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v6'));
+        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v7'));
         let categories = normalizeCategoriesList(savedCats);
 
         const malayalamKeywordMap = {
             'റൂം': 'rooms',
             'വീട്': 'rooms',
-            'ഷൂസ്': 'footwear',
-            'ചെരുപ്പ്': 'footwear',
-            'ഭക്ഷണം': 'foodnonveg',
-            'ബിരിയാണി': 'foodnonveg',
-            'പച്ചക്കറി': 'veg',
-            'ഓട്ടോ': 'transport',
-            'ടാക്സി': 'transport',
+            'ഷൂസ്': 'dress',
+            'ചെരുപ്പ്': 'dress',
+            'ഭക്ഷണം': 'groceries',
+            'ബിരിയാണി': 'groceries',
+            'പച്ചക്കറി': 'farming_seeds',
+            'വിത്ത്': 'farming_seeds',
+            'കൃഷി': 'farming_seeds',
+            'എസി': 'services_repair',
+            'സോളാർ': 'services_repair',
+            'റിപ്പയർ': 'services_repair',
+            'മൊബൈൽ': 'mobiles_tech',
+            'ഫോൺ': 'mobiles_tech',
+            'ഓട്ടോ': 'vehicles',
+            'ടാക്സി': 'vehicles',
+            'വാഹനം': 'vehicles',
+            'ബസ്': 'vehicles',
             'ഫർണിച്ചർ': 'furniture',
             'മദ്രസ': 'tuition',
             'ട്യൂഷൻ': 'tuition',
-            'വിവാഹം': 'matrimonial',
             'തുണി': 'dress',
             'കട': 'shop',
             'പഞ്ചസാര': 'shop',
-            'വാഹനം': 'vehicles',
-            'ബസ്': 'bus',
             'പഴയത്': 'olx',
             'സ്വർണം': 'gold'
         };
@@ -1302,7 +1413,7 @@
             ]},
             { id: 'd_gold1', category: 'gold', location: 'all', condition: 'Shop / Service', isSold: false, oldPrice: '', mapLink: '', title: 'Kerala Gold & Bridal Jewellery', desc: 'Light-weight 22K gold chains, bangles & bridal sets with low making charges.', phone: '', images: ['https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800'], price: '22K Daily Rate', views: 29, likes: 14 },
             { id: 'd_shop2', category: 'shop', location: 'all', condition: 'New', isSold: false, oldPrice: '₹850', mapLink: '', title: 'Malabar Ladies Dress & Chudidar Collections', desc: 'New cotton chudidar sets, maxi & party wear with Bazaar Offer.', phone: '', images: ['https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800'], price: '₹650', views: 28, likes: 9, products: [
-                { name: 'Cotton Chudidar Material Set', unit: 'Piece', rate: 650, sold: false, img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=500' },
+                { name: 'Cotton Chudidar Material Set', unit: 'Piece', rate: 650, sold: false, img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?500' },
                 { name: 'Daily Wear Maxi', unit: 'Piece', rate: 250, sold: false, img: '' }
             ]}
         ];
@@ -1398,12 +1509,13 @@
 
             const matched = sourceList.filter(item => {
                 if (!item) return false;
+                const itemCat = resolveCategoryId(item.category);
                 const qMatch = queries.some(q =>
                     String(item.title || '').toLowerCase().includes(q.toLowerCase()) ||
                     String(item.desc || '').toLowerCase().includes(q.toLowerCase()) ||
                     (Array.isArray(item.products) && item.products.some(p => String(p.name || '').toLowerCase().includes(q.toLowerCase())))
                 );
-                const cMatch = cats.includes(item.category);
+                const cMatch = cats.includes(itemCat) || cats.includes(item.category);
                 return qMatch || cMatch;
             }).slice(0, 6);
 
@@ -1520,7 +1632,8 @@
             if (newDesc) item.desc = newDesc;
 
             if (editTempPhoto) {
-                item.images = [editTempPhoto, ...(Array.isArray(item.images) ? item.images.slice(0, 3) : [])];
+                const currentImgs = Array.isArray(item.images) ? item.images.filter(img => !img.includes('photo-1523275335684-37898b6baf30')) : [];
+                item.images = [editTempPhoto, ...currentImgs.slice(0, 3)];
             }
             if (editTempVideoUrl) {
                 const existingVids = Array.isArray(item.adVideos) ? item.adVideos : (item.adVideoUrl ? [item.adVideoUrl] : []);
@@ -1551,7 +1664,8 @@
 
         function saveRealListingsCache(list) {
             try {
-                localStorage.setItem('mlb_cached_real_listings_v1', JSON.stringify(list.slice(0, 60)));
+                const realOnly = list.filter(x => x && !String(x.id || '').startsWith('d_'));
+                localStorage.setItem('mlb_cached_real_listings_v1', JSON.stringify(realOnly.slice(0, 80)));
             } catch (e) {}
         }
 
@@ -2070,7 +2184,7 @@
                     <div id="draftShopProductsContainer" class="space-y-1.5"></div>
                 `;
                 renderDraftShopProductsList();
-            } else if (cat === 'veg' || cat === 'groceries' || cat === 'foodnonveg' || cat === 'foodveg') {
+            } else if (cat === 'farming_seeds' || cat === 'groceries') {
                 if (priceLabel) priceLabel.innerText = "Rate (₹):";
                 box.innerHTML = `
                     <p class="text-[10px] font-bold text-emerald-800">⚖️ Unit / Weight (Optional):</p>
@@ -2081,16 +2195,16 @@
                             <option value="2 kg">2 kg</option>
                             <option value="5 kg">5 kg</option>
                             <option value="1 Litre">1 Litre</option>
-                            <option value="Bundle / Packet">Bundle / Packet</option>
+                            <option value="Packet / Bag">Packet / Bag</option>
                             <option value="Per Piece / Plate">Per Piece / Plate</option>
                         </select>
                         <input type="text" id="dynCustomQty" placeholder="Qty (optional)" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
                 `;
-            } else if (cat === 'vehicles' || cat === 'transport' || cat === 'delivery' || cat === 'olx' || cat === 'furniture') {
+            } else if (cat === 'vehicles' || cat === 'mobiles_tech' || cat === 'olx' || cat === 'furniture') {
                 const brandOptions = Object.keys(brandModelsMap).map(b => `<option value="${b}">${b}</option>`).join('');
                 box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">🚗 / 🛋️ Brand & Model (Optional):</p>
+                    <p class="text-[10px] font-bold text-emerald-800">📱 / 🚗 / 🛋️ Brand & Model (Optional):</p>
                     <div class="grid grid-cols-2 gap-1.5">
                         <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                             <option value="">-- Brand --</option>
@@ -2102,22 +2216,12 @@
                     </div>
                     <input type="text" id="dynCustomModelInput" placeholder="Model / Type (optional)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                 `;
-            } else if (cat === 'matrimonial') {
-                if (titleLabel) titleLabel.innerText = "Profile Name / Bureau:";
-                if (priceWrapper) priceWrapper.classList.add('hidden');
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">💍 Profile Info (Optional):</p>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <input type="text" id="dynMatAge" placeholder="Age (e.g. 25)" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynMatEdu" placeholder="Education / Job" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
-                `;
-            } else if (cat === 'rooms' || cat === 'jobs' || cat === 'tuition' || cat === 'bus') {
+            } else if (cat === 'rooms' || cat === 'jobs' || cat === 'tuition' || cat === 'services_repair') {
                 box.innerHTML = `
                     <p class="text-[10px] font-bold text-emerald-800">📌 Quick Info (Optional):</p>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <input type="text" id="dynBusRoute" placeholder="Route / Role / Type" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynBusTiming" placeholder="Timing / Rent" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynBusRoute" placeholder="Service / Area / Role" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                        <input type="text" id="dynBusTiming" placeholder="Timing / Charge" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
                     </div>
                 `;
             } else {
@@ -2145,7 +2249,7 @@
                 if (!rawDesc && cleanProducts.length) {
                     finalDesc = cleanProducts.slice(0, 4).map(p => `${p.name}: ₹${p.rate}/${p.unit}${p.sold ? ' (Sold)' : ''}`).join(' • ');
                 }
-            } else if (cat === 'vehicles' || cat === 'transport' || cat === 'delivery' || cat === 'olx' || cat === 'furniture') {
+            } else if (cat === 'vehicles' || cat === 'mobiles_tech' || cat === 'olx' || cat === 'furniture') {
                 const brand = (document.getElementById('dynBrandSelect')?.value || '').trim();
                 const selectedModel = (document.getElementById('dynModelSelect')?.value || '').trim();
                 const customModel = (document.getElementById('dynCustomModelInput')?.value || '').trim();
@@ -2154,22 +2258,14 @@
                 if (infoParts.length) {
                     finalDesc = `${infoParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
                 }
-            } else if (cat === 'groceries' || cat === 'veg' || cat === 'foodnonveg' || cat === 'foodveg') {
+            } else if (cat === 'groceries' || cat === 'farming_seeds') {
                 const unitSel = document.getElementById('dynUnitType')?.value || '';
                 const customQty = (document.getElementById('dynCustomQty')?.value || '').trim();
                 const unitText = customQty || unitSel;
                 if (unitText && rawPrice) {
                     finalPrice = `${formattedRate} / ${unitText}`;
                 }
-            } else if (cat === 'matrimonial') {
-                const age = (document.getElementById('dynMatAge')?.value || '').trim();
-                const edu = (document.getElementById('dynMatEdu')?.value || '').trim();
-                const matParts = [age ? `Age: ${age}` : '', edu].filter(Boolean);
-                finalPrice = age ? `Age: ${age}` : 'Proposal';
-                if (matParts.length) {
-                    finalDesc = `${matParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
-                }
-            } else if (cat === 'bus' || cat === 'jobs' || cat === 'tuition' || cat === 'rooms') {
+            } else if (cat === 'rooms' || cat === 'jobs' || cat === 'tuition' || cat === 'services_repair') {
                 const route = (document.getElementById('dynBusRoute')?.value || '').trim();
                 const timing = (document.getElementById('dynBusTiming')?.value || '').trim();
                 const busParts = [route, timing ? `Timing: ${timing}` : ''].filter(Boolean);
@@ -2295,7 +2391,7 @@
                             <option value="Packet" ${p.unit === 'Packet' ? 'selected' : ''}>Packet</option>
                             <option value="Set" ${p.unit === 'Set' ? 'selected' : ''}>Set</option>
                         </select>
-                        <input type="number" value="${p.rate || ''}" oninput="editingShopProducts[${idx}].rate = this.value" placeholder="Offer / Daily Rate (₹)" class="p-1.5 border rounded-lg bg-white text-xs">
+                        <input type="number" value="${p.rate || ''}" oninput="editingShopProducts[${idx}].rate = this.value" placeholder="Offer / Today Rate (₹)" class="p-1.5 border rounded-lg bg-white text-xs">
                     </div>
                 </div>
             `).join('');
@@ -2742,6 +2838,7 @@
             const targetPhone = getTargetWhatsAppPhone(phone);
             waBtn.href = buildWhatsAppUrl(targetPhone, `Manjeri Local Bazaar\nInquiry regarding video: ${title}`);
 
+            vid.muted = false;
             vid.src = url;
             modal.classList.remove('hidden');
             vid.play().catch(() => {});
@@ -2762,22 +2859,26 @@
                 container.innerHTML = `<p class="text-gray-400 text-[11px]">No pending videos waiting.</p>`;
                 return;
             }
-            container.innerHTML = cachedPendingVideos.map(v => `
-                <div class="bg-white p-2.5 rounded-xl border border-emerald-200 space-y-1.5 shadow-xs">
-                    <div class="flex justify-between items-center">
-                        <h4 class="font-bold text-gray-900">${v.title}</h4>
-                        <span class="text-[10px] text-gray-500">${v.phone ? '📞 ' + v.phone : ''}</span>
+            container.innerHTML = cachedPendingVideos.map(v => {
+                const safeTitle = String(v.title || 'bazaar-video').replace(/'/g, "\\'");
+                const safeUrl = String(v.url || '').replace(/'/g, "\\'");
+                return `
+                    <div class="bg-white p-2.5 rounded-xl border border-emerald-200 space-y-1.5 shadow-xs">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-gray-900">${v.title}</h4>
+                            <span class="text-[10px] text-gray-500">${v.phone ? '📞 ' + v.phone : ''}</span>
+                        </div>
+                        <div class="mlb-fine-video-line bg-black">
+                            <video src="${v.url}" controls playsinline class="w-full h-64 object-cover"></video>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <button type="button" onclick="approveVideoReel('${v.id}')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg font-bold">✅ Approve</button>
+                            ${isAdminLoggedIn ? `<button type="button" onclick="downloadRemoteVideo('${safeUrl}', '${safeTitle}')" class="bg-emerald-100 text-emerald-900 px-2.5 py-1.5 rounded-lg font-bold">⬇️ Save</button>` : ''}
+                            <button type="button" onclick="rejectVideoReel('${v.id}')" class="bg-red-100 text-red-700 px-2.5 py-1.5 rounded-lg font-bold">🗑️ Delete</button>
+                        </div>
                     </div>
-                    <div class="mlb-fine-video-line bg-black">
-                        <video src="${v.url}" controls playsinline class="w-full h-64 object-cover"></video>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 pt-1">
-                        <button type="button" onclick="approveVideoReel('${v.id}')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg font-bold">✅ Approve</button>
-                        ${isAdminLoggedIn ? `<a href="${v.url}" download="${(v.title || 'bazaar-video').replace(/[^a-z0-9]/gi, '_')}.mp4" target="_blank" class="bg-emerald-100 text-emerald-900 px-2.5 py-1.5 rounded-lg font-bold">⬇️ Save</a>` : ''}
-                        <button type="button" onclick="rejectVideoReel('${v.id}')" class="bg-red-100 text-red-700 px-2.5 py-1.5 rounded-lg font-bold">🗑️ Delete</button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function approveVideoReel(id) {
@@ -2845,14 +2946,15 @@
                 const viewsCount = v.views || 0;
                 const likesCount = v.likes || 0;
                 const delBtn = isAdminLoggedIn ? `<button type="button" onclick="deleteApprovedReel('${v.id}')" class="text-red-600 text-[11px] font-bold">🗑️ Delete</button>` : '';
-                const saveBtn = isAdminLoggedIn ? `<a href="${v.url}" download="${(v.title || 'manjeri-reel').replace(/[^a-z0-9]/gi, '_')}.mp4" target="_blank" class="bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold">⬇️ Save</a>` : '';
                 const safeTitle = String(v.title || '').replace(/'/g, "\\'");
+                const safeUrl = String(v.url || '').replace(/'/g, "\\'");
+                const saveBtn = isAdminLoggedIn ? `<button type="button" onclick="downloadRemoteVideo('${safeUrl}', '${safeTitle}')" class="bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold">⬇️ Save</button>` : '';
 
                 return `
                     <div class="bg-white mlb-brand-frame rounded-2xl shadow-sm overflow-hidden">
                         <div class="flex justify-between items-center pr-3">
                             <span class="mlb-brand-tag">Manjeri Local Bazaar</span>
-                            <button type="button" onclick="openFullScreenReel('${v.url}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="text-[10px] font-bold text-emerald-800">⛶ Full Screen</button>
+                            <button type="button" onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="text-[10px] font-bold text-emerald-800">⛶ Full Screen</button>
                         </div>
                         <div class="p-3 space-y-2">
                             <div class="flex justify-between items-center">
@@ -2867,10 +2969,10 @@
                                 </div>
                             </div>
                             <div class="mlb-fine-video-line mlb-poster-bg">
-                                <div onclick="openFullScreenReel('${v.url}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="relative cursor-pointer overflow-hidden">
-                                    <video src="${v.url}" muted playsinline preload="metadata" class="w-full h-96 object-cover pointer-events-none"></video>
-                                    <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
-                                        <span class="bg-emerald-700/90 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg">▶ Tap for Full-Screen Reel</span>
+                                <div onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="relative cursor-pointer overflow-hidden">
+                                    <video src="${v.url}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-96 object-cover"></video>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow">
+                                        🔊 Tap for Sound & Full Screen
                                     </div>
                                 </div>
                             </div>
@@ -2884,6 +2986,7 @@
                     </div>
                 `;
             }).join('');
+            initScreenVideoAutoplay();
         }
 
         function toggleMaveliSpeech() {
@@ -2948,9 +3051,9 @@
 
         function buildMaveliReply(q) {
             if (maveliLang === 'ml') {
-                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. ഇന്നത്തെ സ്വർണ്ണവില (22K ₹" + goldRateState.rate22k + "), കടകൾ, ബിരിയാണി, റൂം, ഓട്ടോ, ഫർണിച്ചർ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
+                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. ഇന്നത്തെ സ്വർണ്ണവില (22K ₹" + goldRateState.rate22k + "), കടകൾ, എസി/സോളാർ, വിത്ത്, മൊബൈൽ, ബിരിയാണി, റൂം, ഓട്ടോ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
             }
-            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Today's 22K gold rate is ₹" + goldRateState.rate22k + "/g. Ask me about Kerala shops, stock, offers, Biryani, Rooms, Auto, or Furniture!";
+            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Today's 22K gold rate is ₹" + goldRateState.rate22k + "/g. Ask me about Kerala shops, AC/Solar, seeds, mobiles, Biryani, Rooms, Auto, or Furniture!";
         }
 
         function compressImageToBase64(file, callback) {
@@ -3040,11 +3143,18 @@
         function openListingImageViewer(listingId, startIndex = 0) {
             const item = cachedListings.find(l => l.id === listingId);
             if (!item) return;
-            const media = [];
-            (Array.isArray(item.images) ? item.images : []).forEach(src => media.push({ type: 'image', src }));
             const vids = Array.isArray(item.adVideos) && item.adVideos.length ? item.adVideos : (item.adVideoUrl ? [item.adVideoUrl] : []);
+            const realImgs = Array.isArray(item.images) ? item.images.filter(img => !img.includes('photo-1523275335684-37898b6baf30')) : [];
+            const media = [];
+
+            // Videos first if present
             vids.forEach(vUrl => media.push({ type: 'video', src: vUrl }));
-            if (!media.length) media.push({ type: 'image', src: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600' });
+            if (realImgs.length > 0) {
+                realImgs.forEach(src => media.push({ type: 'image', src }));
+            } else if (media.length === 0) {
+                const fallbackImgs = Array.isArray(item.images) && item.images.length ? item.images : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600'];
+                fallbackImgs.forEach(src => media.push({ type: 'image', src }));
+            }
             openMultiMediaViewer(media, startIndex);
         }
 
@@ -3072,7 +3182,7 @@
                 if (m.type === 'video') {
                     return `
                         <div class="w-full h-full flex-shrink-0 snap-center flex items-center justify-center bg-black">
-                            <video src="${m.src}" controls playsinline class="w-full h-full object-contain"></video>
+                            <video src="${m.src}" controls autoplay playsinline class="w-full h-full object-contain"></video>
                         </div>
                     `;
                 }
@@ -3157,7 +3267,7 @@
 
         function updateCardImageCounter(listingId, activeIdx, totalCount) {
             const badge = document.getElementById(`card-img-badge-${listingId}`);
-            if (badge) badge.innerText = `📷 ${activeIdx + 1}/${totalCount} • Full View`;
+            if (badge) badge.innerText = `🎬 ${activeIdx + 1}/${totalCount} • Full View`;
             for (let i = 0; i < totalCount; i++) {
                 const dot = document.getElementById(`card-dot-${listingId}-${i}`);
                 if (dot) {
@@ -3183,8 +3293,12 @@
                 tracks.forEach(track => {
                     const total = parseInt(track.dataset.total || '1', 10);
                     if (total <= 1 || !track.offsetParent) return;
-                    const listingId = track.dataset.listingId;
+                    // Do not auto-slide away while a video slide is currently active
                     const curr = parseInt(track.dataset.activeIdx || '0', 10);
+                    const hasVidFirst = track.dataset.videoFirst === '1';
+                    if (hasVidFirst && curr === 0) return;
+
+                    const listingId = track.dataset.listingId;
                     const next = (curr + 1) % total;
                     const w = track.clientWidth || 280;
                     track.dataset.activeIdx = String(next);
@@ -3393,10 +3507,11 @@
             modal.classList.remove('hidden');
             renderCategoryDropdowns();
 
+            const mappedActive = resolveCategoryId(activeCategory);
             if (activeCategory && activeCategory !== 'all') {
                 const catSel = document.getElementById('userAdCat');
-                if (catSel && Array.from(catSel.options).some(o => o.value === activeCategory)) {
-                    catSel.value = activeCategory;
+                if (catSel && Array.from(catSel.options).some(o => o.value === mappedActive)) {
+                    catSel.value = mappedActive;
                 }
             }
             renderCategorySpecificFields();
@@ -3511,7 +3626,7 @@
         }
 
         function saveCategoryOrderNow(showMsg = false) {
-            try { localStorage.setItem('manjeri_categories_v6', JSON.stringify(categories)); } catch (e) {}
+            try { localStorage.setItem('manjeri_categories_v7', JSON.stringify(categories)); } catch (e) {}
             db.ref('settings/categoriesOrder').set(categories).then(() => {
                 if (showMsg) alert("Category order saved live on all phones!");
             }).catch(() => {
@@ -3662,6 +3777,10 @@
                         .map(key => {
                             const row = data[key];
                             if (!row || typeof row !== 'object') return null;
+                            const vids = Array.isArray(row.adVideos) ? row.adVideos : (row.adVideoUrl ? [row.adVideoUrl] : []);
+                            const defaultImgs = Array.isArray(row.images) && row.images.length
+                                ? row.images
+                                : (vids.length > 0 ? [] : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600']);
                             return {
                                 id: key,
                                 category: row.category || 'others',
@@ -3674,9 +3793,9 @@
                                 desc: row.desc || '',
                                 phone: row.phone || '',
                                 price: row.price || 'Contact',
-                                images: Array.isArray(row.images) && row.images.length ? row.images : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600'],
-                                adVideos: Array.isArray(row.adVideos) ? row.adVideos : (row.adVideoUrl ? [row.adVideoUrl] : []),
-                                adVideoUrl: row.adVideoUrl || (Array.isArray(row.adVideos) && row.adVideos[0] ? row.adVideos[0] : ''),
+                                images: defaultImgs,
+                                adVideos: vids,
+                                adVideoUrl: row.adVideoUrl || (vids[0] || ''),
                                 products: Array.isArray(row.products) ? row.products : [],
                                 views: row.views || 0,
                                 likes: row.likes || 0
@@ -3775,7 +3894,7 @@
                 const remoteOrder = snapshot.val();
                 if (Array.isArray(remoteOrder) && remoteOrder.length >= 2) {
                     categories = normalizeCategoriesList(remoteOrder);
-                    try { localStorage.setItem('manjeri_categories_v6', JSON.stringify(categories)); } catch (e) {}
+                    try { localStorage.setItem('manjeri_categories_v7', JSON.stringify(categories)); } catch (e) {}
                     renderCategoriesBar();
                     renderCategoryDropdowns();
                     if (!document.getElementById('adminApprovalModal').classList.contains('hidden')) {
@@ -3953,7 +4072,14 @@
             }
 
             const { finalPrice, finalDesc, cleanProducts } = collectCategorySpecificData(cat, rawPrice, rawDesc);
-            let imageUrls = selectedUserPhotos.length > 0 ? selectedUserPhotos : ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"];
+
+            // Do not insert demo placeholder photo if user uploaded video(s) without photos
+            let imageUrls = [];
+            if (selectedUserPhotos.length > 0) {
+                imageUrls = [...selectedUserPhotos];
+            } else if (uploadedAdVideos.length === 0) {
+                imageUrls = ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"];
+            }
 
             const adPayload = {
                 category: cat,
@@ -4019,7 +4145,7 @@
             container.innerHTML = cachedPending.length === 0 ? `<p class="text-gray-400 text-[11px]">No pending ads waiting.</p>` : cachedPending.map(item => `
                 <div class="bg-white p-2.5 rounded border space-y-1.5 shadow-xs">
                     <div class="flex items-center gap-2">
-                        <img src="${item.images ? item.images[0] : ''}" class="w-12 h-12 rounded object-cover bg-emerald-50 border">
+                        <img src="${(item.images && item.images[0]) ? item.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'}" class="w-12 h-12 rounded object-cover bg-emerald-50 border">
                         <div>
                             <h4 class="font-bold text-gray-900">${item.title} (${formatRupeePrice(item.price)})</h4>
                             <span class="text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded uppercase font-bold">${item.category} • ${item.location || 'all'}</span>
@@ -4114,7 +4240,7 @@
             container.innerHTML = wishlist.length === 0 ? `<p class="text-xs text-gray-500 text-center py-6">Wishlist is empty ❤️</p>` : wishlist.map(item => `
                 <div class="bg-white mlb-brand-frame p-3 rounded-2xl shadow-sm flex justify-between items-center">
                     <div class="flex items-center gap-3">
-                        <img src="${item.images[0]}" class="w-12 h-12 rounded-xl object-cover bg-emerald-50">
+                        <img src="${(item.images && item.images[0]) ? item.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300'}" class="w-12 h-12 rounded-xl object-cover bg-emerald-50">
                         <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-xs text-emerald-700 font-bold">${formatRupeePrice(item.price)}</p></div>
                     </div>
                     <button type="button" onclick="toggleWishlist('${item.id}')" class="text-red-500 text-xs font-bold px-2 py-1 bg-red-50 rounded-lg">Remove</button>
@@ -4133,7 +4259,7 @@
                 return `
                     <div class="bg-white mlb-brand-frame p-3 rounded-2xl shadow-sm flex justify-between items-center">
                         <div class="flex items-center gap-3">
-                            <img src="${item.images[0]}" class="w-12 h-12 rounded-xl object-cover bg-emerald-50">
+                            <img src="${(item.images && item.images[0]) ? item.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300'}" class="w-12 h-12 rounded-xl object-cover bg-emerald-50">
                             <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-xs text-emerald-700 font-bold">${dispPrice}</p></div>
                         </div>
                         <a href="${waHref}" target="_blank" onclick="logBookingInquiry('${item.title}', '${dispPrice}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-[10px] px-3 py-1.5 rounded-xl font-bold">WhatsApp</a>
@@ -4198,6 +4324,15 @@
             box.classList.remove('hidden');
         }
 
+        function findMalayalamMappedCategory(queryText) {
+            if (!queryText) return null;
+            if (malayalamKeywordMap[queryText]) return malayalamKeywordMap[queryText];
+            for (const [mlWord, catId] of Object.entries(malayalamKeywordMap)) {
+                if (queryText.includes(mlWord)) return catId;
+            }
+            return null;
+        }
+
         function renderListings(cat = 'all', q = '') {
             activeCategory = cat;
             let container = document.getElementById('listingsContainer');
@@ -4214,25 +4349,30 @@
 
             const sourceList = cachedListings.length > 0 ? cachedListings : defaultListings;
             let queryLower = (q || '').toLowerCase().trim();
-            let mappedCat = malayalamKeywordMap[queryLower] || null;
+            let mappedCat = findMalayalamMappedCategory(queryLower);
 
             renderRecentPreferences(sourceList);
             updateShopRateComparison(queryLower, sourceList);
 
             let filtered = sourceList.filter(item => {
                 if (!item || typeof item !== 'object') return false;
-                let matchesCat = (cat === 'all' || item.category === cat || (mappedCat && item.category === mappedCat));
+                const resolvedItemCat = resolveCategoryId(item.category);
+                let matchesCat = (cat === 'all' || resolvedItemCat === cat || item.category === cat || (mappedCat && resolvedItemCat === mappedCat));
                 let titleStr = String(item.title || '').toLowerCase();
                 let descStr = String(item.desc || '').toLowerCase();
                 let prodStr = Array.isArray(item.products) ? item.products.map(p => String(p.name || '').toLowerCase()).join(' ') : '';
                 let itemLoc = String(item.location || 'all').toLowerCase();
                 let matchesLoc = (selectedLocation === 'all' || itemLoc === 'all' || itemLoc === selectedLocation.toLowerCase() || titleStr.includes(selectedLocation.toLowerCase()) || descStr.includes(selectedLocation.toLowerCase()));
-                let matchesSearch = !queryLower || titleStr.includes(queryLower) || descStr.includes(queryLower) || prodStr.includes(queryLower) || (mappedCat && item.category === mappedCat);
+                let matchesSearch = !queryLower || titleStr.includes(queryLower) || descStr.includes(queryLower) || prodStr.includes(queryLower) || (mappedCat && resolvedItemCat === mappedCat);
                 return matchesCat && matchesLoc && matchesSearch;
             });
 
             if (!filtered.length && selectedLocation !== 'all' && !queryLower) {
-                filtered = sourceList.filter(item => item && (cat === 'all' || item.category === cat));
+                filtered = sourceList.filter(item => {
+                    if (!item) return false;
+                    const resolvedItemCat = resolveCategoryId(item.category);
+                    return (cat === 'all' || resolvedItemCat === cat || item.category === cat);
+                });
             }
 
             const catObj = categories.find(c => c.id === cat);
@@ -4252,16 +4392,24 @@
             }
 
             const htmlChunks = filtered.map(item => {
-                let imgList = Array.isArray(item.images) && item.images.length > 0 ? item.images : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600'];
                 const vidList = Array.isArray(item.adVideos) && item.adVideos.length > 0 ? item.adVideos : (item.adVideoUrl ? [item.adVideoUrl] : []);
-                let totalSlides = imgList.length + vidList.length;
+                const realImgs = Array.isArray(item.images) ? item.images.filter(img => !img.includes('photo-1523275335684-37898b6baf30')) : [];
+                const hasVideo = vidList.length > 0;
+                const imgList = realImgs.length > 0
+                    ? realImgs
+                    : (hasVideo ? [] : (Array.isArray(item.images) && item.images.length ? item.images : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600']));
+
+                const totalSlides = vidList.length + imgList.length;
+                const videoFirstFlag = hasVideo ? '1' : '0';
+
                 let isWish = wishlist.some(w => w.id === item.id);
                 let isLiked = likedIds.includes(`listings_${item.id}`);
                 let viewsCount = item.views || 0;
                 let likesCount = item.likes || 0;
                 const dispPrice = formatRupeePrice(item.price);
                 const oldPriceHtml = item.oldPrice ? `<span class="line-through text-gray-200/80 text-[10px] mr-1">${item.oldPrice}</span>` : '';
-                const itemCatObj = categories.find(c => c.id === item.category);
+                const resolvedCatId = resolveCategoryId(item.category);
+                const itemCatObj = categories.find(c => c.id === resolvedCatId) || categories.find(c => c.id === item.category);
                 const dispCatName = itemCatObj ? itemCatObj.name : item.category;
                 let adminDelBtn = isAdminLoggedIn ? `<button type="button" onclick="deleteListing('${item.id}')" class="bg-red-50 text-red-600 text-xs px-2 py-1 rounded-lg font-bold">🗑️</button>` : '';
                 const editBtn = canEditItem(item)
@@ -4270,7 +4418,7 @@
                 const targetPhone = getTargetWhatsAppPhone(item.phone);
                 const msg = `Manjeri Local Bazaar\nInquiry: ${item.title} (${dispPrice})`;
                 const waHref = buildWhatsAppUrl(targetPhone, msg);
-                const isShopCard = (item.category === 'shop' || (Array.isArray(item.products) && item.products.length > 0));
+                const isShopCard = (item.category === 'shop' || resolvedCatId === 'shop' || (Array.isArray(item.products) && item.products.length > 0));
                 const condBadge = item.condition && item.condition !== 'Shop / Service'
                     ? `<span class="mlb-shine-badge text-[9px] px-2 py-0.5 rounded-full font-bold uppercase">${item.condition}</span>`
                     : '';
@@ -4281,7 +4429,7 @@
                     ? `<span class="bg-red-600 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow">SOLD</span>`
                     : '';
                 const locLabel = (!item.location || item.location === 'all') ? 'Kerala' : item.location;
-                const dirBtn = (item.mapLink || item.category === 'vehicles' || item.category === 'transport' || item.category === 'shop')
+                const dirBtn = (item.mapLink || item.category === 'vehicles' || resolvedCatId === 'vehicles' || isShopCard)
                     ? `<button type="button" onclick="openDirectionLink('${item.mapLink || ''}', '${String(item.title || '').replace(/'/g, "\\'")}', '${locLabel}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] px-2 py-1 rounded-lg font-bold border border-emerald-300">🧭 Direction</button>`
                     : '';
 
@@ -4291,14 +4439,23 @@
                        </div>`
                     : '';
 
+                // Videos placed first when present
                 const videoSlidesHtml = vidList.map((vUrl, vIdx) => `
-                    <div onclick="openFullScreenReel('${vUrl}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-96 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
-                        <video src="${vUrl}" muted playsinline preload="metadata" class="w-full h-full object-cover pointer-events-none"></video>
-                        <div class="absolute inset-0 bg-black/25 flex items-center justify-center">
-                            <span class="mlb-shine-badge text-xs font-bold px-3.5 py-2 rounded-full shadow">▶ Clip ${vIdx + 1} (Up to 15s)</span>
+                    <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-96 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
+                        <video src="${vUrl}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-full object-cover"></video>
+                        <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
+                            🔊 Tap for Sound (${vIdx + 1}/${vidList.length})
                         </div>
                     </div>
                 `).join('');
+
+                const imageSlidesHtml = imgList.map((i, idx) => `
+                    <img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${vidList.length + idx});" class="w-full h-96 object-cover flex-shrink-0 snap-center cursor-pointer" title="Tap for full screen">
+                `).join('');
+
+                const topBadgeText = hasVideo
+                    ? `🎬 ${1}/${totalSlides} • Video First`
+                    : `📷 ${1}/${totalSlides} • Full View`;
 
                 const shopRatePreviewHtml = isShopCard && Array.isArray(item.products) && item.products.length > 0
                     ? `<div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-2 space-y-1">
@@ -4327,12 +4484,12 @@
                             </div>
                         </div>
                         <div class="relative mlb-poster-bg">
-                            <div onscroll="handleCardTrackScroll(this, '${item.id}', ${totalSlides})" data-listing-id="${item.id}" data-total="${totalSlides}" data-active-idx="0" class="ad-card-slider-track flex overflow-x-auto snap-x snap-mandatory hide-scrollbar scroll-smooth">
-                                ${imgList.map((i, idx) => `<img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${idx});" class="w-full h-96 object-cover flex-shrink-0 snap-center cursor-pointer" title="Tap for full screen">`).join('')}
+                            <div onscroll="handleCardTrackScroll(this, '${item.id}', ${totalSlides})" data-listing-id="${item.id}" data-total="${totalSlides}" data-active-idx="0" data-video-first="${videoFirstFlag}" class="ad-card-slider-track flex overflow-x-auto snap-x snap-mandatory hide-scrollbar scroll-smooth">
                                 ${videoSlidesHtml}
+                                ${imageSlidesHtml}
                             </div>
                             <button type="button" onclick="toggleWishlist('${item.id}')" class="absolute top-2 left-2 bg-white/90 p-1.5 rounded-full text-sm z-10 shadow">${isWish ? '❤️' : '🤍'}</button>
-                            <span id="card-img-badge-${item.id}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', 0);" class="cursor-pointer absolute top-2 right-2 bg-black/75 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold z-10">📷 1/${totalSlides} • Full View</span>
+                            <span id="card-img-badge-${item.id}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', 0);" class="cursor-pointer absolute top-2 right-2 bg-black/75 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold z-10">${topBadgeText}</span>
                             <span class="mlb-shine-badge absolute bottom-2 left-2 text-xs px-3 py-1 rounded-xl font-bold shadow z-10">${oldPriceHtml}${dispPrice}</span>
                             ${dotsHtml}
                         </div>
@@ -4371,6 +4528,7 @@
 
             container.innerHTML = htmlChunks.join('');
             startCardAutoSliders();
+            initScreenVideoAutoplay();
         }
 
         function filterCategory(cat) {
