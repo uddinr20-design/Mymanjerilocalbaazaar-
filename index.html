@@ -234,14 +234,11 @@
             </button>
         </div>
 
-        <!-- Today Gold Rate & Jewellery Quick Strip -->
-        <div id="goldRateCardBox" class="mlb-brand-frame bg-gradient-to-r from-emerald-50 via-white to-amber-50 rounded-2xl p-3 space-y-2">
+        <!-- Gold Rate Strip (Shown only when Gold & Jewellery category is active) -->
+        <div id="goldRateCardBox" class="hidden mlb-brand-frame bg-gradient-to-r from-emerald-50 via-white to-amber-50 rounded-2xl p-3 space-y-2">
             <div class="flex justify-between items-center">
                 <span class="mlb-offer-shine text-[9px] font-bold px-2.5 py-0.5 rounded-full">✨ Today Gold Rate • Kerala</span>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="filterCategory('gold')" class="text-[10px] font-bold text-emerald-800 underline">Jewellery Ads →</button>
-                    <button type="button" onclick="openGoldRateModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shadow">✏️ Update Rate</button>
-                </div>
+                <button type="button" onclick="openGoldRateModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shadow">✏️ Update Rate</button>
             </div>
             <div class="grid grid-cols-2 gap-2 text-center">
                 <div class="bg-white/90 border border-emerald-200 rounded-xl p-2">
@@ -867,7 +864,7 @@
             <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-300 flex items-center justify-between gap-2">
                 <div>
                     <p class="font-bold text-emerald-950 text-xs">🎬 Admin 60s Video & Save</p>
-                    <p class="text-[10px] text-emerald-800">Upload up to 60s video & save/delete</p>
+                    <p class="text-[10px] text-emerald-800">Upload up to 60s video & save with frame</p>
                 </div>
                 <button type="button" onclick="closeAdminApprovalModal(); openVideoUploadModal(true);" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 rounded-xl font-bold text-[10px] shadow">
                     + 60s Video
@@ -1080,7 +1077,139 @@
             interestClicks: parseInt(localStorage.getItem('mlb_interest_clicks') || '0', 10)
         };
 
-        // Fix admin panel video download failure (Cloudinary CORS / fl_attachment fallback)
+        function getVideoTimestamp(v) {
+            if (!v) return 0;
+            if (typeof v.createdTimestamp === 'number' && v.createdTimestamp > 0) return v.createdTimestamp;
+            if (typeof v.id === 'string' && v.id.startsWith('vid_')) {
+                const parsed = parseInt(v.id.replace('vid_', ''), 10);
+                if (!Number.isNaN(parsed)) return parsed;
+            }
+            if (v.createdAt) {
+                const dt = Date.parse(v.createdAt);
+                if (!Number.isNaN(dt)) return dt;
+            }
+            return 0;
+        }
+
+        function sortVideosNewestFirst(list) {
+            return [...(Array.isArray(list) ? list : [])].sort((a, b) => getVideoTimestamp(b) - getVideoTimestamp(a));
+        }
+
+        // Burn "Manjeri Local Bazaar" frame onto video via Canvas + MediaRecorder
+        async function downloadVideoWithBazaarFrame(url, title = 'manjeri-local-bazaar') {
+            if (!url) {
+                alert("Video link not available.");
+                return;
+            }
+            const cleanBase = String(title || 'manjeri-local-bazaar').trim().replace(/[^a-z0-9_-]/gi, '_') || 'manjeri_video';
+
+            if (typeof MediaRecorder === 'undefined' || !document.createElement('canvas').captureStream) {
+                return downloadRemoteVideo(url, cleanBase);
+            }
+
+            try {
+                const vid = document.createElement('video');
+                vid.crossOrigin = 'anonymous';
+                vid.playsInline = true;
+                vid.muted = true;
+                vid.src = url;
+
+                await new Promise((resolve, reject) => {
+                    vid.onloadedmetadata = resolve;
+                    vid.onerror = reject;
+                });
+
+                const targetW = 720;
+                const targetH = 1280;
+                const canvas = document.createElement('canvas');
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext('2d');
+
+                const stream = canvas.captureStream(30);
+                const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+                    ? 'video/webm;codecs=vp9'
+                    : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+                const recorder = mimeType
+                    ? new MediaRecorder(stream, { mimeType })
+                    : new MediaRecorder(stream);
+
+                const chunks = [];
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+                const donePromise = new Promise((resolve) => {
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+                        const blobUrl = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = blobUrl;
+                        a.download = `${cleanBase}_MLB_Frame.${ext}`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                        resolve();
+                    };
+                });
+
+                recorder.start();
+                await vid.play();
+
+                function drawFrameLoop() {
+                    if (vid.paused || vid.ended) {
+                        if (recorder.state === 'recording') recorder.stop();
+                        return;
+                    }
+                    ctx.fillStyle = '#064e3b';
+                    ctx.fillRect(0, 0, targetW, targetH);
+
+                    // Draw video inside framed area
+                    const padX = 24;
+                    const topBarH = 110;
+                    const botBarH = 120;
+                    const drawW = targetW - padX * 2;
+                    const drawH = targetH - topBarH - botBarH;
+                    ctx.drawImage(vid, padX, topBarH, drawW, drawH);
+
+                    // Frame border
+                    ctx.strokeStyle = '#10b981';
+                    ctx.lineWidth = 10;
+                    ctx.strokeRect(padX, topBarH, drawW, drawH);
+
+                    // Top frame header
+                    ctx.fillStyle = '#047857';
+                    ctx.fillRect(0, 0, targetW, topBarH);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 30px Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('MANJERI LOCAL BAZAAR', targetW / 2, 52);
+                    ctx.fillStyle = '#fde68a';
+                    ctx.font = 'bold 22px Arial, sans-serif';
+                    ctx.fillText('മഞ്ചേരി ലോക്കൽ ബസാർ • 0% Commission', targetW / 2, 88);
+
+                    // Bottom frame footer
+                    ctx.fillStyle = '#065f46';
+                    ctx.fillRect(0, targetH - botBarH, targetW, botBarH);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 24px Arial, sans-serif';
+                    ctx.fillText(String(title || 'Local Offer').slice(0, 36), targetW / 2, targetH - 68);
+                    ctx.fillStyle = '#a7f3d0';
+                    ctx.font = '18px Arial, sans-serif';
+                    ctx.fillText("Kerala's Own Local Marketplace", targetW / 2, targetH - 30);
+
+                    requestAnimationFrame(drawFrameLoop);
+                }
+
+                drawFrameLoop();
+                await donePromise;
+            } catch (err) {
+                downloadRemoteVideo(url, cleanBase);
+            }
+        }
+
         function buildAttachmentDownloadUrl(rawUrl, filename) {
             const safeName = (filename || 'manjeri-bazaar-video').replace(/[^a-z0-9_-]/gi, '_');
             if (/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(rawUrl)) {
@@ -1098,7 +1227,6 @@
             const cleanBase = String(title || 'manjeri-local-bazaar').trim().replace(/[^a-z0-9_-]/gi, '_') || 'manjeri_video';
             const fileName = `${cleanBase}.mp4`;
 
-            // Try Blob download first so browser saves file directly without CORS failure
             try {
                 const resp = await fetch(url, { mode: 'cors' });
                 if (resp.ok) {
@@ -1113,11 +1241,8 @@
                     setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
                     return;
                 }
-            } catch (e) {
-                // Fallback below
-            }
+            } catch (e) {}
 
-            // Fallback: Cloudinary fl_attachment URL
             const attachUrl = buildAttachmentDownloadUrl(url, cleanBase);
             const a = document.createElement('a');
             a.href = attachUrl;
@@ -1129,7 +1254,6 @@
             document.body.removeChild(a);
         }
 
-        // Autoplay muted video when visible on screen
         function initScreenVideoAutoplay() {
             if (screenAutoPlayObserver) {
                 screenAutoPlayObserver.disconnect();
@@ -1239,37 +1363,16 @@
             services_repair: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120",
             farming_seeds: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
             mobiles_tech: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
-            gold: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=120",
-            rooms: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120",
-            footwear: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=120",
             groceries: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
-            palliative: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=120",
-            crockery: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=120",
-            others: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120",
-            transport: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=120",
-            foodnonveg: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=120",
-            foodveg: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=120",
-            dress: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=120",
-            olx: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
+            rooms: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120",
             vehicles: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=120",
-            jobs: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=120",
-            tiles: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=120",
-            beauty: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=120",
-            tailors: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=120",
-            tuition: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=120",
-            delivery: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=120",
+            dress: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=120",
             furniture: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=120",
-            veg: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=120",
-            bus: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=120",
-            matrimonial: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=120",
-            travels: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=120",
-            gym: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=120",
-            music: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=120",
-            videographer: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=120",
-            workers: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120",
-            books: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=120",
-            emergency: "https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=120",
-            namaz: "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=120"
+            gold: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=120",
+            jobs: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=120",
+            tuition: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=120",
+            olx: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
+            others: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120"
         };
 
         function getDefaultProductDemoImage(productName = "") {
@@ -1292,7 +1395,7 @@
             return "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400";
         }
 
-        // Simplified & easy categories while keeping compatibility with existing customer ads
+        // Clean, easy 15 categories
         let defaultCategories = [
             { id: 'all', name: 'All Ads', icon: '🌟' },
             { id: 'shop', name: 'Shops & Stock', icon: '🏬' },
@@ -1311,7 +1414,6 @@
             { id: 'others', name: 'Other Services', icon: '📦' }
         ];
 
-        // Map legacy/split category IDs to simplified categories when displaying
         const legacyCategoryMap = {
             foodnonveg: 'groceries',
             foodveg: 'groceries',
@@ -1326,7 +1428,6 @@
             crockery: 'furniture',
             tiles: 'furniture',
             workers: 'jobs',
-            tuition: 'tuition',
             books: 'tuition',
             palliative: 'others',
             matrimonial: 'others',
@@ -1339,34 +1440,24 @@
 
         function resolveCategoryId(rawCat) {
             const c = String(rawCat || 'others').trim();
-            if (categories.some(item => item.id === c)) return c;
+            if (defaultCategories.some(item => item.id === c)) return c;
             if (legacyCategoryMap[c]) return legacyCategoryMap[c];
             return 'others';
         }
 
         function normalizeCategoriesList(list) {
             if (!Array.isArray(list) || list.length < 2) return defaultCategories;
-            let mapped = list.map(cat => {
+            return list.map(cat => {
                 if (!cat || typeof cat !== 'object') return null;
                 if (cat.id === 'olx' && (!cat.name || cat.name.toLowerCase().includes('olx'))) {
                     return { ...cat, name: 'Used Items' };
                 }
                 return cat;
             }).filter(Boolean);
-            if (!mapped.some(c => c.id === 'shop')) {
-                mapped.splice(1, 0, { id: 'shop', name: 'Shops & Stock', icon: '🏬' });
-            }
-            if (!mapped.some(c => c.id === 'services_repair')) {
-                mapped.splice(2, 0, { id: 'services_repair', name: 'AC, Solar & Repair', icon: '❄️' });
-            }
-            if (!mapped.some(c => c.id === 'farming_seeds')) {
-                mapped.splice(3, 0, { id: 'farming_seeds', name: 'Farming & Seeds', icon: '🌱' });
-            }
-            return mapped;
         }
 
-        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v7'));
-        let categories = normalizeCategoriesList(savedCats);
+        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v8'));
+        let categories = normalizeCategoriesList(savedCats || defaultCategories);
 
         const malayalamKeywordMap = {
             'റൂം': 'rooms',
@@ -1437,8 +1528,18 @@
             }
             if (hint) {
                 hint.innerText = isAdminLoggedIn
-                    ? "Admin: up to 60s video & save • Users: 15s (1–2 clips)"
+                    ? "Admin: up to 60s video & save with frame • Users: 15s"
                     : "Watch & upload local videos (up to 15s)";
+            }
+        }
+
+        function syncGoldRateVisibility(cat) {
+            const goldBox = document.getElementById('goldRateCardBox');
+            if (!goldBox) return;
+            if (cat === 'gold') {
+                goldBox.classList.remove('hidden');
+            } else {
+                goldBox.classList.add('hidden');
             }
         }
 
@@ -1665,7 +1766,7 @@
         function saveRealListingsCache(list) {
             try {
                 const realOnly = list.filter(x => x && !String(x.id || '').startsWith('d_'));
-                localStorage.setItem('mlb_cached_real_listings_v1', JSON.stringify(realOnly.slice(0, 80)));
+                localStorage.setItem('mlb_cached_real_listings_v1', JSON.stringify(realOnly.slice(0, 120)));
             } catch (e) {}
         }
 
@@ -1806,8 +1907,8 @@
 
         function saveReelCache() {
             try {
-                localStorage.setItem('mlb_pending_videos_v1', JSON.stringify(cachedPendingVideos));
-                localStorage.setItem('mlb_approved_videos_v1', JSON.stringify(cachedApprovedVideos));
+                localStorage.setItem('mlb_pending_videos_v1', JSON.stringify(sortVideosNewestFirst(cachedPendingVideos)));
+                localStorage.setItem('mlb_approved_videos_v1', JSON.stringify(sortVideosNewestFirst(cachedApprovedVideos)));
             } catch (e) {}
         }
 
@@ -2642,13 +2743,8 @@
                 alert("Pick a video first.");
                 return;
             }
-            const title = (document.getElementById('reelTitleInput')?.value || 'manjeri-local-bazaar').trim().replace(/[^a-z0-9]/gi, '_');
-            const a = document.createElement('a');
-            a.href = href;
-            a.download = `${title}.mp4`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const title = (document.getElementById('reelTitleInput')?.value || 'manjeri-local-bazaar').trim();
+            downloadVideoWithBazaarFrame(href, title);
         }
 
         function validateReelDuration(input) {
@@ -2756,7 +2852,8 @@
                     bar.style.width = "100%";
                     txt.textContent = "Uploaded! Saving...";
 
-                    const localId = "vid_" + Date.now();
+                    const nowTs = Date.now();
+                    const localId = "vid_" + nowTs;
                     const newVideoObj = {
                         id: localId,
                         title,
@@ -2764,11 +2861,12 @@
                         url: videoUrl,
                         views: 0,
                         likes: 0,
-                        createdAt: new Date().toLocaleString()
+                        createdTimestamp: nowTs,
+                        createdAt: new Date(nowTs).toLocaleString()
                     };
 
                     if (isAdminStudioVideoMode && isAdminLoggedIn) {
-                        cachedApprovedVideos.unshift(newVideoObj);
+                        cachedApprovedVideos = sortVideosNewestFirst([newVideoObj, ...cachedApprovedVideos]);
                         saveReelCache();
                         renderApprovedReels();
                         db.ref('approved_videos').push({
@@ -2777,10 +2875,11 @@
                             url: videoUrl,
                             views: 0,
                             likes: 0,
+                            createdTimestamp: nowTs,
                             createdAt: newVideoObj.createdAt
                         }).catch(() => {});
                     } else {
-                        cachedPendingVideos.unshift(newVideoObj);
+                        cachedPendingVideos = sortVideosNewestFirst([newVideoObj, ...cachedPendingVideos]);
                         saveReelCache();
                         checkPendingCount();
                         renderPendingVideos();
@@ -2792,6 +2891,7 @@
                             url: videoUrl,
                             views: 0,
                             likes: 0,
+                            createdTimestamp: nowTs,
                             createdAt: newVideoObj.createdAt
                         }).catch(() => {});
 
@@ -2855,6 +2955,7 @@
         function renderPendingVideos() {
             const container = document.getElementById('pendingVideosContainer');
             if (!container) return;
+            cachedPendingVideos = sortVideosNewestFirst(cachedPendingVideos);
             if (!cachedPendingVideos.length) {
                 container.innerHTML = `<p class="text-gray-400 text-[11px]">No pending videos waiting.</p>`;
                 return;
@@ -2873,7 +2974,7 @@
                         </div>
                         <div class="flex flex-wrap gap-1.5 pt-1">
                             <button type="button" onclick="approveVideoReel('${v.id}')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg font-bold">✅ Approve</button>
-                            ${isAdminLoggedIn ? `<button type="button" onclick="downloadRemoteVideo('${safeUrl}', '${safeTitle}')" class="bg-emerald-100 text-emerald-900 px-2.5 py-1.5 rounded-lg font-bold">⬇️ Save</button>` : ''}
+                            ${isAdminLoggedIn ? `<button type="button" onclick="downloadVideoWithBazaarFrame('${safeUrl}', '${safeTitle}')" class="bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg font-bold">🖼️ Save Frame</button>` : ''}
                             <button type="button" onclick="rejectVideoReel('${v.id}')" class="bg-red-100 text-red-700 px-2.5 py-1.5 rounded-lg font-bold">🗑️ Delete</button>
                         </div>
                     </div>
@@ -2887,8 +2988,9 @@
             const [item] = cachedPendingVideos.splice(idx, 1);
             item.views = item.views || 0;
             item.likes = item.likes || 0;
+            item.createdTimestamp = item.createdTimestamp || Date.now();
 
-            cachedApprovedVideos.unshift(item);
+            cachedApprovedVideos = sortVideosNewestFirst([item, ...cachedApprovedVideos]);
             saveReelCache();
             checkPendingCount();
             renderPendingVideos();
@@ -2930,6 +3032,7 @@
             syncAdminRoleUI();
             const container = document.getElementById('approvedReelsContainer');
             if (!container) return;
+            cachedApprovedVideos = sortVideosNewestFirst(cachedApprovedVideos);
             if (!cachedApprovedVideos.length) {
                 container.innerHTML = `
                     <div class="bg-white mlb-brand-frame p-6 rounded-2xl text-center space-y-2">
@@ -2948,7 +3051,8 @@
                 const delBtn = isAdminLoggedIn ? `<button type="button" onclick="deleteApprovedReel('${v.id}')" class="text-red-600 text-[11px] font-bold">🗑️ Delete</button>` : '';
                 const safeTitle = String(v.title || '').replace(/'/g, "\\'");
                 const safeUrl = String(v.url || '').replace(/'/g, "\\'");
-                const saveBtn = isAdminLoggedIn ? `<button type="button" onclick="downloadRemoteVideo('${safeUrl}', '${safeTitle}')" class="bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold">⬇️ Save</button>` : '';
+                const saveFrameBtn = isAdminLoggedIn ? `<button type="button" onclick="downloadVideoWithBazaarFrame('${safeUrl}', '${safeTitle}')" class="bg-emerald-700 text-white text-[10px] px-2 py-1 rounded-lg font-bold">🖼️ Frame</button>` : '';
+                const saveRawBtn = isAdminLoggedIn ? `<button type="button" onclick="downloadRemoteVideo('${safeUrl}', '${safeTitle}')" class="bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold">⬇️ Raw</button>` : '';
 
                 return `
                     <div class="bg-white mlb-brand-frame rounded-2xl shadow-sm overflow-hidden">
@@ -2957,14 +3061,15 @@
                             <button type="button" onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="text-[10px] font-bold text-emerald-800">⛶ Full Screen</button>
                         </div>
                         <div class="p-3 space-y-2">
-                            <div class="flex justify-between items-center">
-                                <div>
-                                    <h4 class="font-bold text-xs text-gray-900">${v.title}</h4>
+                            <div class="flex justify-between items-center gap-1">
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-xs text-gray-900 truncate">${v.title}</h4>
                                     <p class="text-[10px] text-gray-500">${v.phone ? '📞 ' + v.phone : "Kerala's Own Local App"}</p>
                                 </div>
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-1.5 flex-shrink-0">
                                     ${delBtn}
-                                    ${saveBtn}
+                                    ${saveFrameBtn}
+                                    ${saveRawBtn}
                                     <a href="${waHref}" target="_blank" onclick="updateInterestCounter('reel_wa')" class="bg-emerald-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold">WhatsApp</a>
                                 </div>
                             </div>
@@ -3051,9 +3156,9 @@
 
         function buildMaveliReply(q) {
             if (maveliLang === 'ml') {
-                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. ഇന്നത്തെ സ്വർണ്ണവില (22K ₹" + goldRateState.rate22k + "), കടകൾ, എസി/സോളാർ, വിത്ത്, മൊബൈൽ, ബിരിയാണി, റൂം, ഓട്ടോ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
+                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. കടകൾ, എസി/സോളാർ, വിത്ത്, മൊബൈൽ, ബിരിയാണി, റൂം, ഓട്ടോ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
             }
-            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Today's 22K gold rate is ₹" + goldRateState.rate22k + "/g. Ask me about Kerala shops, AC/Solar, seeds, mobiles, Biryani, Rooms, Auto, or Furniture!";
+            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Ask me about Kerala shops, AC/Solar, seeds, mobiles, Biryani, Rooms, Auto, or Furniture!";
         }
 
         function compressImageToBase64(file, callback) {
@@ -3147,7 +3252,6 @@
             const realImgs = Array.isArray(item.images) ? item.images.filter(img => !img.includes('photo-1523275335684-37898b6baf30')) : [];
             const media = [];
 
-            // Videos first if present
             vids.forEach(vUrl => media.push({ type: 'video', src: vUrl }));
             if (realImgs.length > 0) {
                 realImgs.forEach(src => media.push({ type: 'image', src }));
@@ -3293,7 +3397,6 @@
                 tracks.forEach(track => {
                     const total = parseInt(track.dataset.total || '1', 10);
                     if (total <= 1 || !track.offsetParent) return;
-                    // Do not auto-slide away while a video slide is currently active
                     const curr = parseInt(track.dataset.activeIdx || '0', 10);
                     const hasVidFirst = track.dataset.videoFirst === '1';
                     if (hasVidFirst && curr === 0) return;
@@ -3626,7 +3729,7 @@
         }
 
         function saveCategoryOrderNow(showMsg = false) {
-            try { localStorage.setItem('manjeri_categories_v7', JSON.stringify(categories)); } catch (e) {}
+            try { localStorage.setItem('manjeri_categories_v8', JSON.stringify(categories)); } catch (e) {}
             db.ref('settings/categoriesOrder').set(categories).then(() => {
                 if (showMsg) alert("Category order saved live on all phones!");
             }).catch(() => {
@@ -3755,6 +3858,7 @@
             syncAdminRoleUI();
             applySeasonalTheme(activeTheme);
             renderGoldRateBox();
+            syncGoldRateVisibility(activeCategory);
             const locSel = document.getElementById('locationFilterSelect');
             if (locSel) locSel.value = selectedLocation;
             handleLocationChange(selectedLocation);
@@ -3827,9 +3931,12 @@
             db.ref('pending_videos').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
-                    const remoteVideos = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
-                    const localOnly = cachedPendingVideos.filter(lv => !remoteVideos.some(rv => rv.url === lv.url));
-                    cachedPendingVideos = [...localOnly, ...remoteVideos];
+                    const remoteVideos = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+                    const merged = [...cachedPendingVideos];
+                    remoteVideos.forEach(rv => {
+                        if (!merged.some(lv => lv.url === rv.url)) merged.push(rv);
+                    });
+                    cachedPendingVideos = sortVideosNewestFirst(merged);
                     saveReelCache();
                 }
                 checkPendingCount();
@@ -3846,9 +3953,12 @@
                         views: 0,
                         likes: 0,
                         ...data[key]
-                    })).reverse();
-                    const localOnlyApproved = cachedApprovedVideos.filter(lv => !remoteApproved.some(rv => rv.url === lv.url));
-                    cachedApprovedVideos = [...localOnlyApproved, ...remoteApproved];
+                    }));
+                    const merged = [...cachedApprovedVideos];
+                    remoteApproved.forEach(rv => {
+                        if (!merged.some(lv => lv.url === rv.url)) merged.push(rv);
+                    });
+                    cachedApprovedVideos = sortVideosNewestFirst(merged);
                     saveReelCache();
                 }
                 if(!document.getElementById('reelsView').classList.contains('hidden')) {
@@ -3894,7 +4004,7 @@
                 const remoteOrder = snapshot.val();
                 if (Array.isArray(remoteOrder) && remoteOrder.length >= 2) {
                     categories = normalizeCategoriesList(remoteOrder);
-                    try { localStorage.setItem('manjeri_categories_v7', JSON.stringify(categories)); } catch (e) {}
+                    try { localStorage.setItem('manjeri_categories_v8', JSON.stringify(categories)); } catch (e) {}
                     renderCategoriesBar();
                     renderCategoryDropdowns();
                     if (!document.getElementById('adminApprovalModal').classList.contains('hidden')) {
@@ -4073,7 +4183,6 @@
 
             const { finalPrice, finalDesc, cleanProducts } = collectCategorySpecificData(cat, rawPrice, rawDesc);
 
-            // Do not insert demo placeholder photo if user uploaded video(s) without photos
             let imageUrls = [];
             if (selectedUserPhotos.length > 0) {
                 imageUrls = [...selectedUserPhotos];
@@ -4335,6 +4444,7 @@
 
         function renderListings(cat = 'all', q = '') {
             activeCategory = cat;
+            syncGoldRateVisibility(cat);
             let container = document.getElementById('listingsContainer');
             let heading = document.getElementById('categoryTitleHeading');
             if(!container) return;
@@ -4439,7 +4549,6 @@
                        </div>`
                     : '';
 
-                // Videos placed first when present
                 const videoSlidesHtml = vidList.map((vUrl, vIdx) => `
                     <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-96 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
                         <video src="${vUrl}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-full object-cover"></video>
@@ -4533,6 +4642,7 @@
 
         function filterCategory(cat) {
             activeCategory = cat;
+            syncGoldRateVisibility(cat);
             trackRecentPreference('', cat);
             renderCategoriesBar();
             renderListings(cat, document.getElementById('searchInput').value);
