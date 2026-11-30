@@ -40,13 +40,14 @@
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         #netlify-badge { display: none !important; }
 
-        .mlb-brand-frame {
+        .mlb-premium-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fcfbf6 100%);
             border: 1.5px solid #059669;
-            box-shadow: 0 2px 10px rgba(4, 120, 87, 0.08);
+            box-shadow: 0 8px 22px rgba(4, 120, 87, 0.09);
             position: relative;
         }
         .mlb-card-accent {
-            border-left: 3px solid #059669;
+            border-left: 4px solid #047857;
         }
         .mlb-brand-tag {
             background: linear-gradient(90deg, #047857 0%, #059669 100%);
@@ -54,24 +55,24 @@
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 0.04em;
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-bottom-right-radius: 10px;
             display: inline-flex;
             align-items: center;
             gap: 4px;
         }
         .mlb-poster-bg {
-            background: #111827;
+            background: #0f172a;
         }
         .mlb-shine-badge {
             background: linear-gradient(110deg, #047857 0%, #059669 55%, #10b981 100%);
             color: #ffffff;
-            box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
+            box-shadow: 0 3px 10px rgba(4, 120, 87, 0.28);
         }
         .mlb-offer-shine {
-            background: linear-gradient(90deg, #047857 0%, #059669 60%, #d97706 100%);
+            background: linear-gradient(90deg, #047857 0%, #059669 58%, #d97706 100%);
             color: #ffffff;
-            box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
+            box-shadow: 0 3px 10px rgba(4, 120, 87, 0.24);
         }
         .mlb-fine-video-line {
             border: 1.5px solid #059669;
@@ -82,50 +83,70 @@
             padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
         }
         .safe-top-header {
-            padding-top: max(0.75rem, env(safe-area-inset-top));
+            padding-top: max(0.65rem, env(safe-area-inset-top));
         }
-        @keyframes kbcSilencePulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
-            50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+        .mlb-reels-swipe-feed {
+            max-height: 76vh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
         }
-        .kbc-silence-active {
-            animation: kbcSilencePulse 1.1s infinite;
-            border-color: #f59e0b !important;
+        .mlb-reel-swipe-item {
+            scroll-snap-align: start;
+        }
+        .mlb-fs-swipe-track {
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .mlb-fs-reel-slide {
+            width: 100%;
+            height: 100vh;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            flex-shrink: 0;
         }
     </style>
 </head>
 <body class="bg-[#fdfbf3] text-gray-900 pb-36">
 
-    <!-- Top Header -->
-    <header id="appMainHeader" class="bg-emerald-700 text-white px-3 pb-3 safe-top-header shadow-md sticky top-0 z-40 transition-colors duration-300">
-        <div class="max-w-md mx-auto flex flex-col gap-2">
+    <!-- Top Header (With Maveli AI, QR, SOS, Location & Language) -->
+    <header id="appMainHeader" class="bg-emerald-700 text-white px-3 pb-2.5 safe-top-header shadow-md fixed top-0 left-0 right-0 z-40 transition-colors duration-300">
+        <div class="max-w-md mx-auto flex flex-col gap-1.5">
             <div id="festiveThemeBar" class="hidden bg-white/15 backdrop-blur-xs rounded-lg px-2.5 py-1 flex justify-between items-center text-[10px] font-semibold">
                 <span id="festiveThemeText">🌙 Manjeri Bazaar Special Season</span>
                 <span class="bg-amber-400 text-emerald-950 px-1.5 py-0.2 rounded font-bold">0% Fee</span>
             </div>
 
             <div class="flex justify-between items-center">
-                <div class="flex items-center gap-2.5">
-                    <button type="button" onclick="openDrawerMenu()" class="bg-emerald-800 hover:bg-emerald-900 text-white w-9 h-9 rounded-xl text-lg font-bold shadow-md flex items-center justify-center border border-emerald-500/40">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button type="button" onclick="openDrawerMenu()" class="bg-emerald-800 hover:bg-emerald-900 text-white w-9 h-9 rounded-xl text-lg font-bold shadow-md flex items-center justify-center border border-emerald-500/40 flex-shrink-0">
                         ☰
                     </button>
-                    <div class="flex items-center gap-2 cursor-pointer select-none" onclick="handleSecretAdminTrigger()" title="Bazaar Hub">
-                        <div class="bg-emerald-800 p-2 rounded-xl text-white text-base shadow-xs border border-emerald-400/30">
+                    <div class="flex items-center gap-2 cursor-pointer select-none min-w-0" onclick="handleSecretAdminTrigger()" title="Bazaar Hub">
+                        <div class="bg-emerald-800 p-2 rounded-xl text-white text-base shadow-xs border border-emerald-400/30 flex-shrink-0">
                             🏪
                         </div>
-                        <div>
-                            <h1 class="text-xs font-bold leading-tight" id="headerTitle">
+                        <div class="min-w-0">
+                            <h1 class="text-xs font-bold leading-tight truncate" id="headerTitle">
                                 Manjeri Local Bazaar <span class="text-emerald-200 font-normal text-[10px]">/ നാട്ടുചന്ത</span>
                             </h1>
-                            <p class="text-[10px] text-emerald-100 font-medium" id="headerSub">
+                            <p class="text-[10px] text-emerald-100 font-medium truncate" id="headerSub">
                                 Kerala's Own Local App • കേരളത്തിന്റെ സ്വന്തം ആപ്പ്
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="openAiAssistant()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-2.5 py-1.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-1 animate-pulse border border-emerald-400/30">
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button type="button" onclick="openAiAssistant()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-2.5 py-1.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-1 border border-emerald-400/30">
                         <span>🤖</span> Maveli AI
                     </button>
                     <button type="button" onclick="openQrModal()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-2.5 py-1.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-0.5 border border-emerald-400/30">
@@ -134,7 +155,7 @@
                 </div>
             </div>
 
-            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-emerald-600/60 text-[10px]">
+            <div class="flex justify-between items-center gap-2 pt-1 border-t border-emerald-600/60 text-[10px]">
                 <div class="flex items-center gap-1 bg-emerald-800/90 px-2 py-1 rounded-lg border border-emerald-500/40 max-w-[165px]">
                     <span>📍</span>
                     <select id="locationFilterSelect" onchange="handleLocationChange(this.value)" class="bg-transparent text-white font-semibold focus:outline-none text-[10px] w-full truncate">
@@ -159,7 +180,7 @@
                     <button type="button" onclick="openAdminApprovalModal()" id="adminNotifBtn" class="bg-amber-600 text-white px-2.5 py-1 rounded-full font-bold shadow-xs flex items-center gap-1 hidden">
                         <span>🔔</span> <span id="pendingCountBadge">0</span>
                     </button>
-                    <button type="button" onclick="openSosModal()" class="bg-red-700 text-white px-2.5 py-1 rounded-full font-bold shadow-xs flex items-center gap-1 animate-pulse">
+                    <button type="button" onclick="openSosModal()" class="bg-red-700 text-white px-2.5 py-1 rounded-full font-bold shadow-xs flex items-center gap-1">
                         <span>🚑</span> SOS
                     </button>
                     <button type="button" onclick="toggleLanguage()" id="langBtn" class="bg-emerald-800 text-white px-2.5 py-1 rounded-full font-bold shadow-xs border border-emerald-400/30">
@@ -190,7 +211,7 @@
                         <span class="text-base">📅</span>
                         <div>
                             <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
-                            <p class="text-[11px] font-semibold text-amber-800">Nov 28, 2026 | Vrischikam 13</p>
+                            <p class="text-[11px] font-semibold text-amber-800">Nov 30, 2026 | Vrischikam 15</p>
                         </div>
                     </div>
                     <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">View</span>
@@ -198,11 +219,7 @@
 
                 <div class="space-y-1 text-xs font-semibold text-gray-700">
                     <button type="button" onclick="switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🏠</span> Home / ഹോം</button>
-                    <button type="button" onclick="openFunGamesModal(); closeDrawerMenu();" class="w-full flex items-center justify-between p-2 rounded-xl bg-emerald-50/90 border border-emerald-200 hover:bg-emerald-100 text-left text-emerald-950">
-                        <span class="flex items-center gap-3"><span>🎮</span> Fun Games / ഗെയിമുകൾ</span>
-                        <span class="text-[9px] bg-emerald-700 text-white px-1.5 py-0.5 rounded font-bold">5</span>
-                    </button>
-                    <button type="button" onclick="openInApp360Viewer('Manjeri Town & Nilambur Road', ''); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🌐</span> 360° View Inside App</button>
+                    <button type="button" onclick="openGoogleStreetView('Manjeri Town & Nilambur Road', ''); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🗺️</span> Google Maps & Street View</button>
                     <button type="button" onclick="openOffersGridPage(); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🎁</span> Today's 9 Offers / ഓഫറുകൾ</button>
                     <button type="button" onclick="filterCategory('gold'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-amber-50 text-left"><span>✨</span> Gold & Jewellery / സ്വർണം</button>
                     <button type="button" onclick="filterCategory('shop'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🏬</span> Shops & Stock View / കടകൾ</button>
@@ -218,47 +235,49 @@
         </div>
     </div>
 
-    <!-- Sticky Auto-Sliding Featured Banners -->
-    <div id="featuredBannerWrapper" class="sticky top-[82px] z-30 bg-[#fdfbf3]/95 backdrop-blur-xs pt-2 pb-1.5 px-3 max-w-md mx-auto border-b border-emerald-100">
-        <div class="flex justify-between items-center mb-1">
-            <h3 class="font-bold text-[11px] text-emerald-900 uppercase" id="secFeatured">🌟 Featured Posters & Offers</h3>
-            <button type="button" id="restoreDefaultBannersBtn" onclick="restoreDefaultBanners()" class="hidden text-[10px] text-emerald-700 font-bold underline">Restore Defaults</button>
+    <!-- Fixed Featured Sliding Posters (Full size h-48 restored, locked below header) -->
+    <div id="featuredBannerWrapper" class="fixed top-[104px] left-0 right-0 z-30 bg-[#fdfbf3]/95 backdrop-blur-md pt-1.5 pb-1.5 px-3 border-b border-emerald-200/90 shadow-sm">
+        <div class="max-w-md mx-auto">
+            <div class="flex justify-between items-center mb-1">
+                <h3 class="font-bold text-[10px] text-emerald-900 uppercase tracking-wide" id="secFeatured">🌟 Featured Posters & Offers</h3>
+                <button type="button" id="restoreDefaultBannersBtn" onclick="restoreDefaultBanners()" class="hidden text-[10px] text-emerald-700 font-bold underline">Restore Defaults</button>
+            </div>
+            <div id="featuredShopsContainer" class="flex gap-3 overflow-x-auto hide-scrollbar pb-0.5 snap-x snap-mandatory scroll-smooth"></div>
         </div>
-        <div id="featuredShopsContainer" class="flex gap-3 overflow-x-auto hide-scrollbar pb-0.5 snap-x snap-mandatory scroll-smooth"></div>
     </div>
 
     <!-- Main Container -->
-    <main class="max-w-md mx-auto p-3.5 space-y-4" id="mainContentView">
+    <main class="max-w-md mx-auto pt-[324px] px-3 space-y-3" id="mainContentView">
 
-        <!-- Category Chips with Real Photos -->
-        <div class="flex gap-2.5 overflow-x-auto hide-scrollbar py-1 mb-1" id="categoryContainer"></div>
+        <!-- Simple Category Chips -->
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar py-0.5" id="categoryContainer"></div>
 
-        <!-- Top Search Bar + Large Easy Post Ad Button + Voice Mic -->
-        <div class="relative mb-2 flex items-center gap-1.5">
+        <!-- Top Search Bar + Easy Post Ad Button + Voice Mic -->
+        <div class="relative flex items-center gap-1.5">
             <div class="relative flex-1 min-w-0">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
-                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search AC, solar, seeds, mobile, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-2.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-xs focus:outline-emerald-600">
+                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search shop, dress, mobile, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-2 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-2xs focus:outline-emerald-600">
             </div>
-            <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3.5 py-2.5 rounded-xl flex items-center justify-center gap-1 shadow-md text-xs font-bold flex-shrink-0 cursor-pointer">
+            <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3 py-2 rounded-xl flex items-center justify-center gap-1 shadow text-xs font-bold flex-shrink-0 cursor-pointer">
                 <span>➕</span> <span>Post Ad</span>
             </button>
-            <button type="button" onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md text-base flex-shrink-0">
+            <button type="button" onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-9 h-9 rounded-xl flex items-center justify-center shadow text-sm flex-shrink-0">
                 🎙️
             </button>
         </div>
 
-        <!-- Gold Rate Strip (Shown only when Gold & Jewellery category is active; Admin-only edit) -->
-        <div id="goldRateCardBox" class="hidden mlb-brand-frame bg-gradient-to-r from-emerald-50 via-white to-amber-50 rounded-2xl p-3 space-y-2">
+        <!-- Gold Rate Strip (Shown only when Gold category is active; Admin-only edit) -->
+        <div id="goldRateCardBox" class="hidden mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-amber-50 rounded-2xl p-2.5 space-y-1.5">
             <div class="flex justify-between items-center">
                 <span class="mlb-offer-shine text-[9px] font-bold px-2.5 py-0.5 rounded-full">✨ Today Gold Rate • Kerala</span>
                 <button type="button" id="goldRateUpdateBtn" onclick="openGoldRateModal()" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shadow">✏️ Update Rate</button>
             </div>
             <div class="grid grid-cols-2 gap-2 text-center">
-                <div class="bg-white/90 border border-emerald-200 rounded-xl p-2">
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-1.5">
                     <p class="text-[10px] text-gray-500 font-semibold">22K Gold (1 Gram)</p>
                     <p id="goldRate22kDisplay" class="text-sm font-bold text-emerald-900">₹7,150</p>
                 </div>
-                <div class="bg-white/90 border border-emerald-200 rounded-xl p-2">
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-1.5">
                     <p class="text-[10px] text-gray-500 font-semibold">24K Gold (1 Gram)</p>
                     <p id="goldRate24kDisplay" class="text-sm font-bold text-emerald-800">₹7,800</p>
                 </div>
@@ -267,41 +286,40 @@
         </div>
 
         <!-- Recent Search & Category Preference Strip -->
-        <div id="recentPreferenceSection" class="hidden bg-white mlb-brand-frame rounded-2xl p-3 space-y-2">
+        <div id="recentPreferenceSection" class="hidden bg-white mlb-premium-card rounded-2xl p-2.5 space-y-1.5">
             <div class="flex justify-between items-center">
                 <span class="mlb-brand-tag rounded-md">✨ Recommended For You</span>
                 <span id="recentPrefLabel" class="text-[10px] font-bold text-emerald-800"></span>
             </div>
-            <div id="recentPreferenceList" class="flex gap-2.5 overflow-x-auto hide-scrollbar pb-1"></div>
+            <div id="recentPreferenceList" class="flex gap-2 overflow-x-auto hide-scrollbar pb-0.5"></div>
         </div>
 
         <!-- Live Shop Rate Comparison Result Box -->
-        <div id="shopRateComparisonBox" class="hidden bg-white mlb-brand-frame rounded-2xl p-3 space-y-2">
+        <div id="shopRateComparisonBox" class="hidden bg-white mlb-premium-card rounded-2xl p-2.5 space-y-1.5">
             <div class="flex justify-between items-center">
                 <span class="mlb-brand-tag rounded-md">Manjeri Local Bazaar • Live Rate Check</span>
                 <span id="rateMatchCountBadge" class="text-[10px] font-bold text-emerald-700"></span>
             </div>
             <h4 class="font-bold text-xs text-gray-900" id="rateComparisonHeading">📊 Today's Shop Rates Comparison:</h4>
-            <div id="shopRateComparisonList" class="space-y-2 max-h-64 overflow-y-auto pr-0.5"></div>
+            <div id="shopRateComparisonList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
         </div>
 
         <!-- Admin Special Offer Entry Card -->
-        <div onclick="openOffersGridPage()" class="mlb-brand-frame bg-gradient-to-r from-emerald-50 via-white to-emerald-50 rounded-2xl overflow-hidden cursor-pointer active:scale-[0.99] transition shadow-sm">
+        <div onclick="openOffersGridPage()" class="mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-emerald-50 rounded-2xl overflow-hidden cursor-pointer active:scale-[0.99] transition">
             <div class="flex justify-between items-center pr-3">
                 <span class="mlb-offer-shine text-[9px] font-bold px-2.5 py-0.5 rounded-br-lg">Manjeri Bazaar Offer • Special Deals</span>
-                <span class="text-[10px] font-bold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full animate-pulse">🎁 9 Offers Inside</span>
+                <span class="text-[9px] font-bold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full">🎁 9 Offers Inside</span>
             </div>
-            <div class="p-3 flex items-center justify-between gap-3">
-                <div class="space-y-1">
-                    <h3 class="font-bold text-sm text-emerald-950">🔥 Today's Wholesale & Shop Offers</h3>
-                    <p class="text-[11px] text-gray-700 font-medium">Tap here to see all 9 special offers & extra photos</p>
-                    <p class="text-[10px] text-emerald-800 font-bold">കൂടുതൽ ഓഫറുകൾ കാണാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക →</p>
+            <div class="p-2.5 flex items-center justify-between gap-2.5">
+                <div class="space-y-0.5">
+                    <h3 class="font-bold text-xs text-emerald-950">🔥 Today's Wholesale & Shop Offers</h3>
+                    <p class="text-[10px] text-gray-700 font-medium">Tap to see all 9 special offers & extra photos</p>
                 </div>
-                <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
-                    <span class="bg-emerald-700 text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow flex items-center gap-1">
+                <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                    <span class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl shadow flex items-center gap-1">
                         <span>View 9</span> <span>➔</span>
                     </span>
-                    <button type="button" id="addOwnerOfferBtn" onclick="event.stopPropagation(); openOwnerOfferModal();" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow">
+                    <button type="button" id="addOwnerOfferBtn" onclick="event.stopPropagation(); openOwnerOfferModal();" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-[9px] font-bold px-2 py-0.5 rounded-lg shadow">
                         + Add Offer
                     </button>
                 </div>
@@ -309,17 +327,17 @@
         </div>
 
         <!-- Category Listings -->
-        <div class="mt-2 mb-6">
-            <div class="flex justify-between items-center gap-2 mb-3">
-                <h3 class="font-bold text-xs text-gray-700 uppercase" id="categoryTitleHeading">📋 All Category Listings</h3>
+        <div class="mt-1 mb-6">
+            <div class="flex justify-between items-center gap-2 mb-2">
+                <h3 class="font-bold text-[11px] text-gray-700 uppercase" id="categoryTitleHeading">📋 All Category Listings</h3>
             </div>
-            <div id="listingsContainer" class="space-y-4"></div>
+            <div id="listingsContainer" class="space-y-3"></div>
         </div>
 
     </main>
 
     <!-- 9-Window Offer Grid Page View -->
-    <div id="offersGridPageView" class="max-w-md mx-auto p-3.5 space-y-3.5 hidden">
+    <div id="offersGridPageView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center gap-2">
             <div class="flex items-center gap-2">
                 <button type="button" onclick="closeOffersGridPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back</button>
@@ -337,16 +355,16 @@
     </div>
 
     <!-- Single Offer Full Detail Page View -->
-    <div id="offerDetailPageView" class="max-w-md mx-auto p-3.5 space-y-3.5 hidden">
+    <div id="offerDetailPageView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="backToOffersGrid()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← All 9 Offers</button>
             <span class="text-xs font-bold">Manjeri Local Bazaar</span>
         </div>
-        <div id="offerDetailContent" class="bg-white mlb-brand-frame rounded-2xl overflow-hidden shadow-sm"></div>
+        <div id="offerDetailContent" class="bg-white mlb-premium-card rounded-2xl overflow-hidden"></div>
     </div>
 
     <!-- Shop Storefront -->
-    <div id="shopDetailPageView" class="max-w-md mx-auto p-3.5 space-y-3.5 hidden">
+    <div id="shopDetailPageView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="closeShopDetailPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back to Bazaar</button>
             <span class="text-[11px] font-bold">🏬 Shop Stock & Order List</span>
@@ -355,11 +373,11 @@
     </div>
 
     <!-- Local Video Reels Section -->
-    <div id="reelsView" class="max-w-md mx-auto p-3.5 space-y-4 hidden">
-        <div class="bg-emerald-700 text-white p-3.5 rounded-2xl shadow flex justify-between items-center gap-2">
+    <div id="reelsView" class="max-w-md mx-auto pt-[110px] px-3 space-y-3 hidden">
+        <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center gap-2">
             <div>
                 <h3 class="font-bold text-sm">🎬 Manjeri Local Reels</h3>
-                <p id="reelsSubtitleHint" class="text-[10px] text-emerald-100">Watch & upload local videos (15s)</p>
+                <p id="reelsSubtitleHint" class="text-[10px] text-emerald-100">Tap any reel & swipe up/down continuously</p>
             </div>
             <div class="flex items-center gap-1.5 flex-shrink-0">
                 <button type="button" id="admin60sReelBtn" onclick="openVideoUploadModal(true)" class="hidden bg-amber-500 text-emerald-950 text-[10px] font-bold px-2.5 py-2 rounded-xl shadow">
@@ -371,23 +389,23 @@
             </div>
         </div>
 
-        <div id="approvedReelsContainer" class="space-y-4"></div>
+        <div id="approvedReelsContainer" class="mlb-reels-swipe-feed space-y-3 pr-0.5"></div>
     </div>
 
     <!-- Wishlist View -->
-    <div id="wishlistView" class="max-w-md mx-auto p-3.5 space-y-3.5 hidden">
+    <div id="wishlistView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">❤️ My Saved Wishlist</h3>
-        <div class="space-y-3" id="wishlistContainer"></div>
+        <div class="space-y-2.5" id="wishlistContainer"></div>
     </div>
 
     <!-- Cart View -->
-    <div id="cartView" class="max-w-md mx-auto p-3.5 space-y-3.5 hidden">
+    <div id="cartView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">🛒 My Shopping Cart / Orders</h3>
-        <div class="space-y-3" id="cartContainer"></div>
+        <div class="space-y-2.5" id="cartContainer"></div>
     </div>
 
     <!-- Info View -->
-    <div id="infoDisclaimerView" class="max-w-md mx-auto p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3 mlb-brand-frame">
+    <div id="infoDisclaimerView" class="max-w-md mx-auto mt-[114px] p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3 mlb-premium-card">
         <h3 class="font-bold text-base text-emerald-800" id="infoTitle">ℹ️ Info & Disclaimer / വിവരങ്ങളും നിബന്ധനകളും</h3>
         <div class="text-sm text-gray-700 space-y-3 leading-relaxed" id="infoDescText">
             <p><strong>Manjeri Local Bazaar (മഞ്ചേരി ലോക്കൽ ബസാർ / നാട്ടുചന്ത)</strong> is Kerala's own 0% commission direct peer-to-peer trading and information platform.</p>
@@ -404,130 +422,9 @@
         </div>
     </div>
 
-    <!-- Side Drawer Fun Games Popup Modal -->
-    <div id="funGamesModal" class="fixed inset-0 bg-black/65 z-[99999] hidden flex items-center justify-center p-3.5">
-        <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-3 max-h-[88vh] overflow-y-auto text-xs mlb-brand-frame">
-            <div class="flex justify-between items-center border-b pb-2">
-                <div>
-                    <h3 class="font-bold text-emerald-900 text-sm">🎮 Fun Games • രസകരമായ ഗെയിമുകൾ</h3>
-                    <p class="text-[10px] text-gray-500">Manjeri Local Bazaar Side Drawer Mini-Games</p>
-                </div>
-                <button type="button" onclick="closeFunGamesModal()" class="text-gray-400 font-bold text-base">✕</button>
-            </div>
-
-            <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1">
-                <button type="button" id="gtab-stop33" onclick="selectFunGame('stop33')" class="px-2.5 py-1.5 rounded-xl font-bold text-[10px] whitespace-nowrap bg-emerald-700 text-white">🎯 Stop at 33</button>
-                <button type="button" id="gtab-blind" onclick="selectFunGame('blind')" class="px-2.5 py-1.5 rounded-xl font-bold text-[10px] whitespace-nowrap bg-gray-100 text-gray-700">⏱️ 10s Blind</button>
-                <button type="button" id="gtab-memory" onclick="selectFunGame('memory')" class="px-2.5 py-1.5 rounded-xl font-bold text-[10px] whitespace-nowrap bg-gray-100 text-gray-700">🃏 Flip Match</button>
-                <button type="button" id="gtab-tap15" onclick="selectFunGame('tap15')" class="px-2.5 py-1.5 rounded-xl font-bold text-[10px] whitespace-nowrap bg-gray-100 text-gray-700">⚡ Tap 15s</button>
-                <button type="button" id="gtab-kbc" onclick="selectFunGame('kbc')" class="px-2.5 py-1.5 rounded-xl font-bold text-[10px] whitespace-nowrap bg-gray-100 text-gray-700">👑 Malayalam KBC</button>
-            </div>
-
-            <!-- Game 1: Stop at 33 -->
-            <div id="gamePanel-stop33" class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-center space-y-2.5">
-                <p class="text-[11px] font-bold text-emerald-900">33-ൽ നിർത്തിക്കാണിക്കൂ! Stop at 33 (Never stops on 33)</p>
-                <div class="bg-white border-2 border-emerald-600 rounded-2xl py-5 shadow-inner">
-                    <p id="stop33NumberDisplay" class="text-4xl font-bold text-emerald-900">01</p>
-                    <p id="stop33StatusMsg" class="text-[11px] text-gray-600 mt-1 font-medium">Tap Start, then tap STOP on 33!</p>
-                </div>
-                <div class="flex gap-2">
-                    <button type="button" onclick="toggleStop33Game()" id="stop33ActionBtn" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl font-bold text-xs shadow">▶ Start / Stop</button>
-                    <button type="button" onclick="resetStop33Game()" class="bg-gray-200 text-gray-800 px-3 py-2.5 rounded-xl font-bold text-xs">Reset</button>
-                </div>
-            </div>
-
-            <!-- Game 2: 10-Second Blind Timer -->
-            <div id="gamePanel-blind" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-center space-y-2.5">
-                <p class="text-[11px] font-bold text-emerald-900">Stop at 10.00s (Numbers hide after 3.00s!)</p>
-                <div class="bg-white border border-emerald-400 rounded-2xl py-5">
-                    <p id="blindTimerDisplay" class="text-3xl font-bold text-emerald-900">0.00s</p>
-                    <p id="blindTimerMsg" class="text-[11px] text-gray-600 mt-1">Count in your mind and hit Stop at 10.00s</p>
-                </div>
-                <button type="button" onclick="toggleBlindTimer()" id="blindTimerBtn" class="w-full bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-xs shadow">▶ Start Timer</button>
-            </div>
-
-            <!-- Game 3: Manjeri Memory Flip -->
-            <div id="gamePanel-memory" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 space-y-2">
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-emerald-900 text-[11px]">Match 4 Pairs • Moves: <span id="memoryMovesCount">0</span></span>
-                    <button type="button" onclick="initMemoryGame()" class="text-[10px] font-bold text-emerald-700 underline">Restart</button>
-                </div>
-                <div id="memoryGridBox" class="grid grid-cols-4 gap-2"></div>
-                <p id="memoryStatusText" class="text-[11px] text-center font-semibold text-emerald-800"></p>
-            </div>
-
-            <!-- Game 4: Fast Tap 15s -->
-            <div id="gamePanel-tap15" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-center space-y-2.5">
-                <div class="flex justify-between text-xs font-bold text-emerald-900">
-                    <span>Time: <span id="tap15TimeLeft">15.0</span>s</span>
-                    <span>Taps: <span id="tap15Score">0</span></span>
-                </div>
-                <button type="button" onclick="handleFastTapAction()" id="tap15BigBtn" class="w-full bg-emerald-700 active:scale-95 text-white py-6 rounded-2xl font-bold text-sm shadow-md">
-                    ⚡ TAP FAST (15s Challenge)
-                </button>
-                <p id="tap15ResultText" class="text-[11px] text-gray-600">Tap to start 15-second speed round!</p>
-            </div>
-
-            <!-- Game 5: Malayalam KBC with Silence/Suspense + EVS/Local/Kerala/India -->
-            <div id="gamePanel-kbc" class="hidden bg-emerald-950 text-white rounded-2xl p-3.5 space-y-2.5 border border-amber-400/50">
-                <div class="flex justify-between items-center text-[10px] text-amber-300 font-bold">
-                    <span>👑 കോടിപതി ക്വിസ് (KBC)</span>
-                    <span>Score: <span id="kbcScoreDisplay">0</span> pts</span>
-                </div>
-                <div id="kbcQuestionCard" class="bg-emerald-900/90 border border-emerald-700 rounded-xl p-3 space-y-2">
-                    <p id="kbcCategoryTag" class="text-[9px] uppercase tracking-wider text-amber-300 font-bold">Manjeri & EVS</p>
-                    <p id="kbcQuestionText" class="text-xs font-bold leading-snug"></p>
-                    <p id="kbcSuspenseBanner" class="hidden text-[11px] font-bold text-amber-300 text-center py-1">🤫 ഉത്തരം ലോക്ക് ചെയ്യുന്നു... (KBC Silence)</p>
-                </div>
-                <div id="kbcOptionsBox" class="grid grid-cols-1 gap-1.5"></div>
-                <div class="flex justify-between items-center pt-1">
-                    <span id="kbcFeedbackText" class="text-[11px] text-emerald-200 font-medium"></span>
-                    <button type="button" onclick="nextKbcQuestion()" class="bg-amber-500 text-emerald-950 px-2.5 py-1 rounded-lg font-bold text-[10px]">Next →</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- In-App 360° Panorama / Street & Shop Viewer Modal (No External Google Redirect) -->
-    <div id="inApp360Modal" class="fixed inset-0 bg-black/80 z-[99999] hidden flex items-center justify-center p-3.5">
-        <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-3.5 shadow-2xl space-y-2.5 mlb-brand-frame">
-            <div class="flex justify-between items-center border-b pb-2">
-                <div>
-                    <h3 class="font-bold text-emerald-900 text-xs">🌐 Manjeri Local Bazaar • 360° View</h3>
-                    <p id="view360Subtitle" class="text-[10px] text-gray-500">Drag or use buttons to rotate 360° inside app</p>
-                </div>
-                <button type="button" onclick="closeInApp360Viewer()" class="text-gray-400 font-bold text-base">✕</button>
-            </div>
-
-            <div id="pano360Stage" onpointerdown="startPanoDrag(event)" onpointermove="movePanoDrag(event)" onpointerup="endPanoDrag()" onpointercancel="endPanoDrag()" class="relative h-56 rounded-xl overflow-hidden bg-emerald-950 select-none cursor-grab active:cursor-grabbing border border-emerald-500">
-                <div id="pano360Strip" class="h-full flex transition-transform duration-75 will-change-transform" style="width: 300%;">
-                    <div class="w-1/3 h-full relative flex-shrink-0">
-                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" class="w-full h-full object-cover" draggable="false">
-                        <span class="absolute bottom-2 left-2 bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">West / Market Street (0°–120°)</span>
-                    </div>
-                    <div class="w-1/3 h-full relative flex-shrink-0">
-                        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=900" class="w-full h-full object-cover" draggable="false">
-                        <span class="absolute bottom-2 left-2 bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">Center / Shops & Frontage (120°–240°)</span>
-                    </div>
-                    <div class="w-1/3 h-full relative flex-shrink-0">
-                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900" class="w-full h-full object-cover" draggable="false">
-                        <span class="absolute bottom-2 left-2 bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">East / Local Bazaar Lane (240°–360°)</span>
-                    </div>
-                </div>
-                <span class="mlb-brand-tag absolute top-0 left-0">360° In-App</span>
-                <span id="pano360AngleBadge" class="absolute top-2 right-2 bg-black/75 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">180°</span>
-            </div>
-
-            <div class="flex gap-2">
-                <button type="button" onclick="rotatePanoStep(-45)" class="flex-1 bg-emerald-50 border border-emerald-300 text-emerald-900 py-2 rounded-xl font-bold text-xs">⟲ Turn Left</button>
-                <button type="button" onclick="rotatePanoStep(45)" class="flex-1 bg-emerald-50 border border-emerald-300 text-emerald-900 py-2 rounded-xl font-bold text-xs">Turn Right ⟳</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Admin Full Ad Preview Modal (Before Approve / Reject) -->
     <div id="adminAdPreviewModal" class="fixed inset-0 bg-black/75 z-[999999] hidden flex items-center justify-center p-3.5">
-        <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-2.5 max-h-[88vh] overflow-y-auto text-xs mlb-brand-frame">
+        <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-2.5 max-h-[88vh] overflow-y-auto text-xs mlb-premium-card">
             <div class="flex justify-between items-center border-b pb-2">
                 <h3 class="font-bold text-emerald-900 text-xs">👁️ Full Ad Preview (Admin Check)</h3>
                 <button type="button" onclick="closeAdminAdPreviewModal()" class="text-gray-400 font-bold text-base">✕</button>
@@ -597,25 +494,25 @@
             </div>
             <div>
                 <div class="flex justify-between items-center gap-1">
-                    <label class="font-semibold text-gray-600">Direction / Location Link:</label>
+                    <label class="font-semibold text-gray-600">Direction / Google Street View Link:</label>
                     <div class="flex gap-1">
                         <button type="button" onclick="setCurrentLocationIntoInput('editItemMapLink', 'editItemTitle')" class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold text-[10px]">📍 Current</button>
                         <button type="button" onclick="searchPlaceIntoInput('editItemMapLink', 'editItemTitle')" class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold text-[10px]">🔍 Place</button>
                     </div>
                 </div>
-                <input type="text" id="editItemMapLink" placeholder="Google Maps link or place name" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="editItemMapLink" placeholder="Google Maps / Street View link or place" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
             <div>
-                <label class="font-semibold text-gray-600">Description / Offer Details (Include 2 branches/numbers if applicable):</label>
+                <label class="font-semibold text-gray-600">Description / Offer Details:</label>
                 <textarea id="editItemDesc" class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
             </div>
             <div>
-                <label class="font-semibold text-gray-600">Replace / Add Photo (Optional):</label>
+                <label class="font-semibold text-gray-600">Replace / Add Photo (Auto-Compressed):</label>
                 <input type="file" accept="image/*" class="w-full text-[11px] mt-1" onchange="handleEditItemPhoto(this)">
                 <p id="editPhotoStatus" class="text-[10px] text-emerald-700 mt-0.5"></p>
             </div>
             <div>
-                <label class="font-semibold text-gray-600">Replace / Add Short Video (Up to 15s Optional):</label>
+                <label class="font-semibold text-gray-600">Replace / Add Short Video (Up to 15s):</label>
                 <input type="file" accept="video/*" class="w-full text-[11px] mt-1" onchange="handleEditItemVideo(this)">
                 <p id="editVideoStatus" class="text-[10px] text-emerald-800 mt-0.5"></p>
             </div>
@@ -632,7 +529,7 @@
             </div>
             <div>
                 <label class="font-semibold text-gray-600">Offer Title:</label>
-                <input type="text" id="offerTitleInput" placeholder="e.g. 3 Maxi Combo Offer / Sugar 5kg" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="offerTitleInput" placeholder="e.g. Chudidar Material Offer / Sugar 5kg" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -657,7 +554,7 @@
                 <input type="text" id="offerPhoneInput" placeholder="919876543210" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
             <div>
-                <label class="font-semibold text-gray-600 block mb-1">Offer Photos (Main + Extra Photos up to 4):</label>
+                <label class="font-semibold text-gray-600 block mb-1">Offer Photos (Auto-Compressed, up to 4):</label>
                 <div class="grid grid-cols-2 gap-2">
                     <label class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-2 rounded-xl text-center font-bold cursor-pointer">
                         📷 Camera
@@ -712,7 +609,7 @@
                     <span class="text-[10px] font-bold">Manjeri Local Bazaar</span>
                     <span id="localFrameDurationTag" class="text-[10px] bg-emerald-800 px-2 py-0.5 rounded font-semibold">0s</span>
                 </div>
-                <video id="localFramePreviewVideo" controls playsinline class="w-full h-72 object-cover rounded-lg bg-black"></video>
+                <video id="localFramePreviewVideo" controls playsinline class="w-full h-64 object-cover rounded-lg bg-black"></video>
                 <div class="flex gap-2">
                     <button type="button" onclick="downloadLocalPickedVideo()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl font-bold text-[11px] shadow">
                         ⬇️ Save Video
@@ -759,30 +656,21 @@
 
         <div class="w-full max-w-md mx-auto p-3 flex flex-col items-center gap-1.5 z-20 bg-gradient-to-t from-black/75 to-transparent" onclick="event.stopPropagation()">
             <div id="viewerDotsBox" class="flex gap-1.5"></div>
-            <p class="text-gray-200 text-[11px]">Swipe left/right • Tap "Fit Whole" if needed</p>
+            <p class="text-gray-200 text-[11px]">Slide left/right for photos & ad video • Tap "Fit Whole" if needed</p>
         </div>
     </div>
 
-    <!-- True 100vh Full-Screen Reels Player Modal -->
+    <!-- Continuous Vertical Swipe Full-Screen Reels Player Modal (Single Active Audio Only) -->
     <div id="fullScreenReelModal" class="fixed inset-0 bg-black z-[999999] hidden flex flex-col justify-between">
-        <div class="absolute top-0 left-0 right-0 p-3.5 flex justify-between items-center z-20 bg-gradient-to-b from-black/75 to-transparent">
-            <span class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">🎬 Manjeri Local Bazaar Reels</span>
-            <button type="button" onclick="closeFullScreenReel()" class="bg-white/25 text-white w-9 h-9 rounded-full font-bold text-lg flex items-center justify-center">✕</button>
-        </div>
-
-        <video id="fullScreenReelVideo" playsinline loop controls class="w-full h-full object-contain bg-black"></video>
-
-        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent text-white z-20">
-            <div class="max-w-md mx-auto flex justify-between items-end gap-3">
-                <div>
-                    <h4 id="fsReelTitle" class="font-bold text-sm"></h4>
-                    <p id="fsReelSub" class="text-[11px] text-emerald-200 mt-0.5"></p>
-                </div>
-                <a id="fsReelWaBtn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex-shrink-0">
-                    💬 WhatsApp
-                </a>
+        <div class="fixed top-0 left-0 right-0 p-3.5 flex justify-between items-center z-30 bg-gradient-to-b from-black/80 to-transparent pointer-events-none">
+            <span class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">🎬 Swipe Up / Down Reels</span>
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <button type="button" onclick="toggleSingleActiveReelSound()" id="fsSoundToggleBtn" class="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-bold">🔊 Sound ON</button>
+                <button type="button" onclick="closeFullScreenReel()" class="bg-white/25 text-white w-9 h-9 rounded-full font-bold text-lg flex items-center justify-center">✕</button>
             </div>
         </div>
+
+        <div id="fsReelSwipeContainer" onscroll="handleFsReelScroll()" class="mlb-fs-swipe-track hide-scrollbar"></div>
     </div>
 
     <!-- Calendar Modal -->
@@ -795,15 +683,15 @@
             <div class="space-y-2 text-gray-700">
                 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                     <p class="font-bold text-amber-900">🇬🇧 Gregorian Date:</p>
-                    <p>Saturday, November 28, 2026</p>
+                    <p>Monday, November 30, 2026</p>
                 </div>
                 <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                     <p class="font-bold text-amber-900">🌴 Malayalam Era (Kollavarsham):</p>
-                    <p>Vrischikam 13, 1202</p>
+                    <p>Vrischikam 15, 1202</p>
                 </div>
                 <div class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">
                     <p class="font-bold text-emerald-900">🕌 Hijri Date (Islamic Calendar):</p>
-                    <p>Jumada al-Thani 18, 1448 AH</p>
+                    <p>Jumada al-Thani 20, 1448 AH</p>
                 </div>
             </div>
             <button type="button" onclick="closeCalendarModal()" class="w-full bg-amber-600 text-white py-2 rounded-xl font-bold shadow">Close Calendar</button>
@@ -855,7 +743,7 @@
             </div>
             <div class="h-56 bg-gray-50 border rounded-xl p-2.5 overflow-y-auto text-xs space-y-2" id="aiChatBox">
                 <div class="bg-emerald-100 text-emerald-900 p-2 rounded-xl" id="maveliWelcomeMsg">
-                    നമസ്കാരം! 🙏 ഞാൻ <b>മാവേലി AI</b> ആണ്. പഞ്ചസാര വില, എസി/സോളാർ, വിത്ത്, കടകൾ, ബിരിയാണി, റൂം, ഓട്ടോ അല്ലെങ്കിൽ റീൽസ് ചോദിക്കാം!
+                    നമസ്കാരം! 🙏 ഞാൻ <b>മാവേലി AI</b> ആണ്. കടകൾ, ഡ്രസ്സ്, മൊബൈൽ, ബിരിയാണി, റൂം, ഓട്ടോ അല്ലെങ്കിൽ റീൽസ് ചോദിക്കാം!
                 </div>
             </div>
             <div class="flex gap-1.5 items-center">
@@ -868,13 +756,13 @@
         </div>
     </div>
 
-    <!-- Fast & Category-Smart Post Ad Modal -->
+    <!-- Fast & Simple Post Ad Modal (Dedicated Ad Video Block) -->
     <div id="postAdModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
         <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-2.5 max-h-[88vh] overflow-y-auto text-xs pb-6">
             <div class="flex justify-between items-center border-b pb-2">
                 <div>
-                    <h3 class="font-bold text-emerald-800">⚡ Quick Post Ad</h3>
-                    <p class="text-[10px] text-gray-500">Photo or 15s Video + Name + Rate/WhatsApp</p>
+                    <h3 class="font-bold text-emerald-800">⚡ Post Ad (Simple & Fast)</h3>
+                    <p class="text-[10px] text-gray-500">Photos auto-compressed • Separate Ad Video box</p>
                 </div>
                 <button type="button" onclick="closePostAdModal()" class="text-gray-400 font-bold">✕</button>
             </div>
@@ -892,20 +780,38 @@
                 </div>
                 <div id="userPhotoPreviewContainer" class="flex gap-2 mt-1.5 overflow-x-auto pb-1"></div>
                 <div class="flex justify-between items-center mt-0.5">
-                    <span id="userPhotoCountText" class="text-[10px] text-gray-500">0 / 4 photos</span>
+                    <span id="userPhotoCountText" class="text-[10px] text-gray-500">0 / 4 photos (auto-compressed)</span>
                     <button type="button" onclick="clearUserPhotos()" class="text-[10px] text-red-600 font-bold">Clear</button>
+                </div>
+            </div>
+
+            <!-- Separate Dedicated Ad Video Block -->
+            <div class="bg-emerald-50/90 border border-emerald-300 rounded-xl p-2.5 space-y-1.5">
+                <div class="flex justify-between items-center">
+                    <label class="font-bold text-emerald-950 text-[11px]">🎬 Ad Video (Optional, up to 15s)</label>
+                    <span id="adVideoStatusText" class="text-[10px] text-emerald-800 font-semibold">0 / 2 clips</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="bg-white border border-emerald-400 text-emerald-900 p-1.5 rounded-lg text-center font-bold cursor-pointer">
+                        📹 Record Video
+                        <input type="file" accept="video/*" capture="environment" class="hidden" onchange="handleAdVideoSelect(this)">
+                    </label>
+                    <label class="bg-white border border-emerald-400 text-emerald-900 p-1.5 rounded-lg text-center font-bold cursor-pointer">
+                        🎞️ Gallery Video
+                        <input type="file" accept="video/*" multiple class="hidden" onchange="handleAdVideoSelect(this)">
+                    </label>
                 </div>
             </div>
 
             <div>
                 <label class="font-semibold text-gray-600" id="adTitleLabel">Item / Ad Title:</label>
-                <input type="text" id="userAdTitle" placeholder="e.g. AC Repair / Solar / Seeds / Mobile" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="userAdTitle" placeholder="e.g. Dress Material / Mobile / AC / Shop" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
 
             <div class="grid grid-cols-2 gap-2">
                 <div id="adPriceFieldWrapper">
                     <label class="font-semibold text-gray-600" id="adPriceLabel">Rate / Price (₹):</label>
-                    <input type="text" id="userAdPrice" placeholder="e.g. 500 or 8500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                    <input type="text" id="userAdPrice" placeholder="e.g. 550 or 8500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
                 </div>
                 <div>
                     <label class="font-semibold text-gray-600">WhatsApp Number:</label>
@@ -914,19 +820,19 @@
             </div>
 
             <div>
-                <label class="font-semibold text-gray-600">Details / Notes (For 2 branches, add Branch 1 & Branch 2 numbers here):</label>
-                <textarea id="userAdDesc" placeholder="Write quick details or Branch 1 & Branch 2 numbers..." class="w-full p-2 border rounded-xl mt-1 h-14 bg-white text-gray-900"></textarea>
-            </div>
-
-            <div>
                 <label class="font-semibold text-gray-600">Category:</label>
                 <select id="userAdCat" onchange="renderCategorySpecificFields()" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900"></select>
             </div>
 
-            <div id="categorySpecificFieldsBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 space-y-2"></div>
+            <div>
+                <label class="font-semibold text-gray-600">Short Details (Optional):</label>
+                <textarea id="userAdDesc" placeholder="Offer rate, size, area or phone details..." class="w-full p-2 border rounded-xl mt-1 h-14 bg-white text-gray-900"></textarea>
+            </div>
+
+            <div id="categorySpecificFieldsBox" class="hidden"></div>
 
             <button type="button" onclick="toggleExtraPostOptions()" id="toggleExtraOptionsBtn" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-1.5 rounded-xl font-bold text-[11px]">
-                + More Options (District, Old Rate, Map, 15s Video)
+                + Optional: District, Old Rate & Street View Link
             </button>
 
             <div id="extraPostOptionsBox" class="hidden space-y-2 pt-1">
@@ -958,27 +864,13 @@
                 </div>
                 <div>
                     <div class="flex justify-between items-center gap-1">
-                        <label class="font-semibold text-gray-600">Direction Link:</label>
+                        <label class="font-semibold text-gray-600">Google Maps / Street View Link:</label>
                         <div class="flex gap-1">
                             <button type="button" onclick="setCurrentLocationIntoInput('userAdMapLink', 'userAdTitle')" class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold text-[10px]">📍 GPS</button>
                             <button type="button" onclick="searchPlaceIntoInput('userAdMapLink', 'userAdTitle')" class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold text-[10px]">🔍 Place</button>
                         </div>
                     </div>
-                    <input type="text" id="userAdMapLink" placeholder="Optional map link" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
-                </div>
-                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2 space-y-1">
-                    <label class="font-bold text-amber-900 block">🎬 Short Ad Videos (1–2 clips, max 15s):</label>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="bg-white border border-amber-300 text-amber-900 p-1.5 rounded-lg text-center font-bold cursor-pointer">
-                            📹 Record 15s
-                            <input type="file" accept="video/*" capture="environment" class="hidden" onchange="handleAdVideoSelect(this)">
-                        </label>
-                        <label class="bg-white border border-amber-300 text-amber-900 p-1.5 rounded-lg text-center font-bold cursor-pointer">
-                            🎞️ Pick 1–2 Clips
-                            <input type="file" accept="video/*" multiple class="hidden" onchange="handleAdVideoSelect(this)">
-                        </label>
-                    </div>
-                    <p id="adVideoStatusText" class="text-[10px] text-gray-600">0 / 2 short videos attached (max 15s each).</p>
+                    <input type="text" id="userAdMapLink" placeholder="Optional Google Maps / Street View link" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
                 </div>
             </div>
 
@@ -1057,9 +949,9 @@
             </div>
 
             <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-2">
-                <h4 class="font-bold text-amber-900">➕ Add New Category (Live on All Phones)</h4>
-                <input type="text" id="adminCatName" placeholder="Category Name (e.g. AC & Solar)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
-                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. ❄️)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <h4 class="font-bold text-amber-900">➕ Add New Simple Category</h4>
+                <input type="text" id="adminCatName" placeholder="Category Name (e.g. Dress Material)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 👗)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <button type="button" onclick="adminAddCategory()" class="w-full bg-amber-600 text-white py-1.5 rounded-lg font-bold">Save Category Live</button>
             </div>
 
@@ -1076,7 +968,7 @@
                 <input type="text" id="adminPosterPhone" placeholder="WhatsApp Phone (91...)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <input type="text" id="adminPosterBadge" placeholder="Badge Text (e.g. FEATURED)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900" value="FEATURED">
                 
-                <label class="block text-[10px] font-bold text-gray-700">Select Full Poster Photo:</label>
+                <label class="block text-[10px] font-bold text-gray-700">Select Full Poster Photo (Auto-Compressed):</label>
                 <div class="grid grid-cols-2 gap-2">
                     <label class="bg-white border border-emerald-400 text-emerald-800 p-2 rounded-lg text-center font-bold cursor-pointer flex items-center justify-center gap-1">
                         <span>📷</span> Camera
@@ -1195,6 +1087,11 @@
         let viewerCurrentIdx = 0;
         let viewerFillMode = true;
 
+        // Strict single-video audio control: only ONE active video ever plays audio
+        let activeAudioVideoEl = null;
+        let singleReelAudioOn = true;
+        let fsReelsPlaylist = [];
+
         let validReelFile = null;
         let localPickedVideoBlobUrl = "";
         let isAdminStudioVideoMode = false;
@@ -1214,7 +1111,7 @@
         let editTempPhoto = "";
         let editTempVideoUrl = "";
 
-        let goldRateState = JSON.parse(localStorage.getItem('mlb_gold_rate_v1') || '{"rate22k":11770,"rate24k":12840,"updatedAt":"Manjeri"}');
+        let goldRateState = JSON.parse(localStorage.getItem('mlb_gold_rate_v1') || '{"rate22k":7150,"rate24k":7800,"updatedAt":"Manjeri"}');
         let recentPrefsState = JSON.parse(localStorage.getItem('mlb_recent_prefs_v1') || '{"queries":[],"categories":[]}');
 
         let statsState = {
@@ -1223,305 +1120,174 @@
             interestClicks: parseInt(localStorage.getItem('mlb_interest_clicks') || '0', 10)
         };
 
-        // Fun Games State (Side Drawer)
-        let stop33Interval = null;
-        let stop33Current = 1;
-        let stop33Running = false;
-
-        let blindStartMs = 0;
-        let blindInterval = null;
-        let blindRunning = false;
-
-        let memoryCards = [];
-        let memoryFlipped = [];
-        let memoryMatched = [];
-        let memoryMoves = 0;
-
-        let tap15Score = 0;
-        let tap15Remaining = 15.0;
-        let tap15Interval = null;
-        let tap15Active = false;
-
-        let kbcIndex = 0;
-        let kbcScore = 0;
-        let kbcLocked = false;
-        const kbcQuestions = [
-            { tag: "Manjeri Local", q: "മഞ്ചേരി ഏത് ജില്ലയിലാണ് സ്ഥിതി ചെയ്യുന്നത്?", opts: ["കോഴിക്കോട്", "മലപ്പുറം", "പാലക്കാട്", "തൃശൂർ"], ans: 1 },
-            { tag: "EVS Daily Life", q: "സസ്യങ്ങൾ ആഹാരം പാകം ചെയ്യാൻ ഏത് പ്രകാശം ഉപയോഗിക്കുന്നു?", opts: ["സൂര്യപ്രകാശം", "ചന്ദ്രപ്രകാശം", "വിളക്ക് വെളിച്ചം", "തീവെളിച്ചം"], ans: 0 },
-            { tag: "Kerala GK", q: "കേരളത്തിന്റെ സംസ്ഥാന മൃഗം ഏതാണ്?", opts: ["കടുവ", "ആന", "മാൻ", "സിംഹം"], ans: 1 },
-            { tag: "India GK", q: "ഇന്ത്യയുടെ തലസ്ഥാനം ഏതാണ്?", opts: ["മുംബൈ", "ചെന്നൈ", "ന്യൂഡൽഹി", "കൊൽക്കത്ത"], ans: 2 },
-            { tag: "EVS & Health", q: "നമ്മുടെ ശരീരത്തിന് ഏറ്റവും അത്യാവശ്യമായ ദ്രാവകം ഏതാണ്?", opts: ["ജ്യൂസ്", "വെള്ളം", "ചായ", "എണ്ണ"], ans: 1 }
-        ];
-
-        // In-App 360° State
-        let pano360Angle = 180;
-        let panoDragging = false;
-        let panoStartX = 0;
-
-        function openFunGamesModal() {
-            document.getElementById('funGamesModal').classList.remove('hidden');
-            selectFunGame('stop33');
+        // Direct Google Maps / Street View Navigation
+        function openGoogleStreetView(title = '', loc = '') {
+            updateInterestCounter("street_view_nav");
+            const cleanQuery = `${title || ''} ${loc && loc !== 'all' ? loc : 'Manjeri Kerala'}`.trim();
+            const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanQuery)}&layer=c`;
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
 
-        function closeFunGamesModal() {
-            if (stop33Interval) clearInterval(stop33Interval);
-            stop33Running = false;
-            if (blindInterval) clearInterval(blindInterval);
-            blindRunning = false;
-            if (tap15Interval) clearInterval(tap15Interval);
-            tap15Active = false;
-            document.getElementById('funGamesModal').classList.add('hidden');
-        }
-
-        function selectFunGame(key) {
-            ['stop33', 'blind', 'memory', 'tap15', 'kbc'].forEach(k => {
-                const tab = document.getElementById('gtab-' + k);
-                const panel = document.getElementById('gamePanel-' + k);
-                if (tab) {
-                    tab.className = (k === key)
-                        ? "px-2.5 py-1.5 rounded-xl font-bold text-[10px] whitespace-nowrap bg-emerald-700 text-white"
-                        : "px-2.5 py-1.5 rounded-xl font-bold text-[10px] whitespace-nowrap bg-gray-100 text-gray-700";
-                }
-                if (panel) {
-                    if (k === key) panel.classList.remove('hidden');
-                    else panel.classList.add('hidden');
+        // Mute all other videos whenever one video becomes the active audio source
+        function focusSingleVideoAudio(targetVid, allowSound = true) {
+            document.querySelectorAll('video').forEach(v => {
+                if (v.id === 'localFramePreviewVideo') return;
+                if (v === targetVid) {
+                    v.muted = !allowSound;
+                    activeAudioVideoEl = allowSound ? v : null;
+                } else {
+                    v.muted = true;
                 }
             });
-            if (key === 'memory' && !memoryCards.length) initMemoryGame();
-            if (key === 'kbc') renderKbcQuestion();
+            const fsBtn = document.getElementById('fsSoundToggleBtn');
+            if (fsBtn) {
+                fsBtn.innerText = singleReelAudioOn ? `🔊 Sound ON` : `🔇 Muted`;
+            }
         }
 
-        // Stop at 33 — strictly never stops on 33
-        function resetStop33Game() {
-            if (stop33Interval) clearInterval(stop33Interval);
-            stop33Running = false;
-            stop33Current = 1;
-            document.getElementById('stop33NumberDisplay').innerText = "01";
-            document.getElementById('stop33StatusMsg').innerText = "Tap Start, then tap STOP on 33!";
-        }
-
-        function toggleStop33Game() {
-            const disp = document.getElementById('stop33NumberDisplay');
-            const msg = document.getElementById('stop33StatusMsg');
-            if (!stop33Running) {
-                stop33Running = true;
-                msg.innerText = "Running fast... try to stop on 33!";
-                stop33Interval = setInterval(() => {
-                    stop33Current = (stop33Current % 100) + 1;
-                    disp.innerText = String(stop33Current).padStart(2, '0');
-                }, 45);
-            } else {
-                clearInterval(stop33Interval);
-                stop33Running = false;
-                let finalNum = stop33Current;
-                if (finalNum === 33) {
-                    finalNum = Math.random() < 0.5 ? 32 : 34;
+        function toggleSingleActiveReelSound() {
+            singleReelAudioOn = !singleReelAudioOn;
+            const track = document.getElementById('fsReelSwipeContainer');
+            if (track && !document.getElementById('fullScreenReelModal').classList.contains('hidden')) {
+                const h = track.clientHeight || window.innerHeight || 1;
+                const idx = Math.min(fsReelsPlaylist.length - 1, Math.max(0, Math.round(track.scrollTop / h)));
+                const activeVid = track.querySelector(`video[data-fs-vid-idx="${idx}"]`);
+                if (activeVid) {
+                    focusSingleVideoAudio(activeVid, singleReelAudioOn);
+                    activeVid.play().catch(() => {});
                 }
-                disp.innerText = String(finalNum).padStart(2, '0');
-                msg.innerText = finalNum === 32 || finalNum === 34
-                    ? `Almost! Landed on ${finalNum} — 33 escaped!`
-                    : `Stopped at ${finalNum}! Try hitting 33 again.`;
             }
         }
 
-        // 10-Second Blind Timer
-        function toggleBlindTimer() {
-            const disp = document.getElementById('blindTimerDisplay');
-            const msg = document.getElementById('blindTimerMsg');
-            if (!blindRunning) {
-                blindRunning = true;
-                blindStartMs = performance.now();
-                msg.innerText = "Watch closely... hides after 3.0s!";
-                blindInterval = setInterval(() => {
-                    const elapsed = (performance.now() - blindStartMs) / 1000;
-                    if (elapsed <= 3.0) {
-                        disp.innerText = elapsed.toFixed(2) + "s";
-                    } else {
-                        disp.innerText = "?.??s";
-                        msg.innerText = "Hidden! Tap Stop right at 10.00s!";
+        function getAllAvailableReelsPlaylist() {
+            const items = [];
+            sortVideosNewestFirst(cachedApprovedVideos).forEach(v => {
+                if (v && v.url) {
+                    items.push({
+                        id: v.id || '',
+                        title: v.title || 'Manjeri Local Reel',
+                        phone: v.phone || '',
+                        url: v.url,
+                        sourceLabel: 'Local Reel'
+                    });
+                }
+            });
+            cachedListings.forEach(l => {
+                const vids = Array.isArray(l.adVideos) && l.adVideos.length ? l.adVideos : (l.adVideoUrl ? [l.adVideoUrl] : []);
+                vids.forEach((u, idx) => {
+                    if (u) {
+                        items.push({
+                            id: l.id || '',
+                            title: vids.length > 1 ? `${l.title} (${idx + 1})` : (l.title || 'Ad Video'),
+                            phone: l.phone || '',
+                            url: u,
+                            sourceLabel: 'Ad Video'
+                        });
                     }
-                }, 30);
-            } else {
-                clearInterval(blindInterval);
-                blindRunning = false;
-                const finalSec = (performance.now() - blindStartMs) / 1000;
-                const diff = Math.abs(10.0 - finalSec).toFixed(2);
-                disp.innerText = finalSec.toFixed(2) + "s";
-                msg.innerText = `Off by ${diff}s from 10.00s!`;
+                });
+            });
+            return items;
+        }
+
+        function openContinuousReelsPlayer(startUrl = '', fallbackTitle = '', fallbackPhone = '', reelId = '') {
+            if (reelId) recordViewOnce('approved_videos', reelId);
+            const list = getAllAvailableReelsPlaylist();
+            if (startUrl && !list.some(item => item.url === startUrl)) {
+                list.unshift({ id: reelId || '', title: fallbackTitle || 'Manjeri Local Bazaar', phone: fallbackPhone || '', url: startUrl, sourceLabel: 'Reel' });
             }
-        }
+            if (!list.length) return;
 
-        // Memory Flip
-        function initMemoryGame() {
-            const icons = ['🥥', '🍵', '🛺', '🍌'];
-            memoryCards = [...icons, ...icons].sort(() => Math.random() - 0.5);
-            memoryFlipped = [];
-            memoryMatched = [];
-            memoryMoves = 0;
-            document.getElementById('memoryMovesCount').innerText = "0";
-            document.getElementById('memoryStatusText').innerText = "";
-            renderMemoryBoard();
-        }
+            // Pause feed videos so only the full-screen reel plays
+            document.querySelectorAll('video.auto-screen-video').forEach(v => {
+                v.muted = true;
+                try { v.pause(); } catch (e) {}
+            });
 
-        function renderMemoryBoard() {
-            const box = document.getElementById('memoryGridBox');
-            if (!box) return;
-            box.innerHTML = memoryCards.map((icon, idx) => {
-                const open = memoryFlipped.includes(idx) || memoryMatched.includes(idx);
-                return `<button type="button" onclick="flipMemoryCard(${idx})" class="h-12 rounded-xl font-bold text-lg border ${open ? 'bg-white border-emerald-500' : 'bg-emerald-700 text-white border-emerald-800'} flex items-center justify-center">${open ? icon : '?'}</button>`;
+            fsReelsPlaylist = list;
+            let startIndex = 0;
+            if (startUrl) {
+                const foundIdx = list.findIndex(item => item.url === startUrl);
+                if (foundIdx >= 0) startIndex = foundIdx;
+            }
+
+            const modal = document.getElementById('fullScreenReelModal');
+            const track = document.getElementById('fsReelSwipeContainer');
+            if (!modal || !track) return;
+
+            track.innerHTML = list.map((item, idx) => {
+                const targetPhone = getTargetWhatsAppPhone(item.phone);
+                const waHref = buildWhatsAppUrl(targetPhone, `Manjeri Local Bazaar\nInquiry regarding video: ${item.title}`);
+                return `
+                    <div data-reel-idx="${idx}" class="mlb-fs-reel-slide">
+                        <video data-fs-vid-idx="${idx}" src="${item.url}" playsinline loop muted preload="metadata" class="w-full h-full object-contain bg-black"></video>
+                        <div class="absolute bottom-4 left-0 right-0 px-4 pt-8 pb-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent text-white z-20">
+                            <div class="max-w-md mx-auto flex justify-between items-end gap-3">
+                                <div class="min-w-0">
+                                    <span class="bg-emerald-700/90 text-[9px] font-bold px-2 py-0.5 rounded-full">${item.sourceLabel} • ${idx + 1}/${list.length}</span>
+                                    <h4 class="font-bold text-sm mt-1 truncate">${item.title}</h4>
+                                    <p class="text-[11px] text-emerald-200">${item.phone ? '📞 ' + item.phone : 'Swipe up for next video ↓'}</p>
+                                </div>
+                                <a href="${waHref}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex-shrink-0">
+                                    💬 WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
             }).join('');
-        }
 
-        function flipMemoryCard(idx) {
-            if (memoryFlipped.length >= 2 || memoryFlipped.includes(idx) || memoryMatched.includes(idx)) return;
-            memoryFlipped.push(idx);
-            renderMemoryBoard();
-            if (memoryFlipped.length === 2) {
-                memoryMoves += 1;
-                document.getElementById('memoryMovesCount').innerText = String(memoryMoves);
-                const [a, b] = memoryFlipped;
-                if (memoryCards[a] === memoryCards[b]) {
-                    memoryMatched.push(a, b);
-                    memoryFlipped = [];
-                    renderMemoryBoard();
-                    if (memoryMatched.length === memoryCards.length) {
-                        document.getElementById('memoryStatusText').innerText = `🎉 All matched in ${memoryMoves} moves!`;
-                    }
-                } else {
-                    setTimeout(() => {
-                        memoryFlipped = [];
-                        renderMemoryBoard();
-                    }, 600);
-                }
-            }
-        }
-
-        // Fast Tap 15s
-        function handleFastTapAction() {
-            const timeEl = document.getElementById('tap15TimeLeft');
-            const scoreEl = document.getElementById('tap15Score');
-            const msgEl = document.getElementById('tap15ResultText');
-
-            if (!tap15Active && tap15Remaining <= 0) {
-                tap15Remaining = 15.0;
-                tap15Score = 0;
-            }
-            if (!tap15Active) {
-                tap15Active = true;
-                tap15Score = 1;
-                scoreEl.innerText = "1";
-                msgEl.innerText = "Go! Tap as fast as you can!";
-                const endAt = Date.now() + 15000;
-                tap15Interval = setInterval(() => {
-                    const left = Math.max(0, (endAt - Date.now()) / 1000);
-                    timeEl.innerText = left.toFixed(1);
-                    if (left <= 0) {
-                        clearInterval(tap15Interval);
-                        tap15Active = false;
-                        msgEl.innerText = `⏱️ Time up! Final score: ${tap15Score} taps!`;
-                    }
-                }, 100);
-            } else {
-                tap15Score += 1;
-                scoreEl.innerText = String(tap15Score);
-            }
-        }
-
-        // Malayalam KBC with KBC Silence/Suspense
-        function renderKbcQuestion() {
-            kbcLocked = false;
-            const item = kbcQuestions[kbcIndex % kbcQuestions.length];
-            const card = document.getElementById('kbcQuestionCard');
-            const banner = document.getElementById('kbcSuspenseBanner');
-            if (card) card.classList.remove('kbc-silence-active');
-            if (banner) banner.classList.add('hidden');
-            document.getElementById('kbcCategoryTag').innerText = item.tag;
-            document.getElementById('kbcQuestionText').innerText = item.q;
-            document.getElementById('kbcFeedbackText').innerText = "";
-            document.getElementById('kbcOptionsBox').innerHTML = item.opts.map((opt, idx) => `
-                <button type="button" onclick="lockKbcAnswer(${idx})" class="w-full text-left bg-emerald-800/90 hover:bg-emerald-700 border border-emerald-500/50 text-white px-3 py-2 rounded-xl text-xs font-semibold">
-                    ${['A', 'B', 'C', 'D'][idx]}. ${opt}
-                </button>
-            `).join('');
-        }
-
-        function lockKbcAnswer(chosenIdx) {
-            if (kbcLocked) return;
-            kbcLocked = true;
-            const item = kbcQuestions[kbcIndex % kbcQuestions.length];
-            const card = document.getElementById('kbcQuestionCard');
-            const banner = document.getElementById('kbcSuspenseBanner');
-            const fb = document.getElementById('kbcFeedbackText');
-
-            if (card) card.classList.add('kbc-silence-active');
-            if (banner) banner.classList.remove('hidden');
-            fb.innerText = "⏳ Computer ji lock kar rahe hain...";
+            modal.classList.remove('hidden');
 
             setTimeout(() => {
-                if (card) card.classList.remove('kbc-silence-active');
-                if (banner) banner.classList.add('hidden');
-                if (chosenIdx === item.ans) {
-                    kbcScore += 100;
-                    document.getElementById('kbcScoreDisplay').innerText = String(kbcScore);
-                    fb.innerText = "✅ ശരി ഉത്തരം! (+100 pts)";
+                const h = track.clientHeight || window.innerHeight;
+                track.scrollTo({ top: startIndex * h, behavior: 'auto' });
+                playOnlyFsReelAtIndex(startIndex);
+            }, 25);
+        }
+
+        function playOnlyFsReelAtIndex(activeIdx) {
+            const track = document.getElementById('fsReelSwipeContainer');
+            if (!track) return;
+            let activeVid = null;
+            track.querySelectorAll('video').forEach((vid, i) => {
+                if (i === activeIdx) {
+                    activeVid = vid;
+                    vid.muted = !singleReelAudioOn;
+                    vid.play().catch(() => {
+                        vid.muted = true;
+                        vid.play().catch(() => {});
+                    });
                 } else {
-                    fb.innerText = `❌ ഉത്തരം: ${item.opts[item.ans]}`;
+                    vid.muted = true;
+                    try { vid.pause(); } catch (e) {}
                 }
-            }, 2200);
+            });
+            if (activeVid) focusSingleVideoAudio(activeVid, singleReelAudioOn && !activeVid.muted);
         }
 
-        function nextKbcQuestion() {
-            kbcIndex += 1;
-            renderKbcQuestion();
+        function handleFsReelScroll() {
+            const track = document.getElementById('fsReelSwipeContainer');
+            if (!track || !fsReelsPlaylist.length) return;
+            const h = track.clientHeight || window.innerHeight || 1;
+            const idx = Math.min(fsReelsPlaylist.length - 1, Math.max(0, Math.round(track.scrollTop / h)));
+            playOnlyFsReelAtIndex(idx);
         }
 
-        // In-App 360° Controls
-        function openInApp360Viewer(title = '', loc = '') {
-            pano360Angle = 180;
-            updatePano360Transform();
-            const sub = document.getElementById('view360Subtitle');
-            if (sub) {
-                sub.innerText = title ? `${title}${loc && loc !== 'all' ? ' • ' + loc : ''} (Inside App)` : "Drag or turn 360° inside Manjeri Local Bazaar";
+        function closeFullScreenReel() {
+            const modal = document.getElementById('fullScreenReelModal');
+            const track = document.getElementById('fsReelSwipeContainer');
+            if (track) {
+                track.querySelectorAll('video').forEach(v => {
+                    v.muted = true;
+                    try { v.pause(); v.src = ''; } catch (e) {}
+                });
+                track.innerHTML = '';
             }
-            document.getElementById('inApp360Modal').classList.remove('hidden');
+            activeAudioVideoEl = null;
+            if (modal) modal.classList.add('hidden');
+            initScreenVideoAutoplay();
         }
 
-        function closeInApp360Viewer() {
-            document.getElementById('inApp360Modal').classList.add('hidden');
-        }
-
-        function updatePano360Transform() {
-            const strip = document.getElementById('pano360Strip');
-            const badge = document.getElementById('pano360AngleBadge');
-            const norm = ((pano360Angle % 360) + 360) % 360;
-            const shiftPct = -(norm / 360) * 66.6667;
-            if (strip) strip.style.transform = `translateX(${shiftPct}%)`;
-            if (badge) badge.innerText = `${Math.round(norm)}°`;
-        }
-
-        function rotatePanoStep(delta) {
-            pano360Angle += delta;
-            updatePano360Transform();
-        }
-
-        function startPanoDrag(e) {
-            panoDragging = true;
-            panoStartX = e.clientX || 0;
-        }
-
-        function movePanoDrag(e) {
-            if (!panoDragging) return;
-            const dx = (e.clientX || 0) - panoStartX;
-            panoStartX = e.clientX || 0;
-            pano360Angle -= dx * 0.6;
-            updatePano360Transform();
-        }
-
-        function endPanoDrag() {
-            panoDragging = false;
-        }
-
-        // Admin Full Preview before Approve/Reject
         function openAdminAdPreview(pendingId) {
             const item = cachedPending.find(p => p.id === pendingId);
             if (!item) return;
@@ -1531,7 +1297,7 @@
 
             body.innerHTML = `
                 <div class="flex gap-2 overflow-x-auto pb-1">
-                    ${imgs.map(src => `<img src="${src}" class="w-28 h-28 rounded-xl object-cover border flex-shrink-0">`).join('')}
+                    ${imgs.map(src => `<img src="${src}" class="w-24 h-24 rounded-xl object-cover border flex-shrink-0">`).join('')}
                 </div>
                 <p class="font-bold text-sm text-gray-900">${item.title}</p>
                 <div class="grid grid-cols-2 gap-1.5 bg-emerald-50 p-2 rounded-xl border border-emerald-200">
@@ -1725,6 +1491,7 @@
             document.body.removeChild(a);
         }
 
+        // Feed videos stay MUTED so multiple videos never clash in sound
         function initScreenVideoAutoplay() {
             if (screenAutoPlayObserver) {
                 screenAutoPlayObserver.disconnect();
@@ -1739,7 +1506,7 @@
                     vid.playsInline = true;
                     vid.loop = true;
 
-                    if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
                         const playPromise = vid.play();
                         if (playPromise && typeof playPromise.catch === 'function') {
                             playPromise.catch(() => {});
@@ -1748,7 +1515,7 @@
                         try { vid.pause(); } catch (e) {}
                     }
                 });
-            }, { threshold: [0, 0.45] });
+            }, { threshold: [0, 0.5] });
 
             document.querySelectorAll('video.auto-screen-video').forEach(vid => {
                 vid.muted = true;
@@ -1764,10 +1531,10 @@
             const isHidden = box.classList.contains('hidden');
             if (isHidden) {
                 box.classList.remove('hidden');
-                btn.innerText = "− Hide Extra Options";
+                btn.innerText = "− Hide Optional Fields";
             } else {
                 box.classList.add('hidden');
-                btn.innerText = "+ More Options (District, Old Rate, Map, 15s Video)";
+                btn.innerText = "+ Optional: District, Old Rate & Street View Link";
             }
         }
 
@@ -1790,7 +1557,7 @@
                 (pos) => {
                     const lat = pos.coords.latitude.toFixed(6);
                     const lng = pos.coords.longitude.toFixed(6);
-                    inputEl.value = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+                    inputEl.value = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}&layer=c`;
                     inputEl.placeholder = prevPlaceholder;
                 },
                 () => {
@@ -1805,44 +1572,23 @@
             const inputEl = document.getElementById(targetInputId);
             if (!inputEl) return;
             const defaultPlace = (document.getElementById(fallbackTitleId)?.value || '').trim();
-            const typedPlace = prompt("Enter place / shop name to set direction:", defaultPlace || "Manjeri Kerala");
+            const typedPlace = prompt("Enter place / shop name for Google Maps & Street View:", defaultPlace || "Manjeri Kerala");
             if (typedPlace && typedPlace.trim()) {
-                inputEl.value = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(typedPlace.trim())}`;
+                inputEl.value = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(typedPlace.trim())}&layer=c`;
             }
         }
-
-        const brandModelsMap = {
-            "Honda": ["Activa 6G", "Activa 5G", "Shine", "Unicorn", "Hornet", "Amaze", "City"],
-            "Hero": ["Splendor Plus", "HF Deluxe", "Passion Pro", "Glamour", "Xpulse 200"],
-            "Yamaha": ["FZ1 / FZ", "R15", "MT-15", "RayZR", "Fascino"],
-            "Bajaj": ["Pulsar 150", "Pulsar NS200", "Avenger", "CT 110", "RE Auto"],
-            "TVS": ["Jupiter", "NTORQ", "Apache RTR", "XL100", "Star City"],
-            "Royal Enfield": ["Classic 350", "Bullet 350", "Hunter 350", "Himalayan"],
-            "Maruti Suzuki": ["Alto", "Swift", "WagonR", "Dzire", "Ertiga"],
-            "Toyota": ["Innova", "Innova Crysta", "Etios", "Fortuner"],
-            "Hyundai": ["i10", "i20", "Grand i10", "Creta", "Verna"],
-            "Apple": ["iPhone 11", "iPhone 12", "iPhone 13", "iPhone 14", "iPhone 15", "iPhone SE"],
-            "Samsung": ["Galaxy A14", "Galaxy A15", "Galaxy M34", "Galaxy S22", "Galaxy S23"],
-            "Redmi / Xiaomi": ["Redmi Note 11", "Redmi Note 12", "Redmi 12", "Poco X5"],
-            "OnePlus": ["Nord CE 3", "Nord CE 4", "11R", "12R"],
-            "Vivo / Oppo": ["Vivo Y27", "Vivo V29", "Oppo A78", "Oppo Reno 10"]
-        };
 
         const categoryPhotoMap = {
             all: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=120",
             shop: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=120",
-            services_repair: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120",
-            farming_seeds: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
-            mobiles_tech: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
-            groceries: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
-            rooms: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120",
-            vehicles: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=120",
             dress: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=120",
+            groceries: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
+            mobiles_tech: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
             furniture: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=120",
+            vehicles: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=120",
+            rooms: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120",
             gold: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=120",
-            jobs: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=120",
-            tuition: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=120",
-            olx: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
+            services_repair: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120",
             others: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120"
         };
 
@@ -1854,40 +1600,31 @@
             if (q.includes("rice") || q.includes("അരി")) {
                 return "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400";
             }
-            if (q.includes("oil") || q.includes("എണ്ണ")) {
-                return "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400";
-            }
             if (q.includes("chudidar") || q.includes("dress") || q.includes("maxi") || q.includes("saree") || q.includes("shirt")) {
                 return "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400";
-            }
-            if (q.includes("veg") || q.includes("tomato") || q.includes("onion")) {
-                return "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400";
             }
             return "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400";
         }
 
         let defaultCategories = [
-            { id: 'all', name: 'All Ads', icon: '🌟' },
-            { id: 'shop', name: 'Shops & Stock', icon: '🏬' },
-            { id: 'services_repair', name: 'AC, Solar & Repair', icon: '❄️' },
-            { id: 'farming_seeds', name: 'Farming & Seeds', icon: '🌱' },
-            { id: 'mobiles_tech', name: 'Mobiles & Tech', icon: '📱' },
-            { id: 'groceries', name: 'Food & Grocery', icon: '🛒' },
-            { id: 'rooms', name: 'Rooms & House', icon: '🏠' },
-            { id: 'vehicles', name: 'Auto, Taxi & Vehicles', icon: '🛺' },
-            { id: 'dress', name: 'Dress & Footwear', icon: '👗' },
-            { id: 'furniture', name: 'Furniture & Home', icon: '🛋️' },
-            { id: 'gold', name: 'Gold & Jewellery', icon: '✨' },
-            { id: 'jobs', name: 'Jobs & Workers', icon: '💼' },
-            { id: 'tuition', name: 'Tuition & Classes', icon: '📖' },
-            { id: 'olx', name: 'Used Items', icon: '🏷️' },
-            { id: 'others', name: 'Other Services', icon: '📦' }
+            { id: 'all', name: 'All', icon: '🌟' },
+            { id: 'shop', name: 'Shops', icon: '🏬' },
+            { id: 'dress', name: 'Dress', icon: '👗' },
+            { id: 'groceries', name: 'Grocery', icon: '🛒' },
+            { id: 'mobiles_tech', name: 'Mobiles', icon: '📱' },
+            { id: 'furniture', name: 'Furniture', icon: '🛋️' },
+            { id: 'vehicles', name: 'Vehicles', icon: '🛺' },
+            { id: 'rooms', name: 'Rooms', icon: '🏠' },
+            { id: 'gold', name: 'Gold', icon: '✨' },
+            { id: 'services_repair', name: 'Services', icon: '❄️' },
+            { id: 'others', name: 'More', icon: '📦' }
         ];
 
         const legacyCategoryMap = {
+            farming_seeds: 'groceries',
             foodnonveg: 'groceries',
             foodveg: 'groceries',
-            veg: 'farming_seeds',
+            veg: 'groceries',
             transport: 'vehicles',
             bus: 'vehicles',
             delivery: 'vehicles',
@@ -1897,15 +1634,11 @@
             tailors: 'dress',
             crockery: 'furniture',
             tiles: 'furniture',
-            workers: 'jobs',
-            books: 'tuition',
-            palliative: 'others',
-            matrimonial: 'others',
-            gym: 'others',
-            music: 'others',
-            videographer: 'others',
-            emergency: 'others',
-            namaz: 'others'
+            workers: 'others',
+            jobs: 'others',
+            tuition: 'others',
+            books: 'others',
+            olx: 'others'
         };
 
         function resolveCategoryId(rawCat) {
@@ -1919,14 +1652,11 @@
             if (!Array.isArray(list) || list.length < 2) return defaultCategories;
             return list.map(cat => {
                 if (!cat || typeof cat !== 'object') return null;
-                if (cat.id === 'olx' && (!cat.name || cat.name.toLowerCase().includes('olx'))) {
-                    return { ...cat, name: 'Used Items' };
-                }
                 return cat;
             }).filter(Boolean);
         }
 
-        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v8'));
+        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v9'));
         let categories = normalizeCategoriesList(savedCats || defaultCategories);
 
         const malayalamKeywordMap = {
@@ -1936,31 +1666,25 @@
             'ചെരുപ്പ്': 'dress',
             'ഭക്ഷണം': 'groceries',
             'ബിരിയാണി': 'groceries',
-            'പച്ചക്കറി': 'farming_seeds',
-            'വിത്ത്': 'farming_seeds',
-            'കൃഷി': 'farming_seeds',
+            'പച്ചക്കറി': 'groceries',
+            'പഞ്ചസാര': 'groceries',
             'എസി': 'services_repair',
             'സോളാർ': 'services_repair',
-            'റിപ്പയർ': 'services_repair',
             'മൊബൈൽ': 'mobiles_tech',
             'ഫോൺ': 'mobiles_tech',
             'ഓട്ടോ': 'vehicles',
             'ടാക്സി': 'vehicles',
             'വാഹനം': 'vehicles',
-            'ബസ്': 'vehicles',
             'ഫർണിച്ചർ': 'furniture',
-            'മദ്രസ': 'tuition',
-            'ട്യൂഷൻ': 'tuition',
             'തുണി': 'dress',
+            'ചുരിദാർ': 'dress',
             'കട': 'shop',
-            'പഞ്ചസാര': 'shop',
-            'പഴയത്': 'olx',
             'സ്വർണം': 'gold'
         };
 
         let defaultPosters = [
             { title: "Kerala Bazaar Hub", desc: "Kerala's own 0% commission local marketplace!", phone: "", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800", badge: "FEATURED", isDefault: true },
-            { title: "Malabar Wedding Silks", desc: "Special Bazaar Offer on bridal & wedding collections!", phone: "", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800", badge: "OFFER", isDefault: true },
+            { title: "Malabar Wedding Silks", desc: "Special Bazaar Offer on bridal & dress collections!", phone: "", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800", badge: "OFFER", isDefault: true },
             { title: "Kerala Royal Caterings", desc: "Hot & Fresh Malabar Biriyani direct via WhatsApp", phone: "", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800", badge: "SPECIAL", isDefault: true }
         ];
 
@@ -1969,14 +1693,10 @@
                 { name: 'Redmi Note 13 (8/256)', unit: 'Piece', rate: 13999, sold: false, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400' },
                 { name: 'Galaxy A15 5G', unit: 'Piece', rate: 15499, sold: false, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400' },
                 { name: 'Sugar (Chini / പഞ്ചസാര)', unit: '1 kg', rate: 43, sold: false, img: '' },
-                { name: 'Biryani Rice (Kaima)', unit: '1 kg', rate: 92, sold: false, img: '' },
-                { name: 'Pure Coconut Oil', unit: '1 Litre', rate: 165, sold: true, img: '' }
+                { name: 'Biryani Rice (Kaima)', unit: '1 kg', rate: 92, sold: false, img: '' }
             ]},
             { id: 'd_gold1', category: 'gold', location: 'all', condition: 'Shop / Service', isSold: false, oldPrice: '', mapLink: '', title: 'Kerala Gold & Bridal Jewellery', desc: 'Light-weight 22K gold chains, bangles & bridal sets with low making charges.', phone: '', images: ['https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800'], price: '22K Daily Rate', views: 29, likes: 14 },
-            { id: 'd_shop2', category: 'shop', location: 'all', condition: 'New', isSold: false, oldPrice: '₹850', mapLink: '', title: 'Malabar Ladies Dress & Chudidar Collections', desc: 'New cotton chudidar sets, maxi & party wear with Bazaar Offer.', phone: '', images: ['https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800'], price: '₹650', views: 28, likes: 9, products: [
-                { name: 'Cotton Chudidar Material Set', unit: 'Piece', rate: 650, sold: false, img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=500' },
-                { name: 'Daily Wear Maxi', unit: 'Piece', rate: 250, sold: false, img: '' }
-            ]}
+            { id: 'd_dress1', category: 'dress', location: 'all', condition: 'New', isSold: false, oldPrice: '₹850', mapLink: '', title: 'Malabar Ladies Dress & Chudidar Collections', desc: 'New cotton chudidar sets, dress material & daily wear with Bazaar Offer.', phone: '', images: ['https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800'], price: '₹650', views: 28, likes: 9 }
         ];
 
         let savedListingsCache = JSON.parse(localStorage.getItem('mlb_cached_real_listings_v1') || '[]');
@@ -2003,8 +1723,8 @@
             }
             if (hint) {
                 hint.innerText = isAdminLoggedIn
-                    ? "Admin: up to 60s video & save with frame • Users: 15s"
-                    : "Watch & upload local videos (up to 15s)";
+                    ? "Admin: up to 60s video & swipe feed • Users: 15s"
+                    : "Tap any reel & swipe up/down continuously (max 15s)";
             }
         }
 
@@ -2022,8 +1742,8 @@
             const el22 = document.getElementById('goldRate22kDisplay');
             const el24 = document.getElementById('goldRate24kDisplay');
             const elUpd = document.getElementById('goldRateUpdatedText');
-            const r22 = Number(goldRateState.rate22k) || 11770;
-            const r24 = Number(goldRateState.rate24k) || 12840;
+            const r22 = Number(goldRateState.rate22k) || 7150;
+            const r24 = Number(goldRateState.rate24k) || 7800;
             if (el22) el22.innerText = `₹${r22.toLocaleString('en-IN')}`;
             if (el24) el24.innerText = `₹${r24.toLocaleString('en-IN')}`;
             if (elUpd) elUpd.innerText = `Updated: ${goldRateState.updatedAt || 'Manjeri'} • Admin Only`;
@@ -2034,8 +1754,8 @@
                 openProfileModal();
                 return;
             }
-            document.getElementById('gold22kInput').value = goldRateState.rate22k || 11770;
-            document.getElementById('gold24kInput').value = goldRateState.rate24k || 12840;
+            document.getElementById('gold22kInput').value = goldRateState.rate22k || 7150;
+            document.getElementById('gold24kInput').value = goldRateState.rate24k || 7800;
             document.getElementById('goldRateModal').classList.remove('hidden');
         }
 
@@ -2113,8 +1833,8 @@
                 const imgSrc = (Array.isArray(item.images) && item.images[0]) ? item.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300';
                 const dispPrice = formatRupeePrice(item.price);
                 return `
-                    <div onclick="openListingImageViewer('${item.id}', 0)" class="w-32 flex-shrink-0 bg-white border border-emerald-200 rounded-xl overflow-hidden cursor-pointer shadow-2xs">
-                        <img src="${imgSrc}" class="w-full h-20 object-cover" alt="${item.title}">
+                    <div onclick="openListingImageViewer('${item.id}', 0)" class="w-28 flex-shrink-0 bg-white border border-emerald-200 rounded-xl overflow-hidden cursor-pointer shadow-2xs">
+                        <img src="${imgSrc}" class="w-full h-16 object-cover" alt="${item.title}">
                         <div class="p-1.5">
                             <p class="text-[10px] font-bold text-gray-900 truncate">${item.title}</p>
                             <p class="text-[10px] font-bold text-emerald-700">${dispPrice}</p>
@@ -2129,11 +1849,11 @@
             updateInterestCounter("direction");
             const cleanUrl = (mapLink || '').trim();
             const isDirectMapUrl = /^https?:\/\/(www\.)?(google\.com\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(cleanUrl);
-            const destQuery = encodeURIComponent(`${title} ${locText || 'Kerala'}`.trim());
+            const destQuery = encodeURIComponent(`${title} ${locText || 'Manjeri Kerala'}`.trim());
             const target = isDirectMapUrl
                 ? cleanUrl
-                : `https://www.google.com/maps/dir/?api=1&destination=${destQuery}`;
-            window.location.href = target;
+                : `https://www.google.com/maps/search/?api=1&query=${destQuery}&layer=c`;
+            window.open(target, '_blank', 'noopener,noreferrer');
         }
 
         function openEditListingModal(listingId) {
@@ -2163,7 +1883,7 @@
             if (input.files && input.files[0]) {
                 compressImageToBase64(input.files[0], (b64) => {
                     editTempPhoto = b64;
-                    document.getElementById('editPhotoStatus').innerText = "✅ New photo ready";
+                    document.getElementById('editPhotoStatus').innerText = "✅ Compressed photo ready";
                 });
             }
         }
@@ -2260,7 +1980,7 @@
             if (sel) sel.value = activeTheme;
             if (!header || !bar || !txt) return;
 
-            header.className = "text-white px-3 pb-3 safe-top-header shadow-md sticky top-0 z-40 transition-colors duration-300";
+            header.className = "text-white px-3 pb-2.5 safe-top-header shadow-md fixed top-0 left-0 right-0 z-40 transition-colors duration-300";
             if (activeTheme === 'ramadan') {
                 header.classList.add('bg-emerald-900');
                 bar.classList.remove('hidden');
@@ -2365,12 +2085,6 @@
             const siteUrl = "https://uddinr20-design.github.io/Mymanjerilocalbaazaar-/#";
             const msg = `Manjeri Local Bazaar\n🔔 Approval Alert: ${typeLabel}\nTitle: ${title}${extraInfo ? `\nDetails: ${extraInfo}` : ""}\nLink: ${siteUrl}`;
             return buildWhatsAppUrl(cleanPhone, msg);
-        }
-
-        function notifyAdminOnWhatsApp(typeLabel, title, extraInfo = "", targetPhone = "") {
-            const url = buildWhatsAppApprovalUrl(typeLabel, title, extraInfo, targetPhone);
-            const win = window.open(url, '_blank');
-            if (!win) window.location.href = url;
         }
 
         function saveAdminAlertPhone() {
@@ -2497,7 +2211,7 @@
                     const oldPriceHtml = o.oldPrice ? `<span class="line-through text-gray-400 text-[9px] mr-1">${o.oldPrice}</span>` : '';
                     const delBtn = isAdminLoggedIn ? `<button type="button" onclick="event.stopPropagation(); deleteOwnerOffer('${o.id}')" class="absolute top-1 right-1 bg-red-600 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold z-10">✕</button>` : '';
                     slotsHtml.push(`
-                        <div onclick="openSingleOfferDetail('${o.id}')" class="mlb-brand-frame bg-white rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between shadow-xs active:scale-95 transition">
+                        <div onclick="openSingleOfferDetail('${o.id}')" class="mlb-premium-card bg-white rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between active:scale-95 transition">
                             <div class="relative h-24 mlb-poster-bg">
                                 ${delBtn}
                                 <span class="mlb-offer-shine absolute top-1 left-1 text-[8px] font-bold px-1.5 py-0.5 rounded">#${i + 1}</span>
@@ -2543,7 +2257,7 @@
                     <span class="text-[10px] text-emerald-700 font-bold">📷 ${imgs.length} Photo(s)</span>
                 </div>
                 <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar mlb-poster-bg">
-                    ${imgs.map((src, idx) => `<img src="${src}" onclick='openMultiImageViewer(${JSON.stringify(imgs)}, ${idx})' class="w-full h-96 object-cover flex-shrink-0 snap-center cursor-pointer">`).join('')}
+                    ${imgs.map((src, idx) => `<img src="${src}" onclick='openMultiImageViewer(${JSON.stringify(imgs)}, ${idx})' class="w-full h-80 object-cover flex-shrink-0 snap-center cursor-pointer">`).join('')}
                 </div>
                 <div class="p-4 space-y-2.5">
                     <div class="flex justify-between items-start gap-2">
@@ -2603,7 +2317,7 @@
             const phone = sanitizePhone(document.getElementById('offerPhoneInput').value.trim() || adminAlertPhone);
 
             if (!title) {
-                alert("Enter offer title (e.g. 3 Maxi ₹500)");
+                alert("Enter offer title (e.g. Chudidar Set ₹500)");
                 return;
             }
 
@@ -2663,7 +2377,7 @@
         }
 
         function addDraftShopProductRow() {
-            draftShopProducts.push({ name: '', unit: '1 kg', rate: '', sold: false, img: '', videoUrl: '' });
+            draftShopProducts.push({ name: '', unit: 'Piece', rate: '', sold: false, img: '', videoUrl: '' });
             renderDraftShopProductsList();
         }
 
@@ -2675,17 +2389,6 @@
         function updateDraftShopProductField(idx, field, val) {
             if (draftShopProducts[idx]) {
                 draftShopProducts[idx][field] = val;
-            }
-        }
-
-        function handleDraftShopProductImage(idx, input) {
-            if (input.files && input.files[0]) {
-                compressImageToBase64(input.files[0], (b64) => {
-                    if (draftShopProducts[idx]) {
-                        draftShopProducts[idx].img = b64;
-                        renderDraftShopProductsList();
-                    }
-                });
             }
         }
 
@@ -2701,41 +2404,18 @@
                         <span class="text-[10px] font-bold text-emerald-800">Stock Item #${idx + 1}</span>
                         ${draftShopProducts.length > 1 ? `<button type="button" onclick="removeDraftShopProductRow(${idx})" class="text-red-600 text-[10px] font-bold">✕ Remove</button>` : ''}
                     </div>
-                    <input type="text" value="${p.name}" oninput="updateDraftShopProductField(${idx}, 'name', this.value)" placeholder="Product name (e.g. Mobile / Sugar / Sofa)" class="w-full p-1.5 border rounded-lg text-xs">
+                    <input type="text" value="${p.name}" oninput="updateDraftShopProductField(${idx}, 'name', this.value)" placeholder="Product name" class="w-full p-1.5 border rounded-lg text-xs">
                     <div class="grid grid-cols-2 gap-1.5">
                         <select onchange="updateDraftShopProductField(${idx}, 'unit', this.value)" class="p-1.5 border rounded-lg text-xs bg-white">
                             <option value="Piece" ${p.unit === 'Piece' ? 'selected' : ''}>Piece</option>
                             <option value="1 kg" ${p.unit === '1 kg' ? 'selected' : ''}>1 kg</option>
-                            <option value="500 g" ${p.unit === '500 g' ? 'selected' : ''}>500 g</option>
                             <option value="1 Litre" ${p.unit === '1 Litre' ? 'selected' : ''}>1 Litre</option>
-                            <option value="Packet" ${p.unit === 'Packet' ? 'selected' : ''}>Packet</option>
                             <option value="Set" ${p.unit === 'Set' ? 'selected' : ''}>Set</option>
                         </select>
-                        <input type="number" value="${p.rate}" oninput="updateDraftShopProductField(${idx}, 'rate', this.value)" placeholder="Offer / Today Rate (₹)" class="p-1.5 border rounded-lg text-xs">
-                    </div>
-                    <div class="flex items-center justify-between pt-0.5">
-                        <label class="text-[10px] bg-emerald-50 border border-emerald-300 text-emerald-800 px-2 py-1 rounded-lg font-bold cursor-pointer">
-                            ${p.img ? '✅ Photo Added' : '📷 Photo (Optional)'}
-                            <input type="file" accept="image/*" class="hidden" onchange="handleDraftShopProductImage(${idx}, this)">
-                        </label>
-                        <label class="flex items-center gap-1 text-[10px] font-bold text-red-700 cursor-pointer">
-                            <input type="checkbox" ${p.sold ? 'checked' : ''} onchange="updateDraftShopProductField(${idx}, 'sold', this.checked)">
-                            <span>Sold</span>
-                        </label>
+                        <input type="number" value="${p.rate}" oninput="updateDraftShopProductField(${idx}, 'rate', this.value)" placeholder="Rate (₹)" class="p-1.5 border rounded-lg text-xs">
                     </div>
                 </div>
             `).join('');
-        }
-
-        function updateBrandModelDropdown() {
-            const brandSel = document.getElementById('dynBrandSelect');
-            const modelSel = document.getElementById('dynModelSelect');
-            if (!brandSel || !modelSel) return;
-            const brand = brandSel.value;
-            const models = brandModelsMap[brand] || [];
-            modelSel.innerHTML = `<option value="">-- Select Model --</option>` +
-                models.map(m => `<option value="${m}">${m}</option>`).join('') +
-                `<option value="Other">Other / Custom Model</option>`;
         }
 
         function renderCategorySpecificFields() {
@@ -2753,67 +2433,28 @@
 
             if (cat === 'shop') {
                 if (titleLabel) titleLabel.innerText = "Shop / Store Name:";
-                if (priceLabel) priceLabel.innerText = "Offer / Tagline (Optional):";
                 if (!draftShopProducts.length) {
                     draftShopProducts = [{ name: '', unit: 'Piece', rate: '', sold: false, img: '', videoUrl: '' }];
                 }
+                box.className = "bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 space-y-2";
                 box.innerHTML = `
                     <div class="flex justify-between items-center">
-                        <p class="text-[10px] font-bold text-emerald-900">🏬 Shop Stock (Optional):</p>
+                        <p class="text-[10px] font-bold text-emerald-900">🏬 Shop Stock Items (Optional):</p>
                         <button type="button" onclick="addDraftShopProductRow()" class="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">+ Add Item</button>
                     </div>
                     <div id="draftShopProductsContainer" class="space-y-1.5"></div>
                 `;
                 renderDraftShopProductsList();
-            } else if (cat === 'farming_seeds' || cat === 'groceries') {
-                if (priceLabel) priceLabel.innerText = "Rate (₹):";
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">⚖️ Unit / Weight (Optional):</p>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <select id="dynUnitType" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="1 kg">1 kg</option>
-                            <option value="500 g">500 g</option>
-                            <option value="2 kg">2 kg</option>
-                            <option value="5 kg">5 kg</option>
-                            <option value="1 Litre">1 Litre</option>
-                            <option value="Packet / Bag">Packet / Bag</option>
-                            <option value="Per Piece / Plate">Per Piece / Plate</option>
-                        </select>
-                        <input type="text" id="dynCustomQty" placeholder="Qty (optional)" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
-                `;
-            } else if (cat === 'vehicles' || cat === 'mobiles_tech' || cat === 'olx' || cat === 'furniture') {
-                const brandOptions = Object.keys(brandModelsMap).map(b => `<option value="${b}">${b}</option>`).join('');
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">📱 / 🚗 / 🛋️ Brand & Model (Optional):</p>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <select id="dynBrandSelect" onchange="updateBrandModelDropdown()" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="">-- Brand --</option>
-                            ${brandOptions}
-                        </select>
-                        <select id="dynModelSelect" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                            <option value="">-- Model --</option>
-                        </select>
-                    </div>
-                    <input type="text" id="dynCustomModelInput" placeholder="Model / Type (optional)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                `;
-            } else if (cat === 'rooms' || cat === 'jobs' || cat === 'tuition' || cat === 'services_repair') {
-                box.innerHTML = `
-                    <p class="text-[10px] font-bold text-emerald-800">📌 Quick Info (Optional):</p>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <input type="text" id="dynBusRoute" placeholder="Service / Area / Role" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                        <input type="text" id="dynBusTiming" placeholder="Timing / Charge" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
-                    </div>
-                `;
             } else {
-                box.innerHTML = `<p class="text-[10px] text-gray-500">Ready to post quickly — extra details optional.</p>`;
+                box.className = "hidden";
+                box.innerHTML = "";
             }
         }
 
         function collectCategorySpecificData(cat, rawPrice, rawDesc) {
             let formattedRate = formatRupeePrice(rawPrice || 'Contact');
             let finalPrice = formattedRate;
-            let finalDesc = rawDesc || 'Available in Kerala.';
+            let finalDesc = rawDesc || 'Available in Manjeri / Kerala.';
             let cleanProducts = [];
 
             if (cat === 'shop') {
@@ -2829,29 +2470,6 @@
                 finalPrice = rawPrice ? formattedRate : (cleanProducts.length ? `${cleanProducts.length} Stock Items` : 'Stock Live');
                 if (!rawDesc && cleanProducts.length) {
                     finalDesc = cleanProducts.slice(0, 4).map(p => `${p.name}: ₹${p.rate}/${p.unit}${p.sold ? ' (Sold)' : ''}`).join(' • ');
-                }
-            } else if (cat === 'vehicles' || cat === 'mobiles_tech' || cat === 'olx' || cat === 'furniture') {
-                const brand = (document.getElementById('dynBrandSelect')?.value || '').trim();
-                const selectedModel = (document.getElementById('dynModelSelect')?.value || '').trim();
-                const customModel = (document.getElementById('dynCustomModelInput')?.value || '').trim();
-                const model = customModel || (selectedModel && selectedModel !== 'Other' ? selectedModel : '');
-                const infoParts = [brand, model].filter(Boolean);
-                if (infoParts.length) {
-                    finalDesc = `${infoParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
-                }
-            } else if (cat === 'groceries' || cat === 'farming_seeds') {
-                const unitSel = document.getElementById('dynUnitType')?.value || '';
-                const customQty = (document.getElementById('dynCustomQty')?.value || '').trim();
-                const unitText = customQty || unitSel;
-                if (unitText && rawPrice) {
-                    finalPrice = `${formattedRate} / ${unitText}`;
-                }
-            } else if (cat === 'rooms' || cat === 'jobs' || cat === 'tuition' || cat === 'services_repair') {
-                const route = (document.getElementById('dynBusRoute')?.value || '').trim();
-                const timing = (document.getElementById('dynBusTiming')?.value || '').trim();
-                const busParts = [route, timing ? `Timing: ${timing}` : ''].filter(Boolean);
-                if (busParts.length) {
-                    finalDesc = `${busParts.join(' • ')}${rawDesc ? ` — ${rawDesc}` : ''}`;
                 }
             }
 
@@ -2967,12 +2585,10 @@
                         <select onchange="editingShopProducts[${idx}].unit = this.value" class="p-1.5 border rounded-lg bg-white text-xs">
                             <option value="Piece" ${p.unit === 'Piece' ? 'selected' : ''}>Piece</option>
                             <option value="1 kg" ${p.unit === '1 kg' ? 'selected' : ''}>1 kg</option>
-                            <option value="500 g" ${p.unit === '500 g' ? 'selected' : ''}>500 g</option>
                             <option value="1 Litre" ${p.unit === '1 Litre' ? 'selected' : ''}>1 Litre</option>
-                            <option value="Packet" ${p.unit === 'Packet' ? 'selected' : ''}>Packet</option>
                             <option value="Set" ${p.unit === 'Set' ? 'selected' : ''}>Set</option>
                         </select>
-                        <input type="number" value="${p.rate || ''}" oninput="editingShopProducts[${idx}].rate = this.value" placeholder="Offer / Today Rate (₹)" class="p-1.5 border rounded-lg bg-white text-xs">
+                        <input type="number" value="${p.rate || ''}" oninput="editingShopProducts[${idx}].rate = this.value" placeholder="Offer / Today Rate (₹)" class="w-full p-1.5 border rounded-lg bg-white text-xs">
                     </div>
                 </div>
             `).join('');
@@ -3023,7 +2639,7 @@
                 }
                 const pImg = p.img || getDefaultProductDemoImage(p.name);
                 return `
-                    <div onclick="openImageViewer('${pImg}')" class="mlb-brand-frame bg-white rounded-xl overflow-hidden cursor-pointer relative">
+                    <div onclick="openImageViewer('${pImg}')" class="mlb-premium-card bg-white rounded-xl overflow-hidden cursor-pointer relative">
                         <img src="${pImg}" class="w-full h-16 object-cover ${p.sold ? 'opacity-60' : ''}" alt="${p.name}">
                         ${p.sold ? `<span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">SOLD</span>` : `<span class="mlb-shine-badge absolute top-1 left-1 text-[8px] font-bold px-1.5 py-0.5 rounded">OFFER</span>`}
                         <div class="p-1">
@@ -3071,7 +2687,7 @@
                 : '';
 
             container.innerHTML = `
-                <div class="bg-white mlb-brand-frame rounded-2xl overflow-hidden">
+                <div class="bg-white mlb-premium-card rounded-2xl overflow-hidden">
                     <span class="mlb-brand-tag">Manjeri Local Bazaar • Shop Stock</span>
                     <div class="p-3.5 space-y-2">
                         <div class="flex justify-between items-start gap-2">
@@ -3086,8 +2702,8 @@
                             <button type="button" onclick="openDirectionLink('${shop.mapLink || ''}', '${String(shop.title || '').replace(/'/g, "\\'")}', '${shop.location || 'Kerala'}')" class="bg-emerald-700 hover:bg-emerald-800 text-white py-2 rounded-xl font-bold text-[11px] shadow">
                                 🧭 Direction
                             </button>
-                            <button type="button" onclick="openInApp360Viewer('${String(shop.title || '').replace(/'/g, "\\'")}', '${shop.location || 'Manjeri'}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 py-2 rounded-xl font-bold text-[11px]">
-                                🌐 360° View
+                            <button type="button" onclick="openGoogleStreetView('${String(shop.title || '').replace(/'/g, "\\'")}', '${shop.location || 'Manjeri'}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 py-2 rounded-xl font-bold text-[11px]">
+                                🛣️ Street View
                             </button>
                         </div>
                     </div>
@@ -3100,7 +2716,7 @@
 
                 <div class="space-y-2">
                     <h4 class="font-bold text-xs text-emerald-900">📜 Full Shop Stock (${prods.length} items — scroll/slide below):</h4>
-                    <div class="max-h-80 overflow-y-auto space-y-2 pr-0.5">
+                    <div class="max-h-72 overflow-y-auto space-y-2 pr-0.5">
                         ${listHtml || '<p class="text-xs text-gray-500 bg-white p-3 rounded-xl border">No stock items added yet.</p>'}
                     </div>
                 </div>
@@ -3137,7 +2753,7 @@
                     } else if (validAdVideoFiles.length < MAX_AD_VIDEOS_COUNT) {
                         validAdVideoFiles.push({ file, secs });
                         if (statusEl) {
-                            statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} short video(s) attached (max ${MAX_AD_VIDEO_SECONDS}s each).`;
+                            statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} ad video(s) ready`;
                             statusEl.className = "text-[10px] text-emerald-700 font-bold";
                         }
                     }
@@ -3146,7 +2762,7 @@
                     if (validAdVideoFiles.length < MAX_AD_VIDEOS_COUNT) {
                         validAdVideoFiles.push({ file, secs: 15 });
                         if (statusEl) {
-                            statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} short video(s) attached.`;
+                            statusEl.textContent = `✅ ${validAdVideoFiles.length} / ${MAX_AD_VIDEOS_COUNT} ad video(s) ready`;
                             statusEl.className = "text-[10px] text-emerald-700 font-bold";
                         }
                     }
@@ -3411,30 +3027,7 @@
         }
 
         function openFullScreenReel(url, title, phone, reelId = "") {
-            if (reelId) recordViewOnce('approved_videos', reelId);
-            const modal = document.getElementById('fullScreenReelModal');
-            const vid = document.getElementById('fullScreenReelVideo');
-            const tEl = document.getElementById('fsReelTitle');
-            const sEl = document.getElementById('fsReelSub');
-            const waBtn = document.getElementById('fsReelWaBtn');
-
-            tEl.innerText = title || 'Manjeri Local Bazaar';
-            sEl.innerText = phone ? `📞 ${phone}` : "Kerala's Own Local App";
-            const targetPhone = getTargetWhatsAppPhone(phone);
-            waBtn.href = buildWhatsAppUrl(targetPhone, `Manjeri Local Bazaar\nInquiry regarding video: ${title}`);
-
-            vid.muted = false;
-            vid.src = url;
-            modal.classList.remove('hidden');
-            vid.play().catch(() => {});
-        }
-
-        function closeFullScreenReel() {
-            const modal = document.getElementById('fullScreenReelModal');
-            const vid = document.getElementById('fullScreenReelVideo');
-            vid.pause();
-            vid.src = '';
-            modal.classList.add('hidden');
+            openContinuousReelsPlayer(url, title, phone, reelId);
         }
 
         function renderPendingVideos() {
@@ -3455,7 +3048,7 @@
                             <span class="text-[10px] text-gray-500">${v.phone ? '📞 ' + v.phone : ''}</span>
                         </div>
                         <div class="mlb-fine-video-line bg-black">
-                            <video src="${v.url}" controls playsinline class="w-full h-64 object-cover"></video>
+                            <video src="${v.url}" controls muted playsinline class="w-full h-56 object-cover"></video>
                         </div>
                         <div class="flex flex-wrap gap-1.5 pt-1">
                             <button type="button" onclick="approveVideoReel('${v.id}')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg font-bold">✅ Approve</button>
@@ -3520,7 +3113,7 @@
             cachedApprovedVideos = sortVideosNewestFirst(cachedApprovedVideos);
             if (!cachedApprovedVideos.length) {
                 container.innerHTML = `
-                    <div class="bg-white mlb-brand-frame p-6 rounded-2xl text-center space-y-2">
+                    <div class="bg-white mlb-premium-card p-6 rounded-2xl text-center space-y-2">
                         <p class="text-xs text-gray-500">No approved local reels yet.</p>
                         <button type="button" onclick="openVideoUploadModal(false)" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl font-bold">🎥 Upload First Reel</button>
                     </div>`;
@@ -3540,12 +3133,12 @@
                 const saveRawBtn = isAdminLoggedIn ? `<button type="button" onclick="downloadRemoteVideo('${safeUrl}', '${safeTitle}')" class="bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold">⬇️ Raw</button>` : '';
 
                 return `
-                    <div class="bg-white mlb-brand-frame rounded-2xl shadow-sm overflow-hidden">
+                    <div class="mlb-reel-swipe-item bg-white mlb-premium-card rounded-2xl overflow-hidden">
                         <div class="flex justify-between items-center pr-3">
                             <span class="mlb-brand-tag">Manjeri Local Bazaar</span>
-                            <button type="button" onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="text-[10px] font-bold text-emerald-800">⛶ Full Screen</button>
+                            <button type="button" onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="text-[10px] font-bold text-emerald-800">⛶ Swipe Player</button>
                         </div>
-                        <div class="p-3 space-y-2">
+                        <div class="p-2.5 space-y-2">
                             <div class="flex justify-between items-center gap-1">
                                 <div class="min-w-0">
                                     <h4 class="font-bold text-xs text-gray-900 truncate">${v.title}</h4>
@@ -3560,9 +3153,9 @@
                             </div>
                             <div class="mlb-fine-video-line mlb-poster-bg">
                                 <div onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="relative cursor-pointer overflow-hidden">
-                                    <video src="${v.url}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-96 object-cover"></video>
+                                    <video src="${v.url}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-72 object-cover"></video>
                                     <div class="absolute bottom-2 right-2 bg-black/70 text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow">
-                                        🔊 Tap for Sound & Full Screen
+                                        🎬 Tap to Open & Swipe
                                     </div>
                                 </div>
                             </div>
@@ -3641,9 +3234,9 @@
 
         function buildMaveliReply(q) {
             if (maveliLang === 'ml') {
-                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. കടകൾ, എസി/സോളാർ, വിത്ത്, മൊബൈൽ, ബിരിയാണി, റൂം, ഓട്ടോ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
+                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. കടകൾ, ഡ്രസ്സ്, മൊബൈൽ, ബിരിയാണി, റൂം, ഓട്ടോ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
             }
-            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Ask me about Kerala shops, AC/Solar, seeds, mobiles, Biryani, Rooms, Auto, or Furniture!";
+            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Ask me about Kerala shops, dress materials, mobiles, Biryani, Rooms, Auto, or Furniture!";
         }
 
         function compressImageToBase64(file, callback) {
@@ -3652,13 +3245,13 @@
                 let img = new Image();
                 img.onload = function() {
                     let canvas = document.createElement('canvas');
-                    let maxW = 900;
+                    let maxW = 680;
                     let scale = img.width > maxW ? (maxW / img.width) : 1;
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
                     let ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    callback(canvas.toDataURL('image/jpeg', 0.82));
+                    callback(canvas.toDataURL('image/jpeg', 0.72));
                 };
                 img.src = e.target.result;
             };
@@ -3692,7 +3285,7 @@
                     </div>
                 `).join('');
             }
-            if (countTxt) countTxt.innerText = `${selectedUserPhotos.length} / 4 photos`;
+            if (countTxt) countTxt.innerText = `${selectedUserPhotos.length} / 4 photos (compressed)`;
         }
 
         function clearUserPhotos() {
@@ -3771,7 +3364,7 @@
                 if (m.type === 'video') {
                     return `
                         <div class="w-full h-full flex-shrink-0 snap-center flex items-center justify-center bg-black">
-                            <video src="${m.src}" controls autoplay playsinline class="w-full h-full object-contain"></video>
+                            <video src="${m.src}" controls muted autoplay playsinline class="w-full h-full object-contain"></video>
                         </div>
                     `;
                 }
@@ -4085,8 +3678,8 @@
             if (oldPriceEl) oldPriceEl.value = '';
             if (mapLinkEl) mapLinkEl.value = '';
             if (extraBox) extraBox.classList.add('hidden');
-            if (extraBtn) extraBtn.innerText = "+ More Options (District, Old Rate, Map, 15s Video)";
-            if (vidStatus) vidStatus.textContent = `0 / ${MAX_AD_VIDEOS_COUNT} short videos attached (max ${MAX_AD_VIDEO_SECONDS}s each).`;
+            if (extraBtn) extraBtn.innerText = "+ Optional: District, Old Rate & Street View Link";
+            if (vidStatus) vidStatus.textContent = `0 / ${MAX_AD_VIDEOS_COUNT} clips`;
             if (phoneEl) phoneEl.value = adminAlertPhone || "";
             if (locSel) {
                 locSel.value = (selectedLocation && selectedLocation !== 'all') ? selectedLocation : 'all';
@@ -4214,7 +3807,7 @@
         }
 
         function saveCategoryOrderNow(showMsg = false) {
-            try { localStorage.setItem('manjeri_categories_v8', JSON.stringify(categories)); } catch (e) {}
+            try { localStorage.setItem('manjeri_categories_v9', JSON.stringify(categories)); } catch (e) {}
             db.ref('settings/categoriesOrder').set(categories).then(() => {
                 if (showMsg) alert("Category order saved live on all phones!");
             }).catch(() => {
@@ -4233,8 +3826,8 @@
                     : "bg-white border-emerald-200 text-gray-800";
                 const catImg = categoryPhotoMap[c.id] || categoryPhotoMap.others;
                 container.innerHTML += `
-                    <button type="button" onclick="filterCategory('${c.id}')" id="cat-${c.id}" class="category-btn ${btnClass} border text-[11px] px-3 py-2 rounded-2xl font-bold whitespace-nowrap shadow-xs flex-shrink-0 flex items-center gap-2 transition">
-                        <img src="${catImg}" class="w-7 h-7 rounded-full object-cover border border-white/60 flex-shrink-0" alt="${c.name}">
+                    <button type="button" onclick="filterCategory('${c.id}')" id="cat-${c.id}" class="category-btn ${btnClass} border text-[11px] px-2.5 py-1.5 rounded-xl font-bold whitespace-nowrap shadow-2xs flex-shrink-0 flex items-center gap-1.5 transition">
+                        <img src="${catImg}" class="w-6 h-6 rounded-full object-cover border border-white/60 flex-shrink-0" alt="${c.name}">
                         <span>${c.name}</span>
                     </button>
                 `;
@@ -4242,8 +3835,8 @@
 
             if(currentUser === SUPER_ADMIN && isAdminLoggedIn) {
                 container.innerHTML += `
-                    <button type="button" onclick="openAdminApprovalModal()" class="bg-amber-600 text-white text-xs px-4 py-2.5 rounded-2xl font-bold whitespace-nowrap shadow-sm flex items-center gap-1 flex-shrink-0">
-                        <span>➕</span> Add Category
+                    <button type="button" onclick="openAdminApprovalModal()" class="bg-amber-600 text-white text-[11px] px-3 py-1.5 rounded-xl font-bold whitespace-nowrap shadow-2xs flex items-center gap-1 flex-shrink-0">
+                        <span>➕</span> Add
                     </button>
                 `;
             }
@@ -4489,7 +4082,7 @@
                 const remoteOrder = snapshot.val();
                 if (Array.isArray(remoteOrder) && remoteOrder.length >= 2) {
                     categories = normalizeCategoriesList(remoteOrder);
-                    try { localStorage.setItem('manjeri_categories_v8', JSON.stringify(categories)); } catch (e) {}
+                    try { localStorage.setItem('manjeri_categories_v9', JSON.stringify(categories)); } catch (e) {}
                     renderCategoriesBar();
                     renderCategoryDropdowns();
                     if (!document.getElementById('adminApprovalModal').classList.contains('hidden')) {
@@ -4560,7 +4153,7 @@
                 container.innerHTML = '';
 
                 if (!postersToDisplay.length) {
-                    container.innerHTML = `<div class="w-full bg-white mlb-brand-frame rounded-2xl p-3 text-xs text-gray-500">No featured banners active.</div>`;
+                    container.innerHTML = `<div class="w-full bg-white mlb-premium-card rounded-2xl p-3 text-xs text-gray-500">No featured banners active.</div>`;
                     return;
                 }
 
@@ -4578,7 +4171,7 @@
                     const waHref = buildWhatsAppUrl(targetPhone, msg);
 
                     container.innerHTML += `
-                        <div class="relative w-full min-w-full snap-center h-48 rounded-2xl overflow-hidden mlb-brand-frame flex-shrink-0 mlb-poster-bg group">
+                        <div class="relative w-full min-w-full snap-center h-48 rounded-2xl overflow-hidden mlb-premium-card flex-shrink-0 mlb-poster-bg group">
                             <span class="mlb-brand-tag absolute top-0 left-0 z-10">Manjeri Local Bazaar</span>
                             ${delBtn}
                             <img src="${p.img}" onclick="openImageViewer('${p.img}')" class="w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105" alt="Banner">
@@ -4832,7 +4425,7 @@
             let container = document.getElementById('wishlistContainer');
             if(!container) return;
             container.innerHTML = wishlist.length === 0 ? `<p class="text-xs text-gray-500 text-center py-6">Wishlist is empty ❤️</p>` : wishlist.map(item => `
-                <div class="bg-white mlb-brand-frame p-3 rounded-2xl shadow-sm flex justify-between items-center">
+                <div class="bg-white mlb-premium-card p-3 rounded-2xl shadow-sm flex justify-between items-center">
                     <div class="flex items-center gap-3">
                         <img src="${(item.images && item.images[0]) ? item.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300'}" class="w-12 h-12 rounded-xl object-cover bg-emerald-50">
                         <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-xs text-emerald-700 font-bold">${formatRupeePrice(item.price)}</p></div>
@@ -4851,7 +4444,7 @@
                 const msg = `Manjeri Local Bazaar\nSeen on Manjeri Local Bazaar — Order Inquiry: ${item.title} (${dispPrice})`;
                 const waHref = buildWhatsAppUrl(targetPhone, msg);
                 return `
-                    <div class="bg-white mlb-brand-frame p-3 rounded-2xl shadow-sm flex justify-between items-center">
+                    <div class="bg-white mlb-premium-card p-3 rounded-2xl shadow-sm flex justify-between items-center">
                         <div class="flex items-center gap-3">
                             <img src="${(item.images && item.images[0]) ? item.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300'}" class="w-12 h-12 rounded-xl object-cover bg-emerald-50">
                             <div><h4 class="font-bold text-xs">${item.title}</h4><p class="text-xs text-emerald-700 font-bold">${dispPrice}</p></div>
@@ -4936,8 +4529,8 @@
 
             if (!isInitialFirebaseLoaded && !cachedListings.length) {
                 container.innerHTML = `
-                    <div class="bg-white mlb-brand-frame rounded-2xl p-6 text-center space-y-2 animate-pulse">
-                        <p class="text-xs font-bold text-emerald-800">⏳ Loading live Manjeri Local Bazaar ads...</p>
+                    <div class="bg-white mlb-premium-card rounded-2xl p-5 text-center space-y-2 animate-pulse">
+                        <p class="text-xs font-bold text-emerald-800">⚡ Loading live Manjeri Local Bazaar ads...</p>
                     </div>`;
                 return;
             }
@@ -4979,7 +4572,7 @@
 
             if(filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="bg-white mlb-brand-frame p-6 rounded-2xl text-center space-y-2">
+                    <div class="bg-white mlb-premium-card p-5 rounded-2xl text-center space-y-2">
                         <p class="text-xs text-gray-500">No ads in this category yet.</p>
                         <button type="button" onclick="openPostAdModal()" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl font-bold">➕ Post First Ad</button>
                     </div>`;
@@ -5015,19 +4608,16 @@
                 const waHref = buildWhatsAppUrl(targetPhone, msg);
                 const isShopCard = (item.category === 'shop' || resolvedCatId === 'shop' || (Array.isArray(item.products) && item.products.length > 0));
                 const condBadge = item.condition && item.condition !== 'Shop / Service'
-                    ? `<span class="mlb-shine-badge text-[9px] px-2 py-0.5 rounded-full font-bold uppercase">${item.condition}</span>`
+                    ? `<span class="mlb-shine-badge text-[8px] px-2 py-0.5 rounded-full font-bold uppercase">${item.condition}</span>`
                     : '';
                 const offerTag = item.oldPrice
-                    ? `<span class="mlb-offer-shine text-[9px] px-2 py-0.5 rounded-full font-bold">Manjeri Bazaar Offer</span>`
+                    ? `<span class="mlb-offer-shine text-[8px] px-2 py-0.5 rounded-full font-bold">Offer</span>`
                     : '';
                 const soldOverlay = item.isSold
-                    ? `<span class="bg-red-600 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow">SOLD</span>`
+                    ? `<span class="bg-red-600 text-white text-[9px] px-2 py-0.5 rounded-full font-bold shadow">SOLD</span>`
                     : '';
                 const locLabel = (!item.location || item.location === 'all') ? 'Kerala' : item.location;
-                const dirBtn = (item.mapLink || item.category === 'vehicles' || resolvedCatId === 'vehicles' || isShopCard)
-                    ? `<button type="button" onclick="openDirectionLink('${item.mapLink || ''}', '${String(item.title || '').replace(/'/g, "\\'")}', '${locLabel}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] px-2 py-1 rounded-lg font-bold border border-emerald-300">🧭 Direction</button>`
-                    : '';
-                const view360Btn = `<button type="button" onclick="openInApp360Viewer('${String(item.title || '').replace(/'/g, "\\'")}', '${locLabel}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold border border-emerald-300">🌐 360°</button>`;
+                const streetViewBtn = `<button type="button" onclick="openGoogleStreetView('${String(item.title || '').replace(/'/g, "\\'")}', '${locLabel}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold border border-emerald-300">🛣️ Street View</button>`;
 
                 const dotsHtml = totalSlides > 1
                     ? `<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-black/70 px-2 py-1 rounded-full z-10">
@@ -5036,20 +4626,20 @@
                     : '';
 
                 const videoSlidesHtml = vidList.map((vUrl, vIdx) => `
-                    <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-96 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
+                    <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-72 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
                         <video src="${vUrl}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-full object-cover"></video>
                         <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
-                            🔊 Tap for Sound (${vIdx + 1}/${vidList.length})
+                            🎬 Tap to Play (${vIdx + 1}/${vidList.length})
                         </div>
                     </div>
                 `).join('');
 
                 const imageSlidesHtml = imgList.map((i, idx) => `
-                    <img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${vidList.length + idx});" class="w-full h-96 object-cover flex-shrink-0 snap-center cursor-pointer" title="Tap for full screen">
+                    <img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${vidList.length + idx});" class="w-full h-72 object-cover flex-shrink-0 snap-center cursor-pointer" title="Tap for full screen">
                 `).join('');
 
                 const topBadgeText = hasVideo
-                    ? `🎬 ${1}/${totalSlides} • Video First`
+                    ? `🎬 ${1}/${totalSlides} • Slide Video`
                     : `📷 ${1}/${totalSlides} • Full View`;
 
                 const shopRatePreviewHtml = isShopCard && Array.isArray(item.products) && item.products.length > 0
@@ -5058,7 +4648,7 @@
                             <span class="text-[10px] font-bold text-emerald-900">🏬 Shop Stock (${item.products.length} items):</span>
                             <button type="button" onclick="openShopStorefront('${item.id}')" class="text-[10px] font-bold text-emerald-800 underline">9-Grid & Full Stock →</button>
                         </div>
-                        ${item.products.slice(0, 3).map(p => `
+                        ${item.products.slice(0, 2).map(p => `
                             <div class="flex justify-between text-[11px] text-gray-800 border-b border-emerald-100 last:border-0 pb-0.5">
                                 <span class="truncate pr-2">${p.name} ${p.sold ? '<b class="text-red-600">[SOLD]</b>' : ''}</span>
                                 <span class="font-bold text-emerald-700 flex-shrink-0">₹${p.rate} / ${p.unit}</span>
@@ -5068,10 +4658,10 @@
                     : '';
 
                 return `
-                    <div class="bg-white mlb-brand-frame mlb-card-accent rounded-2xl shadow-sm overflow-hidden">
-                        <div class="flex justify-between items-center pr-3 bg-emerald-50/40">
+                    <div class="mlb-premium-card mlb-card-accent rounded-2xl overflow-hidden">
+                        <div class="flex justify-between items-center pr-2.5 bg-emerald-50/50">
                             <span class="mlb-brand-tag">Manjeri Local Bazaar</span>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1">
                                 ${offerTag}
                                 ${condBadge}
                                 ${soldOverlay}
@@ -5083,38 +4673,37 @@
                                 ${videoSlidesHtml}
                                 ${imageSlidesHtml}
                             </div>
-                            <button type="button" onclick="toggleWishlist('${item.id}')" class="absolute top-2 left-2 bg-white/90 p-1.5 rounded-full text-sm z-10 shadow">${isWish ? '❤️' : '🤍'}</button>
-                            <span id="card-img-badge-${item.id}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', 0);" class="cursor-pointer absolute top-2 right-2 bg-black/75 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold z-10">${topBadgeText}</span>
-                            <span class="mlb-shine-badge absolute bottom-2 left-2 text-xs px-3 py-1 rounded-xl font-bold shadow z-10">${oldPriceHtml}${dispPrice}</span>
+                            <button type="button" onclick="toggleWishlist('${item.id}')" class="absolute top-2 left-2 bg-white/90 p-1.5 rounded-full text-xs z-10 shadow">${isWish ? '❤️' : '🤍'}</button>
+                            <span id="card-img-badge-${item.id}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', 0);" class="cursor-pointer absolute top-2 right-2 bg-black/75 text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold z-10">${topBadgeText}</span>
+                            <span class="mlb-shine-badge absolute bottom-2 left-2 text-xs px-2.5 py-0.5 rounded-xl font-bold shadow z-10">${oldPriceHtml}${dispPrice}</span>
                             ${dotsHtml}
                         </div>
-                        <div class="p-3.5 space-y-2">
+                        <div class="p-2.5 space-y-1.5">
                             <div class="flex justify-between items-start gap-2">
-                                <h4 class="font-bold text-sm text-gray-900">${item.title}</h4>
+                                <h4 class="font-bold text-xs text-gray-900">${item.title}</h4>
                                 <div class="flex items-center gap-1 flex-shrink-0">
                                     ${editBtn}
                                     <span class="text-[9px] bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-bold uppercase">${dispCatName}</span>
                                 </div>
                             </div>
-                            <p class="text-xs text-gray-600">${item.desc}</p>
+                            <p class="text-[11px] text-gray-600 line-clamp-2">${item.desc}</p>
                             ${shopRatePreviewHtml}
-                            <div class="flex justify-between items-center text-[11px] text-gray-600 pt-1">
+                            <div class="flex justify-between items-center text-[10px] text-gray-600 pt-0.5">
                                 <span id="views-count-${item.id}" class="font-semibold">👁️ ${viewsCount} Views</span>
                                 <div class="flex items-center gap-1.5">
-                                    ${view360Btn}
-                                    ${dirBtn}
-                                    <button type="button" onclick="toggleLikeItem('listings', '${item.id}')" class="px-2.5 py-0.5 rounded-lg font-bold ${isLiked ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'}">
-                                        ${isLiked ? '❤️' : '🤍'} Like (${likesCount})
+                                    ${streetViewBtn}
+                                    <button type="button" onclick="toggleLikeItem('listings', '${item.id}')" class="px-2 py-0.5 rounded-lg font-bold ${isLiked ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'}">
+                                        ${isLiked ? '❤️' : '🤍'} ${likesCount}
                                     </button>
                                 </div>
                             </div>
-                            <div class="flex justify-between items-center pt-2 border-t gap-1.5">
-                                <span class="text-[11px] text-gray-500 font-medium truncate">${item.phone ? '📞 ' + item.phone : locLabel}</span>
-                                <div class="flex gap-1.5 items-center flex-shrink-0">
+                            <div class="flex justify-between items-center pt-1.5 border-t gap-1.5">
+                                <span class="text-[10px] text-gray-500 font-medium truncate">${item.phone ? '📞 ' + item.phone : locLabel}</span>
+                                <div class="flex gap-1 items-center flex-shrink-0">
                                     ${adminDelBtn}
-                                    ${isShopCard ? `<button type="button" onclick="openShopStorefront('${item.id}')" class="bg-amber-600 text-white text-xs px-2.5 py-1.5 rounded-xl font-bold">🏬 Stock</button>` : `<button type="button" onclick="addToCart('${item.id}')" class="bg-amber-600 text-white text-xs px-2.5 py-1.5 rounded-xl font-bold">Cart</button>`}
-                                    <button type="button" onclick="shareListing('${item.id}', '${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="text-emerald-700 text-xs px-1.5 py-1 font-bold">Share</button>
-                                    <a href="${waHref}" target="_blank" onclick="recordViewOnce('listings', '${item.id}'); logBookingInquiry('${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold">WhatsApp</a>
+                                    ${isShopCard ? `<button type="button" onclick="openShopStorefront('${item.id}')" class="bg-amber-600 text-white text-[11px] px-2.5 py-1 rounded-xl font-bold">🏬 Stock</button>` : `<button type="button" onclick="addToCart('${item.id}')" class="bg-amber-600 text-white text-[11px] px-2.5 py-1 rounded-xl font-bold">Cart</button>`}
+                                    <button type="button" onclick="shareListing('${item.id}', '${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="text-emerald-700 text-[11px] px-1.5 py-1 font-bold">Share</button>
+                                    <a href="${waHref}" target="_blank" onclick="recordViewOnce('listings', '${item.id}'); logBookingInquiry('${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-[11px] px-2.5 py-1 rounded-xl font-bold">WhatsApp</a>
                                 </div>
                             </div>
                         </div>
