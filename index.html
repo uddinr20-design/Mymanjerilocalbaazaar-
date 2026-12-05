@@ -16,9 +16,9 @@
     <meta property="og:title" content="Manjeri Local Bazaar - മഞ്ചേരി ലോക്കൽ ബസാർ">
     <meta property="og:description" content="Kerala's own 0% commission local marketplace and reels hub.">
     <meta property="og:type" content="website">
-    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
-    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23047857'/%3E%3Ctext x='256' y='325' font-family='Arial,sans-serif' font-size='260' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23047857'/%3E%3Ctext x='256' y='325' font-family='Arial,sans-serif' font-size='260' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22Manjeri%20Local%20Bazaar%22%2C%22short_name%22%3A%22Manjeri%20Bazaar%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fdfbf3%22%2C%22theme_color%22%3A%22%23047857%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520rx%3D%2527108%2527%2520fill%3D%2527%2523047857%2527%2F%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527325%2527%2520font-family%3D%2527Arial%2Csans-serif%2527%2520font-size%3D%2527260%2527%2520font-weight%3D%2527bold%2527%2520fill%3D%2527%2523f59e0b%2527%2520text-anchor%3D%2527middle%2527%253EM%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <link rel="preconnect" href="https://www.gstatic.com">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -320,7 +320,7 @@
             <div id="shopRateComparisonList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
         </div>
 
-        <!-- Today's Wholesale & Shop Offers — Open Card Grid (No Closed Folder Look) -->
+        <!-- Today's Wholesale & Shop Offers — Open Card Grid -->
         <div class="mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-emerald-50 rounded-2xl p-2.5 space-y-2">
             <div class="flex justify-between items-center">
                 <div class="flex items-center gap-1.5">
@@ -371,7 +371,7 @@
 
             <div>
                 <label id="easyDetailsLabel" class="font-semibold text-gray-700">Pickup & Drop / Location:</label>
-                <input type="text" id="easyDetailsInput" placeholder="e.g. Manjeri Bus Stand to Medical College" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="easyDetailsInput" placeholder="e.g. Manjeri Bus Stand to Medical College now" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
 
             <div>
@@ -1186,7 +1186,6 @@
             interestClicks: parseInt(localStorage.getItem('mlb_interest_clicks') || '0', 10)
         };
 
-        // +91 Fixed Phone Normalization Helpers
         function enforceTenDigitPhone(inputEl) {
             if (!inputEl) return;
             let digits = String(inputEl.value || '').replace(/[^0-9]/g, '');
@@ -1212,7 +1211,6 @@
             return digits;
         }
 
-        // Easy Request Flow (Auto, Car/Taxi, Tourist Traveller/Bus, Vegetables)
         function openEasyRequestModal() {
             selectEasyService(selectedEasyService || "Auto");
             const pInp = document.getElementById('easyPhoneInput');
@@ -1266,7 +1264,6 @@
             closeEasyRequestModal();
         }
 
-        // Direct Google Maps / Street View Navigation
         function openGoogleStreetView(title = '', loc = '') {
             updateInterestCounter("street_view_nav");
             const cleanQuery = `${title || ''} ${loc && loc !== 'all' ? loc : 'Manjeri Kerala'}`.trim();
@@ -2251,7 +2248,6 @@
             }
         }
 
-        // Open Offer Cards directly inside Home Screen
         function renderOpenOfferCardsOnHome() {
             const grid = document.getElementById('offersOpenCardsGrid');
             if (!grid) return;
@@ -3624,7 +3620,7 @@
             }
         }
 
-        function installAppPrompt() { alert("📥 To install: Tap browser menu and select 'Add to Home Screen' / 'Install App'."); }
+        function installAppPrompt() { alert("📥 To install: Tap browser menu (⋮) and select 'Add to Home Screen' / 'Install App'."); }
         function shareApp() {
             let appUrl = "https://uddinr20-design.github.io/Mymanjerilocalbaazaar-/#";
             updateInterestCounter("share_app");
