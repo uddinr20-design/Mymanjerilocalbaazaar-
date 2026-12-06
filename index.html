@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23047857'/%3E%3Ctext x='256' y='325' font-family='Arial,sans-serif' font-size='260' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23047857'/%3E%3Ctext x='256' y='325' font-family='Arial,sans-serif' font-size='260' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22Manjeri%20Local%20Bazaar%22%2C%22short_name%22%3A%22Manjeri%20Bazaar%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fdfbf3%22%2C%22theme_color%22%3A%22%23047857%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520rx%3D%2527108%2527%2520fill%3D%2527%2523047857%2527%2F%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527325%2527%2520font-family%3D%2527Arial%2Csans-serif%2527%2520font-size%3D%2527260%2527%2520font-weight%3D%2527bold%2527%2520fill%3D%2527%2523f59e0b%2527%2520text-anchor%3D%2527middle%2527%253EM%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
+    <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22Manjeri%20Local%20Bazaar%22%2C%22short_name%22%3A%22Manjeri%20Bazaar%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fdfbf3%22%2C%22theme_color%22%3A%22%23047857%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520rx%3D%2527108%2527%2520fill%3D%2527%2523047857%2527%2F%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527325%2527%2520font-family%3D%2527Arial%2Csans-serif%2527%2520font-size%3D%2527260%2527%2520font-weight%3D%2527bold%2527%2520fill%3D%2527%2523f59e0b%2527%2520text-anchor%3D%2527middle%2527%3EM%3C%2Ftext%3E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <link rel="preconnect" href="https://www.gstatic.com">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -41,6 +41,33 @@
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         #netlify-badge { display: none !important; }
+
+        .mlb-page-shell {
+            width: 100%;
+            max-width: 28rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .mlb-page-shell {
+                max-width: 64rem;
+            }
+            #listingsContainer {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+                align-items: start;
+            }
+            #listingsContainer > .space-y-3 {
+                margin-top: 0;
+            }
+            #approvedReelsContainer {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+                align-items: start;
+            }
+        }
 
         .mlb-premium-card {
             background: linear-gradient(180deg, #ffffff 0%, #fcfbf6 100%);
@@ -82,15 +109,16 @@
             overflow: hidden;
         }
         .safe-bottom-nav {
-            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
         }
         .safe-top-header {
             padding-top: max(0.65rem, env(safe-area-inset-top));
         }
         .mlb-reels-swipe-feed {
-            max-height: 76vh;
+            max-height: 74vh;
             overflow-y: auto;
-            scroll-snap-type: y mandatory;
+            padding-bottom: 5rem;
+            scroll-snap-type: y proximity;
             -webkit-overflow-scrolling: touch;
         }
         .mlb-reel-swipe-item {
@@ -135,11 +163,11 @@
         }
     </style>
 </head>
-<body class="bg-[#fdfbf3] text-gray-900 pb-36">
+<body class="bg-[#fdfbf3] text-gray-900 pb-44">
 
     <!-- Top Header -->
     <header id="appMainHeader" class="bg-emerald-700 text-white px-3 pb-2.5 safe-top-header shadow-md fixed top-0 left-0 right-0 z-40 transition-colors duration-300">
-        <div class="max-w-md mx-auto flex flex-col gap-1.5">
+        <div class="mlb-page-shell flex flex-col gap-1.5">
             <div id="festiveThemeBar" class="hidden bg-white/15 backdrop-blur-xs rounded-lg px-2.5 py-1 flex justify-between items-center text-[10px] font-semibold">
                 <span id="festiveThemeText">🌙 Manjeri Bazaar Special Season</span>
                 <span class="bg-amber-400 text-emerald-950 px-1.5 py-0.2 rounded font-bold">0% Fee</span>
@@ -234,7 +262,7 @@
                         <span class="text-base">📅</span>
                         <div>
                             <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
-                            <p class="text-[11px] font-semibold text-amber-800">Dec 5, 2026 | Vrischikam 20</p>
+                            <p class="text-[11px] font-semibold text-amber-800">Dec 6, 2026 | Vrischikam 21</p>
                         </div>
                     </div>
                     <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">View</span>
@@ -262,7 +290,7 @@
 
     <!-- Fixed Featured Sliding Posters -->
     <div id="featuredBannerWrapper" class="fixed top-[104px] left-0 right-0 z-30 bg-[#fdfbf3]/95 backdrop-blur-md pt-1.5 pb-1.5 px-3 border-b border-emerald-200/90 shadow-sm">
-        <div class="max-w-md mx-auto">
+        <div class="mlb-page-shell">
             <div class="flex justify-between items-center mb-1">
                 <h3 class="font-bold text-[10px] text-emerald-900 uppercase tracking-wide" id="secFeatured">🌟 Featured Posters & Offers</h3>
                 <button type="button" id="restoreDefaultBannersBtn" onclick="restoreDefaultBanners()" class="hidden text-[10px] text-emerald-700 font-bold underline">Restore Defaults</button>
@@ -272,7 +300,7 @@
     </div>
 
     <!-- Main Container -->
-    <main class="max-w-md mx-auto pt-[324px] px-3 space-y-3" id="mainContentView">
+    <main class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-10" id="mainContentView">
 
         <!-- Simple Category Chips -->
         <div class="flex gap-2 overflow-x-auto hide-scrollbar py-0.5" id="categoryContainer"></div>
@@ -339,11 +367,11 @@
         </div>
 
         <!-- Category Listings -->
-        <div class="mt-1 mb-6">
+        <div class="mt-1 mb-12">
             <div class="flex justify-between items-center gap-2 mb-2">
                 <h3 class="font-bold text-[11px] text-gray-700 uppercase" id="categoryTitleHeading">📋 All Category Listings</h3>
             </div>
-            <div id="listingsContainer" class="space-y-3"></div>
+            <div id="listingsContainer" class="space-y-3 pb-6"></div>
         </div>
 
     </main>
@@ -389,7 +417,7 @@
     </div>
 
     <!-- 9-Window Offer Grid Page View -->
-    <div id="offersGridPageView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
+    <div id="offersGridPageView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center gap-2">
             <div class="flex items-center gap-2">
                 <button type="button" onclick="closeOffersGridPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back</button>
@@ -407,7 +435,7 @@
     </div>
 
     <!-- Single Offer Full Detail Page View -->
-    <div id="offerDetailPageView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
+    <div id="offerDetailPageView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="backToOffersGrid()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← All 9 Offers</button>
             <span class="text-xs font-bold">Manjeri Local Bazaar</span>
@@ -416,7 +444,7 @@
     </div>
 
     <!-- Shop Storefront -->
-    <div id="shopDetailPageView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
+    <div id="shopDetailPageView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="closeShopDetailPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back to Bazaar</button>
             <span class="text-[11px] font-bold">🏬 Shop Stock & Order List</span>
@@ -425,7 +453,7 @@
     </div>
 
     <!-- Local Video Reels Section -->
-    <div id="reelsView" class="max-w-md mx-auto pt-[110px] px-3 space-y-3 hidden">
+    <div id="reelsView" class="mlb-page-shell pt-[110px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center gap-2">
             <div>
                 <h3 class="font-bold text-sm">🎬 Manjeri Local Reels</h3>
@@ -445,19 +473,19 @@
     </div>
 
     <!-- Wishlist View -->
-    <div id="wishlistView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
+    <div id="wishlistView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">❤️ My Saved Wishlist</h3>
         <div class="space-y-2.5" id="wishlistContainer"></div>
     </div>
 
     <!-- Cart View -->
-    <div id="cartView" class="max-w-md mx-auto pt-[324px] px-3 space-y-3 hidden">
+    <div id="cartView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">🛒 My Shopping Cart / Orders</h3>
         <div class="space-y-2.5" id="cartContainer"></div>
     </div>
 
     <!-- Info View -->
-    <div id="infoDisclaimerView" class="max-w-md mx-auto mt-[114px] p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3 mlb-premium-card">
+    <div id="infoDisclaimerView" class="mlb-page-shell mt-[114px] p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3 mlb-premium-card pb-12">
         <h3 class="font-bold text-base text-emerald-800" id="infoTitle">ℹ️ Info & Disclaimer / വിവരങ്ങളും നിബന്ധനകളും</h3>
         <div class="text-sm text-gray-700 space-y-3 leading-relaxed" id="infoDescText">
             <p><strong>Manjeri Local Bazaar (മഞ്ചേരി ലോക്കൽ ബസാർ / നാട്ടുചന്ത)</strong> is Kerala's own 0% commission direct peer-to-peer trading and information platform.</p>
@@ -741,15 +769,15 @@
             <div class="space-y-2 text-gray-700">
                 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                     <p class="font-bold text-amber-900">🇬🇧 Gregorian Date:</p>
-                    <p>Saturday, December 5, 2026</p>
+                    <p>Sunday, December 6, 2026</p>
                 </div>
                 <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                     <p class="font-bold text-amber-900">🌴 Malayalam Era (Kollavarsham):</p>
-                    <p>Vrischikam 20, 1202</p>
+                    <p>Vrischikam 21, 1202</p>
                 </div>
                 <div class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">
                     <p class="font-bold text-emerald-900">🕌 Hijri Date (Islamic Calendar):</p>
-                    <p>Jumada al-Thani 25, 1448 AH</p>
+                    <p>Jumada al-Thani 26, 1448 AH</p>
                 </div>
             </div>
             <button type="button" onclick="closeCalendarModal()" class="w-full bg-amber-600 text-white py-2 rounded-xl font-bold shadow">Close Calendar</button>
@@ -1088,7 +1116,7 @@
 
     <!-- Bottom Navigation Bar -->
     <nav class="fixed bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-emerald-200 px-2 pt-2 safe-bottom-nav shadow-2xl rounded-2xl z-30">
-        <div class="max-w-md mx-auto flex justify-around text-center items-center">
+        <div class="mlb-page-shell flex justify-around text-center items-center">
             <button type="button" onclick="switchTab('home')" id="nav-home" class="text-emerald-700 text-xs font-bold flex flex-col items-center">
                 <span class="text-lg">🏠</span><span id="tabHome">Home</span>
             </button>
@@ -2043,7 +2071,7 @@
         function saveRealListingsCache(list) {
             try {
                 const realOnly = list.filter(x => x && !String(x.id || '').startsWith('d_'));
-                localStorage.setItem('mlb_cached_real_listings_v1', JSON.stringify(realOnly.slice(0, 120)));
+                localStorage.setItem('mlb_cached_real_listings_v1', JSON.stringify(realOnly.slice(0, 150)));
             } catch (e) {}
         }
 
@@ -2129,7 +2157,7 @@
             statsState.interestClicks += 1;
             localStorage.setItem('mlb_interest_clicks', String(statsState.interestClicks));
             updateAdminStatsDisplay();
-            db.ref('stats/interestClicks').transaction((curr) => (curr || 0) + 1).catch(() => {});
+            db.ref('stats/interestClicks').transaction((curr) => Math.max((curr || 0) + 1, statsState.interestClicks)).catch(() => {});
         }
 
         function updateAdminStatsDisplay() {
@@ -2185,35 +2213,43 @@
         }
 
         function recordViewOnce(collection, id) {
+            if (!id) return;
             const key = `${collection}_${id}`;
-            if (viewedIds.includes(key)) return;
-            viewedIds.push(key);
-            localStorage.setItem('mlb_viewed_ids_v1', JSON.stringify(viewedIds));
+            const alreadyViewed = viewedIds.includes(key);
 
             if (collection === 'listings') {
                 const item = cachedListings.find(l => l.id === id);
-                if (item) {
-                    item.views = (item.views || 0) + 1;
+                if (item && !alreadyViewed) {
+                    viewedIds.push(key);
+                    localStorage.setItem('mlb_viewed_ids_v1', JSON.stringify(viewedIds));
+                    item.views = (Number(item.views) || 0) + 1;
+                    saveRealListingsCache(cachedListings);
                     const vSpan = document.getElementById(`views-count-${id}`);
                     if (vSpan) vSpan.innerText = `👁️ ${item.views} Views`;
-                }
-                if (!id.startsWith('d')) {
-                    db.ref(`listings/${id}/views`).transaction((v) => (v || 0) + 1).catch(() => {});
+                    if (!String(id).startsWith('d')) {
+                        db.ref(`listings/${id}/views`).transaction((v) => Math.max((Number(v) || 0) + 1, item.views)).catch(() => {});
+                    }
+                } else if (item) {
+                    const vSpan = document.getElementById(`views-count-${id}`);
+                    if (vSpan) vSpan.innerText = `👁️ ${Number(item.views) || 0} Views`;
                 }
             } else if (collection === 'approved_videos') {
                 const vid = cachedApprovedVideos.find(v => v.id === id);
-                if (vid) {
-                    vid.views = (vid.views || 0) + 1;
+                if (vid && !alreadyViewed) {
+                    viewedIds.push(key);
+                    localStorage.setItem('mlb_viewed_ids_v1', JSON.stringify(viewedIds));
+                    vid.views = (Number(vid.views) || 0) + 1;
                     saveReelCache();
                     renderApprovedReels();
-                }
-                if (!id.startsWith('vid_')) {
-                    db.ref(`approved_videos/${id}/views`).transaction((v) => (v || 0) + 1).catch(() => {});
+                    if (!String(id).startsWith('vid_')) {
+                        db.ref(`approved_videos/${id}/views`).transaction((v) => Math.max((Number(v) || 0) + 1, vid.views)).catch(() => {});
+                    }
                 }
             }
         }
 
         function toggleLikeItem(collection, id) {
+            if (!id) return;
             const key = `${collection}_${id}`;
             const alreadyLiked = likedIds.includes(key);
             const delta = alreadyLiked ? -1 : 1;
@@ -2229,21 +2265,22 @@
             if (collection === 'listings') {
                 const item = cachedListings.find(l => l.id === id);
                 if (item) {
-                    item.likes = Math.max(0, (item.likes || 0) + delta);
+                    item.likes = Math.max(0, (Number(item.likes) || 0) + delta);
+                    saveRealListingsCache(cachedListings);
                     renderListings(activeCategory, document.getElementById('searchInput').value);
-                }
-                if (!id.startsWith('d')) {
-                    db.ref(`listings/${id}/likes`).transaction((v) => Math.max(0, (v || 0) + delta)).catch(() => {});
+                    if (!String(id).startsWith('d')) {
+                        db.ref(`listings/${id}/likes`).transaction((v) => Math.max(0, (Number(v) || 0) + delta)).catch(() => {});
+                    }
                 }
             } else if (collection === 'approved_videos') {
                 const vid = cachedApprovedVideos.find(v => v.id === id);
                 if (vid) {
-                    vid.likes = Math.max(0, (vid.likes || 0) + delta);
+                    vid.likes = Math.max(0, (Number(vid.likes) || 0) + delta);
                     saveReelCache();
                     renderApprovedReels();
-                }
-                if (!id.startsWith('vid_')) {
-                    db.ref(`approved_videos/${id}/likes`).transaction((v) => Math.max(0, (v || 0) + delta)).catch(() => {});
+                    if (!String(id).startsWith('vid_')) {
+                        db.ref(`approved_videos/${id}/likes`).transaction((v) => Math.max(0, (Number(v) || 0) + delta)).catch(() => {});
+                    }
                 }
             }
         }
@@ -2519,7 +2556,7 @@
                             <option value="1 Litre" ${p.unit === '1 Litre' ? 'selected' : ''}>1 Litre</option>
                             <option value="Set" ${p.unit === 'Set' ? 'selected' : ''}>Set</option>
                         </select>
-                        <input type="number" value="${p.rate}" oninput="updateDraftShopProductField(${idx}, 'rate', this.value)" placeholder="Rate (₹)" class="p-1.5 border rounded-lg text-xs">
+                        <input type="number" value="${p.rate}" oninput="updateDraftShopProductField(${idx}, 'rate', this.value)" placeholder="Rate (₹)" class="w-full p-1.5 border rounded-lg text-xs">
                     </div>
                 </div>
             `).join('');
@@ -4062,15 +4099,19 @@
             db.ref('listings').on('value', (snapshot) => {
                 isInitialFirebaseLoaded = true;
                 const data = snapshot.val();
+                const prevMap = new Map(cachedListings.map(l => [l.id, l]));
                 if (data && typeof data === 'object') {
                     let firebaseListings = Object.keys(data)
                         .map(key => {
                             const row = data[key];
                             if (!row || typeof row !== 'object') return null;
+                            const prevItem = prevMap.get(key);
                             const vids = Array.isArray(row.adVideos) ? row.adVideos : (row.adVideoUrl ? [row.adVideoUrl] : []);
                             const defaultImgs = Array.isArray(row.images) && row.images.length
                                 ? row.images
                                 : (vids.length > 0 ? [] : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600']);
+                            const mergedViews = Math.max(Number(row.views) || 0, Number(prevItem && prevItem.views) || 0);
+                            const mergedLikes = Math.max(Number(row.likes) || 0, Number(prevItem && prevItem.likes) || 0);
                             return {
                                 id: key,
                                 category: row.category || 'others',
@@ -4087,8 +4128,8 @@
                                 adVideos: vids,
                                 adVideoUrl: row.adVideoUrl || (vids[0] || ''),
                                 products: Array.isArray(row.products) ? row.products : [],
-                                views: row.views || 0,
-                                likes: row.likes || 0
+                                views: mergedViews,
+                                likes: mergedLikes
                             };
                         })
                         .filter(Boolean);
@@ -4134,12 +4175,17 @@
             db.ref('approved_videos').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
-                    const remoteApproved = Object.keys(data).map(key => ({
-                        id: key,
-                        views: 0,
-                        likes: 0,
-                        ...data[key]
-                    }));
+                    const prevVidMap = new Map(cachedApprovedVideos.map(v => [v.url, v]));
+                    const remoteApproved = Object.keys(data).map(key => {
+                        const rVal = data[key] || {};
+                        const prevV = prevVidMap.get(rVal.url);
+                        return {
+                            id: key,
+                            ...rVal,
+                            views: Math.max(Number(rVal.views) || 0, Number(prevV && prevV.views) || 0),
+                            likes: Math.max(Number(rVal.likes) || 0, Number(prevV && prevV.likes) || 0)
+                        };
+                    });
                     const merged = [...cachedApprovedVideos];
                     remoteApproved.forEach(rv => {
                         if (!merged.some(lv => lv.url === rv.url)) merged.push(rv);
@@ -4220,9 +4266,9 @@
 
             db.ref('stats/interestClicks').on('value', (snapshot) => {
                 const dbClicks = snapshot.val();
-                if (typeof dbClicks === 'number' && dbClicks > statsState.interestClicks) {
-                    statsState.interestClicks = dbClicks;
-                    localStorage.setItem('mlb_interest_clicks', String(dbClicks));
+                if (typeof dbClicks === 'number') {
+                    statsState.interestClicks = Math.max(dbClicks, statsState.interestClicks);
+                    localStorage.setItem('mlb_interest_clicks', String(statsState.interestClicks));
                     updateAdminStatsDisplay();
                 }
             });
@@ -4495,6 +4541,7 @@
             if(confirm('Delete this listing?')) {
                 if(id.startsWith('d') || id.startsWith('live_')) {
                     cachedListings = cachedListings.filter(l => l.id !== id);
+                    saveRealListingsCache(cachedListings);
                     renderListings(activeCategory, document.getElementById('searchInput').value);
                 } else {
                     db.ref('listings/' + id).remove();
@@ -4699,8 +4746,8 @@
 
                 let isWish = wishlist.some(w => w.id === item.id);
                 let isLiked = likedIds.includes(`listings_${item.id}`);
-                let viewsCount = item.views || 0;
-                let likesCount = item.likes || 0;
+                let viewsCount = Number(item.views) || 0;
+                let likesCount = Number(item.likes) || 0;
                 const dispPrice = formatRupeePrice(item.price);
                 const oldPriceHtml = item.oldPrice ? `<span class="line-through text-gray-200/80 text-[10px] mr-1">${item.oldPrice}</span>` : '';
                 const resolvedCatId = resolveCategoryId(item.category);
