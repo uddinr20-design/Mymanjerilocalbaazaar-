@@ -72,7 +72,7 @@
         .mlb-premium-card {
             background: linear-gradient(180deg, #ffffff 0%, #fcfbf6 100%);
             border: 1.5px solid #059669;
-            box-shadow: 0 8px 22px rgba(4, 120, 87, 0.09);
+            box-shadow: 0 6px 16px rgba(4, 120, 87, 0.08);
             position: relative;
         }
         .mlb-card-accent {
@@ -84,7 +84,7 @@
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 0.04em;
-            padding: 3px 9px;
+            padding: 2px 8px;
             border-bottom-right-radius: 10px;
             display: inline-flex;
             align-items: center;
@@ -114,6 +114,18 @@
         .safe-top-header {
             padding-top: max(0.65rem, env(safe-area-inset-top));
         }
+        .mlb-full-screen-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 999999;
+            background: #000000;
+        }
         .mlb-reels-swipe-feed {
             max-height: 74vh;
             overflow-y: auto;
@@ -126,14 +138,14 @@
         }
         .mlb-fs-swipe-track {
             width: 100%;
-            height: 100vh;
+            height: 100%;
             overflow-y: auto;
             scroll-snap-type: y mandatory;
             -webkit-overflow-scrolling: touch;
         }
         .mlb-fs-reel-slide {
             width: 100%;
-            height: 100vh;
+            height: 100%;
             scroll-snap-align: start;
             scroll-snap-stop: always;
             position: relative;
@@ -262,7 +274,7 @@
                         <span class="text-base">📅</span>
                         <div>
                             <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
-                            <p class="text-[11px] font-semibold text-amber-800">Dec 6, 2026 | Vrischikam 21</p>
+                            <p class="text-[11px] font-semibold text-amber-800">Dec 7, 2026 | Vrischikam 22</p>
                         </div>
                     </div>
                     <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">View</span>
@@ -288,19 +300,19 @@
         </div>
     </div>
 
-    <!-- Fixed Featured Sliding Posters -->
-    <div id="featuredBannerWrapper" class="fixed top-[104px] left-0 right-0 z-30 bg-[#fdfbf3]/95 backdrop-blur-md pt-1.5 pb-1.5 px-3 border-b border-emerald-200/90 shadow-sm">
+    <!-- Fixed Featured Sliding Posters (Clean without extra header label) -->
+    <div id="featuredBannerWrapper" class="fixed top-[102px] left-0 right-0 z-30 bg-[#fdfbf3]/95 backdrop-blur-md pt-1 pb-1 px-3 border-b border-emerald-200/90 shadow-sm">
         <div class="mlb-page-shell">
-            <div class="flex justify-between items-center mb-1">
-                <h3 class="font-bold text-[10px] text-emerald-900 uppercase tracking-wide" id="secFeatured">🌟 Featured Posters & Offers</h3>
-                <button type="button" id="restoreDefaultBannersBtn" onclick="restoreDefaultBanners()" class="hidden text-[10px] text-emerald-700 font-bold underline">Restore Defaults</button>
+            <div class="flex justify-end items-center">
+                <span id="secFeatured" class="hidden"></span>
+                <button type="button" id="restoreDefaultBannersBtn" onclick="restoreDefaultBanners()" class="hidden text-[10px] text-emerald-700 font-bold underline mb-0.5">Restore Defaults</button>
             </div>
             <div id="featuredShopsContainer" class="flex gap-3 overflow-x-auto hide-scrollbar pb-0.5 snap-x snap-mandatory scroll-smooth"></div>
         </div>
     </div>
 
     <!-- Main Container -->
-    <main class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-10" id="mainContentView">
+    <main class="mlb-page-shell pt-[284px] px-3 space-y-2.5 pb-10" id="mainContentView">
 
         <!-- Simple Category Chips -->
         <div class="flex gap-2 overflow-x-auto hide-scrollbar py-0.5" id="categoryContainer"></div>
@@ -309,28 +321,28 @@
         <div class="relative flex items-center gap-1.5">
             <div class="relative flex-1 min-w-0">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
-                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search shop, dress, mobile, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-2 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-2xs focus:outline-emerald-600">
+                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search shop, dress, mobile, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-1.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-2xs focus:outline-emerald-600">
             </div>
-            <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3 py-2 rounded-xl flex items-center justify-center gap-1 shadow text-xs font-bold flex-shrink-0 cursor-pointer">
+            <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3 py-1.5 rounded-xl flex items-center justify-center gap-1 shadow text-xs font-bold flex-shrink-0 cursor-pointer">
                 <span>➕</span> <span>Post Ad</span>
             </button>
-            <button type="button" onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-9 h-9 rounded-xl flex items-center justify-center shadow text-sm flex-shrink-0">
+            <button type="button" onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-8 h-8 rounded-xl flex items-center justify-center shadow text-sm flex-shrink-0">
                 🎙️
             </button>
         </div>
 
         <!-- Gold Rate Strip (Shown only when Gold category is active) -->
-        <div id="goldRateCardBox" class="hidden mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-amber-50 rounded-2xl p-2.5 space-y-1.5">
+        <div id="goldRateCardBox" class="hidden mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-amber-50 rounded-2xl p-2 space-y-1">
             <div class="flex justify-between items-center">
                 <span class="mlb-offer-shine text-[9px] font-bold px-2.5 py-0.5 rounded-full">✨ Today Gold Rate • Kerala</span>
                 <button type="button" id="goldRateUpdateBtn" onclick="openGoldRateModal()" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shadow">✏️ Update Rate</button>
             </div>
             <div class="grid grid-cols-2 gap-2 text-center">
-                <div class="bg-white/90 border border-emerald-200 rounded-xl p-1.5">
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-1">
                     <p class="text-[10px] text-gray-500 font-semibold">22K Gold (1 Gram)</p>
                     <p id="goldRate22kDisplay" class="text-sm font-bold text-emerald-900">₹7,150</p>
                 </div>
-                <div class="bg-white/90 border border-emerald-200 rounded-xl p-1.5">
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-1">
                     <p class="text-[10px] text-gray-500 font-semibold">24K Gold (1 Gram)</p>
                     <p id="goldRate24kDisplay" class="text-sm font-bold text-emerald-800">₹7,800</p>
                 </div>
@@ -339,7 +351,7 @@
         </div>
 
         <!-- Live Shop Rate Comparison Result Box -->
-        <div id="shopRateComparisonBox" class="hidden bg-white mlb-premium-card rounded-2xl p-2.5 space-y-1.5">
+        <div id="shopRateComparisonBox" class="hidden bg-white mlb-premium-card rounded-2xl p-2 space-y-1">
             <div class="flex justify-between items-center">
                 <span class="mlb-brand-tag rounded-md">Manjeri Local Bazaar • Live Rate Check</span>
                 <span id="rateMatchCountBadge" class="text-[10px] font-bold text-emerald-700"></span>
@@ -349,7 +361,7 @@
         </div>
 
         <!-- Today's Wholesale & Shop Offers — Open Card Grid -->
-        <div class="mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-emerald-50 rounded-2xl p-2.5 space-y-2">
+        <div class="mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-emerald-50 rounded-2xl p-2 space-y-1.5">
             <div class="flex justify-between items-center">
                 <div class="flex items-center gap-1.5">
                     <span class="mlb-offer-shine text-[9px] font-bold px-2.5 py-0.5 rounded-full">🔥 Today's Wholesale & Shop Offers</span>
@@ -358,7 +370,7 @@
                     <button type="button" id="addOwnerOfferBtn" onclick="openOwnerOfferModal()" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-[9px] font-bold px-2 py-0.5 rounded-lg shadow">
                         + Add Offer
                     </button>
-                    <button type="button" onclick="openOffersGridPage()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow">
+                    <button type="button" onclick="openOffersGridPage()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-lg shadow">
                         All 9 ➔
                     </button>
                 </div>
@@ -368,7 +380,7 @@
 
         <!-- Category Listings -->
         <div class="mt-1 mb-12">
-            <div class="flex justify-between items-center gap-2 mb-2">
+            <div class="flex justify-between items-center gap-2 mb-1.5">
                 <h3 class="font-bold text-[11px] text-gray-700 uppercase" id="categoryTitleHeading">📋 All Category Listings</h3>
             </div>
             <div id="listingsContainer" class="space-y-3 pb-6"></div>
@@ -417,7 +429,7 @@
     </div>
 
     <!-- 9-Window Offer Grid Page View -->
-    <div id="offersGridPageView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
+    <div id="offersGridPageView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center gap-2">
             <div class="flex items-center gap-2">
                 <button type="button" onclick="closeOffersGridPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back</button>
@@ -435,7 +447,7 @@
     </div>
 
     <!-- Single Offer Full Detail Page View -->
-    <div id="offerDetailPageView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
+    <div id="offerDetailPageView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="backToOffersGrid()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← All 9 Offers</button>
             <span class="text-xs font-bold">Manjeri Local Bazaar</span>
@@ -444,7 +456,7 @@
     </div>
 
     <!-- Shop Storefront -->
-    <div id="shopDetailPageView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
+    <div id="shopDetailPageView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="closeShopDetailPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back to Bazaar</button>
             <span class="text-[11px] font-bold">🏬 Shop Stock & Order List</span>
@@ -473,13 +485,13 @@
     </div>
 
     <!-- Wishlist View -->
-    <div id="wishlistView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
+    <div id="wishlistView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">❤️ My Saved Wishlist</h3>
         <div class="space-y-2.5" id="wishlistContainer"></div>
     </div>
 
     <!-- Cart View -->
-    <div id="cartView" class="mlb-page-shell pt-[324px] px-3 space-y-3 pb-12 hidden">
+    <div id="cartView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">🛒 My Shopping Cart / Orders</h3>
         <div class="space-y-2.5" id="cartContainer"></div>
     </div>
@@ -719,9 +731,9 @@
         </div>
     </div>
 
-    <!-- True 100vh Full-Screen Multi-Photo & Ad-Video Viewer Modal -->
-    <div id="imageViewerModal" class="fixed inset-0 bg-black z-[999999] hidden flex flex-col justify-between" onclick="closeImageViewer()">
-        <div class="w-full max-w-md mx-auto flex justify-between items-center p-3 z-20 bg-gradient-to-b from-black/75 to-transparent" onclick="event.stopPropagation()">
+    <!-- True Full-Screen Multi-Photo & Ad-Video Viewer Modal -->
+    <div id="imageViewerModal" class="mlb-full-screen-modal hidden flex flex-col justify-between" onclick="closeImageViewer()">
+        <div class="w-full max-w-md mx-auto flex justify-between items-center p-3 z-20 bg-gradient-to-b from-black/80 to-transparent" onclick="event.stopPropagation()">
             <div class="flex items-center gap-2">
                 <span id="viewerCounterBadge" class="bg-emerald-700/90 text-white text-xs font-bold px-3 py-1 rounded-full">1 / 1</span>
                 <span class="text-[10px] font-bold text-emerald-200">Manjeri Local Bazaar</span>
@@ -740,14 +752,14 @@
             <button type="button" id="viewerNextBtn" onclick="stepViewerSlide(1)" class="hidden absolute right-2 z-20 bg-black/65 hover:bg-black text-white w-10 h-10 rounded-full font-bold text-base flex items-center justify-center border border-white/25">▶</button>
         </div>
 
-        <div class="w-full max-w-md mx-auto p-3 flex flex-col items-center gap-1.5 z-20 bg-gradient-to-t from-black/75 to-transparent" onclick="event.stopPropagation()">
+        <div class="w-full max-w-md mx-auto p-3 flex flex-col items-center gap-1.5 z-20 bg-gradient-to-t from-black/80 to-transparent" onclick="event.stopPropagation()">
             <div id="viewerDotsBox" class="flex gap-1.5"></div>
             <p class="text-gray-200 text-[11px]">Slide left/right for photos & ad video • Tap "Fit Whole" if needed</p>
         </div>
     </div>
 
     <!-- Continuous Vertical Swipe Full-Screen Reels Player Modal -->
-    <div id="fullScreenReelModal" class="fixed inset-0 bg-black z-[999999] hidden flex flex-col justify-between">
+    <div id="fullScreenReelModal" class="mlb-full-screen-modal hidden flex flex-col justify-between">
         <div class="fixed top-0 left-0 right-0 p-3.5 flex justify-between items-center z-30 bg-gradient-to-b from-black/80 to-transparent pointer-events-none">
             <span class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">🎬 Swipe Up / Down Reels</span>
             <div class="flex items-center gap-2 pointer-events-auto">
@@ -769,15 +781,15 @@
             <div class="space-y-2 text-gray-700">
                 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                     <p class="font-bold text-amber-900">🇬🇧 Gregorian Date:</p>
-                    <p>Sunday, December 6, 2026</p>
+                    <p>Monday, December 7, 2026</p>
                 </div>
                 <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                     <p class="font-bold text-amber-900">🌴 Malayalam Era (Kollavarsham):</p>
-                    <p>Vrischikam 21, 1202</p>
+                    <p>Vrischikam 22, 1202</p>
                 </div>
                 <div class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">
                     <p class="font-bold text-emerald-900">🕌 Hijri Date (Islamic Calendar):</p>
-                    <p>Jumada al-Thani 26, 1448 AH</p>
+                    <p>Jumada al-Thani 27, 1448 AH</p>
                 </div>
             </div>
             <button type="button" onclick="closeCalendarModal()" class="w-full bg-amber-600 text-white py-2 rounded-xl font-bold shadow">Close Calendar</button>
@@ -2307,7 +2319,7 @@
 
                 return `
                     <div onclick="${clickHandler}" class="w-28 flex-shrink-0 bg-white border border-emerald-200 rounded-xl overflow-hidden cursor-pointer shadow-2xs active:scale-95 transition">
-                        <img src="${thumb}" class="w-full h-16 object-cover bg-emerald-50" alt="${o.title}">
+                        <img src="${thumb}" class="w-full h-14 object-cover bg-emerald-50" alt="${o.title}">
                         <div class="p-1.5">
                             <p class="text-[10px] font-bold text-gray-900 truncate">${o.title}</p>
                             <p class="text-[10px] font-bold text-emerald-700">${oldHtml}${dispPrice}</p>
@@ -3503,7 +3515,7 @@
         function renderViewerTrackMedia() {
             const track = document.getElementById('viewerTrack');
             if (!track) return;
-            const fitClass = viewerFillMode ? 'w-full h-full object-cover' : 'max-w-full max-h-full object-contain';
+            const fitClass = viewerFillMode ? 'w-full h-full object-contain' : 'w-full h-full object-cover';
             track.innerHTML = viewerMediaItems.map((m, idx) => {
                 if (m.type === 'video') {
                     return `
@@ -3711,18 +3723,16 @@
 
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'ml' : 'en';
-            let t = document.getElementById('headerTitle'), s = document.getElementById('headerSub'), f = document.getElementById('secFeatured');
+            let t = document.getElementById('headerTitle'), s = document.getElementById('headerSub');
             let langBtn = document.getElementById('langBtn');
             if(currentLang === 'ml') {
                 langBtn.innerText = "English";
                 t.innerHTML = `നാട്ടുചന്ത <span class="text-emerald-200 font-normal text-[10px]">/ Manjeri Bazaar</span>`;
                 s.innerText = selectedLocation === 'all' ? "കേരളത്തിന്റെ സ്വന്തം ആപ്പ് • Kerala's Own App" : `${selectedLocation} • കേരളത്തിന്റെ സ്വന്തം ആപ്പ്`;
-                f.innerText = "🌟 ഫീച്ചേർഡ് പോസ്റ്ററുകൾ";
             } else {
                 langBtn.innerText = "മലയാളം";
                 t.innerHTML = `Manjeri Local Bazaar <span class="text-emerald-200 font-normal text-[10px]">/ നാട്ടുചന്ത</span>`;
                 s.innerText = selectedLocation === 'all' ? "Kerala's Own Local App • കേരളത്തിന്റെ സ്വന്തം ആപ്പ്" : `${selectedLocation} • Kerala's Own Local App`;
-                f.innerText = "🌟 Featured Posters & Offers";
             }
         }
 
@@ -3971,8 +3981,8 @@
                     : "bg-white border-emerald-200 text-gray-800";
                 const catImg = categoryPhotoMap[c.id] || categoryPhotoMap.others;
                 container.innerHTML += `
-                    <button type="button" onclick="filterCategory('${c.id}')" id="cat-${c.id}" class="category-btn ${btnClass} border text-[11px] px-2.5 py-1.5 rounded-xl font-bold whitespace-nowrap shadow-2xs flex-shrink-0 flex items-center gap-1.5 transition">
-                        <img src="${catImg}" class="w-6 h-6 rounded-full object-cover border border-white/60 flex-shrink-0" alt="${c.name}">
+                    <button type="button" onclick="filterCategory('${c.id}')" id="cat-${c.id}" class="category-btn ${btnClass} border text-[11px] px-2.5 py-1 rounded-xl font-bold whitespace-nowrap shadow-2xs flex-shrink-0 flex items-center gap-1.5 transition">
+                        <img src="${catImg}" class="w-5 h-5 rounded-full object-cover border border-white/60 flex-shrink-0" alt="${c.name}">
                         <span>${c.name}</span>
                     </button>
                 `;
@@ -3980,7 +3990,7 @@
 
             if(currentUser === SUPER_ADMIN && isAdminLoggedIn) {
                 container.innerHTML += `
-                    <button type="button" onclick="openAdminApprovalModal()" class="bg-amber-600 text-white text-[11px] px-3 py-1.5 rounded-xl font-bold whitespace-nowrap shadow-2xs flex items-center gap-1 flex-shrink-0">
+                    <button type="button" onclick="openAdminApprovalModal()" class="bg-amber-600 text-white text-[11px] px-3 py-1 rounded-xl font-bold whitespace-nowrap shadow-2xs flex items-center gap-1 flex-shrink-0">
                         <span>➕</span> Add
                     </button>
                 `;
@@ -4325,20 +4335,20 @@
                     const waHref = buildWhatsAppUrl(targetPhone, msg);
 
                     container.innerHTML += `
-                        <div class="relative w-full min-w-full snap-center h-48 rounded-2xl overflow-hidden mlb-premium-card flex-shrink-0 mlb-poster-bg group">
+                        <div class="relative w-full min-w-full snap-center h-36 rounded-2xl overflow-hidden mlb-premium-card flex-shrink-0 mlb-poster-bg group">
                             <span class="mlb-brand-tag absolute top-0 left-0 z-10">Manjeri Local Bazaar</span>
                             ${delBtn}
                             <img src="${p.img}" onclick="openImageViewer('${p.img}')" class="w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105" alt="Banner">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-3 text-white pointer-events-none">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-2.5 text-white pointer-events-none">
                                 <div class="flex justify-between items-center">
                                     <span class="mlb-shine-badge text-[9px] px-2 py-0.5 rounded font-bold uppercase">${p.badge || 'FEATURED'}</span>
                                     <span class="text-[10px] text-emerald-200 font-semibold">${p.phone ? '📞 +' + p.phone : "Kerala's Own App"}</span>
                                 </div>
-                                <h3 class="font-bold text-sm mt-0.5 truncate">${p.title}</h3>
+                                <h3 class="font-bold text-xs mt-0.5 truncate">${p.title}</h3>
                                 <p class="text-[10px] text-gray-200 line-clamp-1">${p.desc}</p>
-                                <div class="mt-1.5 flex justify-between items-center pointer-events-auto">
-                                    <button type="button" onclick="openImageViewer('${p.img}')" class="bg-white/20 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold">⛶ Full View</button>
-                                    <a href="${waHref}" target="_blank" onclick="logBookingInquiry('${p.title}', 'Banner', '${p.phone || ''}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-3 py-1 rounded-lg font-bold shadow">💬 WhatsApp Chat</a>
+                                <div class="mt-1 flex justify-between items-center pointer-events-auto">
+                                    <button type="button" onclick="openImageViewer('${p.img}')" class="bg-white/20 text-white text-[10px] px-2 py-0.5 rounded-lg font-bold">⛶ Full View</button>
+                                    <a href="${waHref}" target="_blank" onclick="logBookingInquiry('${p.title}', 'Banner', '${p.phone || ''}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-0.5 rounded-lg font-bold shadow">💬 WhatsApp Chat</a>
                                 </div>
                             </div>
                         </div>
@@ -4753,7 +4763,7 @@
                 const resolvedCatId = resolveCategoryId(item.category);
                 const itemCatObj = categories.find(c => c.id === resolvedCatId) || categories.find(c => c.id === item.category);
                 const dispCatName = itemCatObj ? itemCatObj.name : item.category;
-                let adminDelBtn = isAdminLoggedIn ? `<button type="button" onclick="deleteListing('${item.id}')" class="bg-red-50 text-red-600 text-xs px-2 py-1 rounded-lg font-bold">🗑️</button>` : '';
+                let adminDelBtn = isAdminLoggedIn ? `<button type="button" onclick="deleteListing('${item.id}')" class="bg-red-50 text-red-600 text-xs px-2 py-0.5 rounded-lg font-bold">🗑️</button>` : '';
                 const editBtn = canEditItem(item)
                     ? `<button type="button" onclick="openEditListingModal('${item.id}')" class="bg-emerald-50 text-emerald-800 text-[10px] px-2 py-0.5 rounded-lg font-bold border border-emerald-200">✏️ Edit</button>`
                     : '';
@@ -4771,25 +4781,25 @@
                     ? `<span class="bg-red-600 text-white text-[9px] px-2 py-0.5 rounded-full font-bold shadow">SOLD</span>`
                     : '';
                 const locLabel = (!item.location || item.location === 'all') ? 'Kerala' : item.location;
-                const streetViewBtn = `<button type="button" onclick="openGoogleStreetView('${String(item.title || '').replace(/'/g, "\\'")}', '${locLabel}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-[10px] px-2 py-1 rounded-lg font-bold border border-emerald-300">🛣️ Street View</button>`;
+                const streetViewBtn = `<button type="button" onclick="openGoogleStreetView('${String(item.title || '').replace(/'/g, "\\'")}', '${locLabel}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-[10px] px-2 py-0.5 rounded-lg font-bold border border-emerald-300">🛣️ Street View</button>`;
 
                 const dotsHtml = totalSlides > 1
-                    ? `<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-black/70 px-2 py-1 rounded-full z-10">
+                    ? `<div class="absolute bottom-1.5 right-2 flex items-center gap-1 bg-black/70 px-2 py-0.5 rounded-full z-10">
                         ${Array.from({ length: totalSlides }).map((_, idx) => `<span id="card-dot-${item.id}-${idx}" class="${idx === 0 ? 'w-2 h-2 rounded-full bg-amber-400' : 'w-1.5 h-1.5 rounded-full bg-white/70'}"></span>`).join('')}
                        </div>`
                     : '';
 
                 const videoSlidesHtml = vidList.map((vUrl, vIdx) => `
-                    <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-72 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
+                    <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-52 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
                         <video src="${vUrl}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-full object-cover"></video>
-                        <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
-                            🎬 Tap to Play (${vIdx + 1}/${vidList.length})
+                        <div class="absolute bottom-1.5 right-2 bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                            🎬 Tap (${vIdx + 1}/${vidList.length})
                         </div>
                     </div>
                 `).join('');
 
                 const imageSlidesHtml = imgList.map((i, idx) => `
-                    <img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${vidList.length + idx});" class="w-full h-72 object-cover flex-shrink-0 snap-center cursor-pointer" title="Tap for full screen">
+                    <img src="${i}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', ${vidList.length + idx});" class="w-full h-52 object-cover flex-shrink-0 snap-center cursor-pointer" title="Tap for full screen">
                 `).join('');
 
                 const topBadgeText = hasVideo
@@ -4797,13 +4807,13 @@
                     : `📷 ${1}/${totalSlides} • Full View`;
 
                 const shopRatePreviewHtml = isShopCard && Array.isArray(item.products) && item.products.length > 0
-                    ? `<div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-2 space-y-1">
+                    ? `<div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-1.5 space-y-0.5">
                         <div class="flex justify-between items-center">
-                            <span class="text-[10px] font-bold text-emerald-900">🏬 Shop Stock (${item.products.length} items):</span>
-                            <button type="button" onclick="openShopStorefront('${item.id}')" class="text-[10px] font-bold text-emerald-800 underline">9-Grid & Full Stock →</button>
+                            <span class="text-[10px] font-bold text-emerald-900">🏬 Stock (${item.products.length}):</span>
+                            <button type="button" onclick="openShopStorefront('${item.id}')" class="text-[10px] font-bold text-emerald-800 underline">Full Stock →</button>
                         </div>
-                        ${item.products.slice(0, 2).map(p => `
-                            <div class="flex justify-between text-[11px] text-gray-800 border-b border-emerald-100 last:border-0 pb-0.5">
+                        ${item.products.slice(0, 1).map(p => `
+                            <div class="flex justify-between text-[10px] text-gray-800">
                                 <span class="truncate pr-2">${p.name} ${p.sold ? '<b class="text-red-600">[SOLD]</b>' : ''}</span>
                                 <span class="font-bold text-emerald-700 flex-shrink-0">₹${p.rate} / ${p.unit}</span>
                             </div>
@@ -4813,7 +4823,7 @@
 
                 return `
                     <div class="mlb-premium-card mlb-card-accent rounded-2xl overflow-hidden">
-                        <div class="flex justify-between items-center pr-2.5 bg-emerald-50/50">
+                        <div class="flex justify-between items-center pr-2 bg-emerald-50/50">
                             <span class="mlb-brand-tag">Manjeri Local Bazaar</span>
                             <div class="flex items-center gap-1">
                                 ${offerTag}
@@ -4827,37 +4837,37 @@
                                 ${videoSlidesHtml}
                                 ${imageSlidesHtml}
                             </div>
-                            <button type="button" onclick="toggleWishlist('${item.id}')" class="absolute top-2 left-2 bg-white/90 p-1.5 rounded-full text-xs z-10 shadow">${isWish ? '❤️' : '🤍'}</button>
-                            <span id="card-img-badge-${item.id}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', 0);" class="cursor-pointer absolute top-2 right-2 bg-black/75 text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold z-10">${topBadgeText}</span>
-                            <span class="mlb-shine-badge absolute bottom-2 left-2 text-xs px-2.5 py-0.5 rounded-xl font-bold shadow z-10">${oldPriceHtml}${dispPrice}</span>
+                            <button type="button" onclick="toggleWishlist('${item.id}')" class="absolute top-1.5 left-2 bg-white/90 p-1 rounded-full text-xs z-10 shadow">${isWish ? '❤️' : '🤍'}</button>
+                            <span id="card-img-badge-${item.id}" onclick="recordViewOnce('listings', '${item.id}'); openListingImageViewer('${item.id}', 0);" class="cursor-pointer absolute top-1.5 right-2 bg-black/75 text-white text-[9px] px-2 py-0.5 rounded-full font-bold z-10">${topBadgeText}</span>
+                            <span class="mlb-shine-badge absolute bottom-1.5 left-2 text-[11px] px-2 py-0.5 rounded-xl font-bold shadow z-10">${oldPriceHtml}${dispPrice}</span>
                             ${dotsHtml}
                         </div>
-                        <div class="p-2.5 space-y-1.5">
+                        <div class="p-2 space-y-1">
                             <div class="flex justify-between items-start gap-2">
-                                <h4 class="font-bold text-xs text-gray-900">${item.title}</h4>
+                                <h4 class="font-bold text-xs text-gray-900 truncate">${item.title}</h4>
                                 <div class="flex items-center gap-1 flex-shrink-0">
                                     ${editBtn}
-                                    <span class="text-[9px] bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-bold uppercase">${dispCatName}</span>
+                                    <span class="text-[9px] bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded font-bold uppercase">${dispCatName}</span>
                                 </div>
                             </div>
-                            <p class="text-[11px] text-gray-600 line-clamp-2">${item.desc}</p>
+                            <p class="text-[10px] text-gray-600 line-clamp-1">${item.desc}</p>
                             ${shopRatePreviewHtml}
-                            <div class="flex justify-between items-center text-[10px] text-gray-600 pt-0.5">
+                            <div class="flex justify-between items-center text-[10px] text-gray-600">
                                 <span id="views-count-${item.id}" class="font-semibold">👁️ ${viewsCount} Views</span>
-                                <div class="flex items-center gap-1.5">
+                                <div class="flex items-center gap-1">
                                     ${streetViewBtn}
                                     <button type="button" onclick="toggleLikeItem('listings', '${item.id}')" class="px-2 py-0.5 rounded-lg font-bold ${isLiked ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'}">
                                         ${isLiked ? '❤️' : '🤍'} ${likesCount}
                                     </button>
                                 </div>
                             </div>
-                            <div class="flex justify-between items-center pt-1.5 border-t gap-1.5">
+                            <div class="flex justify-between items-center pt-1 border-t gap-1">
                                 <span class="text-[10px] text-gray-500 font-medium truncate">${item.phone ? '📞 +' + item.phone : locLabel}</span>
                                 <div class="flex gap-1 items-center flex-shrink-0">
                                     ${adminDelBtn}
-                                    ${isShopCard ? `<button type="button" onclick="openShopStorefront('${item.id}')" class="bg-amber-600 text-white text-[11px] px-2.5 py-1 rounded-xl font-bold">🏬 Stock</button>` : `<button type="button" onclick="addToCart('${item.id}')" class="bg-amber-600 text-white text-[11px] px-2.5 py-1 rounded-xl font-bold">Cart</button>`}
-                                    <button type="button" onclick="shareListing('${item.id}', '${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="text-emerald-700 text-[11px] px-1.5 py-1 font-bold">Share</button>
-                                    <a href="${waHref}" target="_blank" onclick="recordViewOnce('listings', '${item.id}'); logBookingInquiry('${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-[11px] px-2.5 py-1 rounded-xl font-bold">WhatsApp</a>
+                                    ${isShopCard ? `<button type="button" onclick="openShopStorefront('${item.id}')" class="bg-amber-600 text-white text-[10px] px-2 py-1 rounded-xl font-bold">🏬 Stock</button>` : `<button type="button" onclick="addToCart('${item.id}')" class="bg-amber-600 text-white text-[10px] px-2 py-1 rounded-xl font-bold">Cart</button>`}
+                                    <button type="button" onclick="shareListing('${item.id}', '${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="text-emerald-700 text-[10px] px-1 py-0.5 font-bold">Share</button>
+                                    <a href="${waHref}" target="_blank" onclick="recordViewOnce('listings', '${item.id}'); logBookingInquiry('${String(item.title || '').replace(/'/g, "\\'")}', '${String(dispPrice || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="bg-emerald-600 text-white text-[10px] px-2.5 py-1 rounded-xl font-bold">WhatsApp</a>
                                 </div>
                             </div>
                         </div>
