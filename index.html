@@ -69,12 +69,44 @@
             }
         }
 
+        /* Premium Card & Festive Border Styling */
         .mlb-premium-card {
             background: linear-gradient(180deg, #ffffff 0%, #fcfbf6 100%);
             border: 1.5px solid #059669;
-            box-shadow: 0 6px 16px rgba(4, 120, 87, 0.08);
+            box-shadow: 0 8px 20px rgba(4, 120, 87, 0.09), inset 0 0 0 1px rgba(245, 158, 11, 0.16);
             position: relative;
         }
+        body.theme-ramadan .mlb-premium-card {
+            border-color: #047857;
+            box-shadow: 0 8px 22px rgba(6, 78, 59, 0.14), inset 0 0 0 1.5px rgba(251, 191, 36, 0.45);
+        }
+        body.theme-onam .mlb-premium-card {
+            border-color: #d97706;
+            box-shadow: 0 8px 22px rgba(180, 83, 9, 0.14), inset 0 0 0 1.5px rgba(16, 185, 129, 0.35);
+        }
+        body.theme-diwali .mlb-premium-card {
+            border-color: #ea580c;
+            box-shadow: 0 8px 22px rgba(154, 52, 18, 0.15), inset 0 0 0 1.5px rgba(250, 204, 21, 0.45);
+        }
+        body.theme-christmas .mlb-premium-card {
+            border-color: #b91c1c;
+            box-shadow: 0 8px 22px rgba(153, 27, 27, 0.14), inset 0 0 0 1.5px rgba(16, 185, 129, 0.35);
+        }
+        .mlb-festive-frame-strip {
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(90deg, #047857 0%, #f59e0b 50%, #059669 100%);
+        }
+        body.theme-onam .mlb-festive-frame-strip {
+            background: linear-gradient(90deg, #d97706 0%, #10b981 50%, #f59e0b 100%);
+        }
+        body.theme-diwali .mlb-festive-frame-strip {
+            background: linear-gradient(90deg, #ea580c 0%, #facc15 50%, #dc2626 100%);
+        }
+        body.theme-christmas .mlb-festive-frame-strip {
+            background: linear-gradient(90deg, #dc2626 0%, #16a34a 50%, #fbbf24 100%);
+        }
+
         .mlb-card-accent {
             border-left: 4px solid #047857;
         }
@@ -175,7 +207,7 @@
         }
     </style>
 </head>
-<body class="bg-[#fdfbf3] text-gray-900 pb-44">
+<body class="bg-[#fdfbf3] text-gray-900 pb-44 theme-default">
 
     <!-- Top Header -->
     <header id="appMainHeader" class="bg-emerald-700 text-white px-3 pb-2.5 safe-top-header shadow-md fixed top-0 left-0 right-0 z-40 transition-colors duration-300">
@@ -252,6 +284,7 @@
                 </div>
             </div>
         </div>
+        <div class="mlb-festive-frame-strip mt-1.5"></div>
     </header>
 
     <!-- Side Sliding Drawer Menu -->
@@ -274,7 +307,7 @@
                         <span class="text-base">📅</span>
                         <div>
                             <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
-                            <p class="text-[11px] font-semibold text-amber-800">Dec 7, 2026 | Vrischikam 22</p>
+                            <p class="text-[11px] font-semibold text-amber-800">Dec 11, 2026 | Vrischikam 26</p>
                         </div>
                     </div>
                     <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">View</span>
@@ -282,9 +315,11 @@
 
                 <div class="space-y-1 text-xs font-semibold text-gray-700">
                     <button type="button" onclick="switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🏠</span> Home / ഹോം</button>
+                    <button type="button" onclick="filterCategory('daily_needs'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🛒</span> Daily Needs / നിത്യോപയോഗം</button>
+                    <button type="button" onclick="filterCategory('services_repair'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🧺</span> Services & Dry Clean / സേവനങ്ങൾ</button>
                     <button type="button" onclick="openEasyRequestModal(); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-amber-50 text-left"><span>⚡</span> Easy Request (Auto/Taxi/Veg)</button>
                     <button type="button" onclick="openGoogleStreetView('Manjeri Town & Nilambur Road', ''); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🗺️</span> Google Maps & Street View</button>
-                    <button type="button" onclick="openOffersGridPage(); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🎁</span> Today's 9 Offers / ഓഫറുകൾ</button>
+                    <button type="button" onclick="openOffersGridPage(); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🎁</span> Today's 9 Offers (4–9 PM)</button>
                     <button type="button" onclick="filterCategory('furniture'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🛋️</span> Furniture / ഫർണിച്ചർ</button>
                     <button type="button" onclick="filterCategory('gold'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-amber-50 text-left"><span>✨</span> Gold & Jewellery / സ്വർണം</button>
                     <button type="button" onclick="filterCategory('shop'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🏬</span> Shops & Stock View / കടകൾ</button>
@@ -300,8 +335,8 @@
         </div>
     </div>
 
-    <!-- Fixed Featured Sliding Posters (Clean without extra header label) -->
-    <div id="featuredBannerWrapper" class="fixed top-[102px] left-0 right-0 z-30 bg-[#fdfbf3]/95 backdrop-blur-md pt-1 pb-1 px-3 border-b border-emerald-200/90 shadow-sm">
+    <!-- Fixed Featured Sliding Posters -->
+    <div id="featuredBannerWrapper" class="fixed top-[105px] left-0 right-0 z-30 bg-[#fdfbf3]/95 backdrop-blur-md pt-1 pb-1 px-3 border-b border-emerald-200/90 shadow-sm">
         <div class="mlb-page-shell">
             <div class="flex justify-end items-center">
                 <span id="secFeatured" class="hidden"></span>
@@ -312,7 +347,7 @@
     </div>
 
     <!-- Main Container -->
-    <main class="mlb-page-shell pt-[284px] px-3 space-y-2.5 pb-10" id="mainContentView">
+    <main class="mlb-page-shell pt-[288px] px-3 space-y-2.5 pb-10" id="mainContentView">
 
         <!-- Simple Category Chips -->
         <div class="flex gap-2 overflow-x-auto hide-scrollbar py-0.5" id="categoryContainer"></div>
@@ -321,7 +356,7 @@
         <div class="relative flex items-center gap-1.5">
             <div class="relative flex-1 min-w-0">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
-                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search shop, dress, mobile, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-1.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-2xs focus:outline-emerald-600">
+                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search shop, daily needs, dry clean, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-1.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-2xs focus:outline-emerald-600">
             </div>
             <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3 py-1.5 rounded-xl flex items-center justify-center gap-1 shadow text-xs font-bold flex-shrink-0 cursor-pointer">
                 <span>➕</span> <span>Post Ad</span>
@@ -361,12 +396,12 @@
         </div>
 
         <!-- Today's Wholesale & Shop Offers — Open Card Grid -->
-        <div class="mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-emerald-50 rounded-2xl p-2 space-y-1.5">
-            <div class="flex justify-between items-center">
-                <div class="flex items-center gap-1.5">
-                    <span class="mlb-offer-shine text-[9px] font-bold px-2.5 py-0.5 rounded-full">🔥 Today's Wholesale & Shop Offers</span>
+        <div class="mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-amber-50/60 rounded-2xl p-2 space-y-1.5">
+            <div class="flex justify-between items-center gap-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="mlb-offer-shine text-[9px] font-bold px-2.5 py-0.5 rounded-full">🔥 Today's Offers • 4:00 PM – 9:00 PM</span>
                 </div>
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-shrink-0">
                     <button type="button" id="addOwnerOfferBtn" onclick="openOwnerOfferModal()" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-[9px] font-bold px-2 py-0.5 rounded-lg shadow">
                         + Add Offer
                     </button>
@@ -388,7 +423,7 @@
 
     </main>
 
-    <!-- Easy Request Modal (Auto, Car/Taxi, Tourist Traveller/Bus, Vegetables) -->
+    <!-- Easy Request Modal (Auto, Car/Taxi, Tourist Traveller/Bus, Vegetables / Daily Needs) -->
     <div id="easyRequestModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
         <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-3 text-xs mlb-premium-card">
             <div class="flex justify-between items-center border-b pb-2">
@@ -404,8 +439,8 @@
                 <div class="grid grid-cols-2 gap-1.5" id="easyServiceChips">
                     <button type="button" data-service="Auto" onclick="selectEasyService('Auto')" class="easy-srv-btn bg-emerald-700 text-white border border-emerald-700 p-2 rounded-xl font-bold text-[11px] text-center">🛺 Auto</button>
                     <button type="button" data-service="Car / Taxi" onclick="selectEasyService('Car / Taxi')" class="easy-srv-btn bg-emerald-50 text-emerald-950 border border-emerald-300 p-2 rounded-xl font-bold text-[11px] text-center">🚕 Car / Taxi</button>
-                    <button type="button" data-service="Tourist Traveller / Bus" onclick="selectEasyService('Tourist Traveller / Bus')" class="easy-srv-btn bg-emerald-50 text-emerald-950 border border-emerald-300 p-2 rounded-xl font-bold text-[11px] text-center">🚐 Traveller / Bus</button>
-                    <button type="button" data-service="Vegetables / പച്ചക്കറി" onclick="selectEasyService('Vegetables / പച്ചക്കറി')" class="easy-srv-btn bg-emerald-50 text-emerald-950 border border-emerald-300 p-2 rounded-xl font-bold text-[11px] text-center">🥬 Vegetables / പച്ചക്കറി</button>
+                    <button type="button" data-service="Dry Cleaning / Service" onclick="selectEasyService('Dry Cleaning / Service')" class="easy-srv-btn bg-emerald-50 text-emerald-950 border border-emerald-300 p-2 rounded-xl font-bold text-[11px] text-center">🧺 Dry Cleaning</button>
+                    <button type="button" data-service="Daily Needs / പച്ചക്കറി" onclick="selectEasyService('Daily Needs / പച്ചക്കറി')" class="easy-srv-btn bg-emerald-50 text-emerald-950 border border-emerald-300 p-2 rounded-xl font-bold text-[11px] text-center">🛒 Daily Needs</button>
                 </div>
             </div>
 
@@ -429,13 +464,13 @@
     </div>
 
     <!-- 9-Window Offer Grid Page View -->
-    <div id="offersGridPageView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
+    <div id="offersGridPageView" class="mlb-page-shell pt-[288px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center gap-2">
             <div class="flex items-center gap-2">
                 <button type="button" onclick="closeOffersGridPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back</button>
                 <div>
                     <h3 class="font-bold text-xs">🎁 Today's 9 Special Offers</h3>
-                    <p class="text-[10px] text-emerald-100">Tap any box for full details & extra photos</p>
+                    <p class="text-[10px] text-emerald-100">Offer Window: 4:00 PM – 9:00 PM • Tap any box</p>
                 </div>
             </div>
             <button type="button" id="addOwnerOfferBtnPage" onclick="openOwnerOfferModal()" class="hidden bg-amber-500 text-emerald-950 text-[11px] font-bold px-3 py-1.5 rounded-xl shadow">
@@ -447,7 +482,7 @@
     </div>
 
     <!-- Single Offer Full Detail Page View -->
-    <div id="offerDetailPageView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
+    <div id="offerDetailPageView" class="mlb-page-shell pt-[288px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="backToOffersGrid()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← All 9 Offers</button>
             <span class="text-xs font-bold">Manjeri Local Bazaar</span>
@@ -456,7 +491,7 @@
     </div>
 
     <!-- Shop Storefront -->
-    <div id="shopDetailPageView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
+    <div id="shopDetailPageView" class="mlb-page-shell pt-[288px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center">
             <button type="button" onclick="closeShopDetailPage()" class="bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">← Back to Bazaar</button>
             <span class="text-[11px] font-bold">🏬 Shop Stock & Order List</span>
@@ -464,12 +499,12 @@
         <div id="shopDetailContent" class="space-y-3"></div>
     </div>
 
-    <!-- Local Video Reels Section -->
-    <div id="reelsView" class="mlb-page-shell pt-[110px] px-3 space-y-3 pb-12 hidden">
+    <!-- Local Video Reels Section (Tap-to-play to protect Cloudinary bandwidth) -->
+    <div id="reelsView" class="mlb-page-shell pt-[114px] px-3 space-y-3 pb-12 hidden">
         <div class="bg-emerald-700 text-white p-3 rounded-2xl shadow flex justify-between items-center gap-2">
             <div>
                 <h3 class="font-bold text-sm">🎬 Manjeri Local Reels</h3>
-                <p id="reelsSubtitleHint" class="text-[10px] text-emerald-100">Tap any reel & swipe up/down continuously</p>
+                <p id="reelsSubtitleHint" class="text-[10px] text-emerald-100">Tap any reel to play & swipe up/down (Bandwidth Saver ON)</p>
             </div>
             <div class="flex items-center gap-1.5 flex-shrink-0">
                 <button type="button" id="admin60sReelBtn" onclick="openVideoUploadModal(true)" class="hidden bg-amber-500 text-emerald-950 text-[10px] font-bold px-2.5 py-2 rounded-xl shadow">
@@ -485,22 +520,22 @@
     </div>
 
     <!-- Wishlist View -->
-    <div id="wishlistView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
+    <div id="wishlistView" class="mlb-page-shell pt-[288px] px-3 space-y-3 pb-12 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">❤️ My Saved Wishlist</h3>
         <div class="space-y-2.5" id="wishlistContainer"></div>
     </div>
 
     <!-- Cart View -->
-    <div id="cartView" class="mlb-page-shell pt-[284px] px-3 space-y-3 pb-12 hidden">
+    <div id="cartView" class="mlb-page-shell pt-[288px] px-3 space-y-3 pb-12 hidden">
         <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">🛒 My Shopping Cart / Orders</h3>
         <div class="space-y-2.5" id="cartContainer"></div>
     </div>
 
     <!-- Info View -->
-    <div id="infoDisclaimerView" class="mlb-page-shell mt-[114px] p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3 mlb-premium-card pb-12">
+    <div id="infoDisclaimerView" class="mlb-page-shell mt-[116px] p-4 space-y-4 hidden bg-white text-gray-900 rounded-2xl shadow-sm m-3 mlb-premium-card pb-12">
         <h3 class="font-bold text-base text-emerald-800" id="infoTitle">ℹ️ Info & Disclaimer / വിവരങ്ങളും നിബന്ധനകളും</h3>
         <div class="text-sm text-gray-700 space-y-3 leading-relaxed" id="infoDescText">
-            <p><strong>Manjeri Local Bazaar (മഞ്ചേരി ലോക്കൽ ബസാർ / നാട്ടുചന്ത)</strong> is Kerala's own 0% commission direct peer-to-peer trading and information platform.</p>
+            <p><strong>Manjeri Local Bazaar (മഞ്ചേരി ലോക്കൽ ബസാർ / നാട്ടുചന്ത)</strong> is Kerala's own 0% commission direct peer-to-peer trading and information platform. Special Offer Window: <strong>4:00 PM – 9:00 PM</strong>.</p>
             <p><strong>Disclaimer:</strong> All ads, prices, timings, and services are posted directly by local vendors or administrators. Please verify product quality and vendor authenticity before making any financial transactions.</p>
             <p class="text-emerald-900 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100">കേരളത്തിലെ വ്യാപാരികളെയും ഉപഭോക്താക്കളെയും ബന്ധിപ്പിക്കുന്ന 0% കമ്മീഷൻ പ്ലാറ്റ്‌ഫോമാണ് <strong>മഞ്ചേരി ലോക്കൽ ബസാർ</strong>. എല്ലാ പരസ്യങ്ങളും വിലവിവരങ്ങളും അതത് കടയുടമകൾ നൽകുന്നതാണ്; ഇടപാടുകൾ നടത്തുന്നതിന് മുൻപ് ഗുണനിലവാരം ഉറപ്പുവരുത്തുക.</p>
         </div>
@@ -621,7 +656,7 @@
             </div>
             <div>
                 <label class="font-semibold text-gray-600">Offer Title:</label>
-                <input type="text" id="offerTitleInput" placeholder="e.g. Chudidar Material Offer / Sugar 5kg" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="offerTitleInput" placeholder="e.g. Evening Offer (4–9 PM) / Chudidar Set" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -634,12 +669,12 @@
                 </div>
             </div>
             <div>
-                <label class="font-semibold text-gray-600">Your Margin Note (Admin only):</label>
-                <input type="text" id="offerMarginInput" placeholder="e.g. +₹50 margin" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <label class="font-semibold text-gray-600">Offer Window / Timing Note:</label>
+                <input type="text" id="offerMarginInput" placeholder="e.g. Valid 4:00 PM – 9:00 PM" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
             <div>
                 <label class="font-semibold text-gray-600">Shop Name & Full Offer Details:</label>
-                <textarea id="offerShopInput" placeholder="e.g. Wholesale Shop Kerala — Sizes M, L, XL available..." class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
+                <textarea id="offerShopInput" placeholder="e.g. Manjeri Shop — 4:00 PM to 9:00 PM special deal..." class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
             </div>
             <div>
                 <label class="font-semibold text-gray-600">WhatsApp Number (+91 Fixed):</label>
@@ -707,7 +742,7 @@
                     <span class="text-[10px] font-bold">Manjeri Local Bazaar</span>
                     <span id="localFrameDurationTag" class="text-[10px] bg-emerald-800 px-2 py-0.5 rounded font-semibold">0s</span>
                 </div>
-                <video id="localFramePreviewVideo" controls playsinline class="w-full h-64 object-cover rounded-lg bg-black"></video>
+                <video id="localFramePreviewVideo" controls playsinline preload="none" class="w-full h-64 object-cover rounded-lg bg-black"></video>
                 <div class="flex gap-2">
                     <button type="button" onclick="downloadLocalPickedVideo()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl font-bold text-[11px] shadow">
                         ⬇️ Save Video
@@ -781,15 +816,15 @@
             <div class="space-y-2 text-gray-700">
                 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                     <p class="font-bold text-amber-900">🇬🇧 Gregorian Date:</p>
-                    <p>Monday, December 7, 2026</p>
+                    <p>Friday, December 11, 2026</p>
                 </div>
                 <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                     <p class="font-bold text-amber-900">🌴 Malayalam Era (Kollavarsham):</p>
-                    <p>Vrischikam 22, 1202</p>
+                    <p>Vrischikam 26, 1202</p>
                 </div>
                 <div class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">
                     <p class="font-bold text-emerald-900">🕌 Hijri Date (Islamic Calendar):</p>
-                    <p>Jumada al-Thani 27, 1448 AH</p>
+                    <p>Jumada al-Thani 1448 AH</p>
                 </div>
             </div>
             <button type="button" onclick="closeCalendarModal()" class="w-full bg-amber-600 text-white py-2 rounded-xl font-bold shadow">Close Calendar</button>
@@ -903,7 +938,7 @@
 
             <div>
                 <label class="font-semibold text-gray-600" id="adTitleLabel">Item / Ad Title:</label>
-                <input type="text" id="userAdTitle" placeholder="e.g. Dress Material / Mobile / AC / Shop" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="userAdTitle" placeholder="e.g. Dry Cleaning / Grocery / Dress / Shop" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
 
             <div class="grid grid-cols-2 gap-2">
@@ -927,7 +962,7 @@
 
             <div>
                 <label class="font-semibold text-gray-600">Short Details (Optional):</label>
-                <textarea id="userAdDesc" placeholder="Offer rate, size, area or phone details..." class="w-full p-2 border rounded-xl mt-1 h-14 bg-white text-gray-900"></textarea>
+                <textarea id="userAdDesc" placeholder="Offer rate, 4–9 PM timing, service area or details..." class="w-full p-2 border rounded-xl mt-1 h-14 bg-white text-gray-900"></textarea>
             </div>
 
             <div id="categorySpecificFieldsBox" class="hidden"></div>
@@ -1025,7 +1060,7 @@
             </div>
 
             <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 space-y-1.5">
-                <h4 class="font-bold text-emerald-900">🎉 Festival / Season Theme</h4>
+                <h4 class="font-bold text-emerald-900">🎉 Festival / Season Theme & Border</h4>
                 <select id="adminThemeSelect" onchange="saveAdminTheme(this.value)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                     <option value="default">🌿 Default Kerala Emerald Green</option>
                     <option value="ramadan">🌙 Ramadan & Eid Mubarak Special</option>
@@ -1054,8 +1089,8 @@
 
             <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-2">
                 <h4 class="font-bold text-amber-900">➕ Add New Simple Category</h4>
-                <input type="text" id="adminCatName" placeholder="Category Name (e.g. Dress Material)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
-                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 👗)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatName" placeholder="Category Name (e.g. Dry Cleaning)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminCatIcon" placeholder="Emoji Icon (e.g. 🧺)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <button type="button" onclick="adminAddCategory()" class="w-full bg-amber-600 text-white py-1.5 rounded-lg font-bold">Save Category Live</button>
             </div>
 
@@ -1189,7 +1224,6 @@
         let activeTheme = localStorage.getItem('mlb_active_theme') || "default";
         let autoSlideTimer = null;
         let cardAutoSlideTimer = null;
-        let screenAutoPlayObserver = null;
         let viewerMediaItems = [];
         let viewerCurrentIdx = 0;
         let viewerFillMode = true;
@@ -1272,9 +1306,12 @@
             });
             const lbl = document.getElementById('easyDetailsLabel');
             const inp = document.getElementById('easyDetailsInput');
-            if (serviceName.toLowerCase().includes('veg')) {
-                if (lbl) lbl.innerText = "Vegetables / Item List & Area:";
-                if (inp) inp.placeholder = "e.g. Tomato 2kg, Onion 2kg, Potato 1kg — Manjeri";
+            if (serviceName.toLowerCase().includes('daily') || serviceName.toLowerCase().includes('veg')) {
+                if (lbl) lbl.innerText = "Daily Needs / Grocery / Vegetable List:";
+                if (inp) inp.placeholder = "e.g. Milk, Sugar, Rice, Tomato — Manjeri";
+            } else if (serviceName.toLowerCase().includes('dry')) {
+                if (lbl) lbl.innerText = "Dry Cleaning / Garment Pickup Details:";
+                if (inp) inp.placeholder = "e.g. Shirts, sarees or bridal wear pickup in Manjeri";
             } else {
                 if (lbl) lbl.innerText = "Pickup & Drop / Time:";
                 if (inp) inp.placeholder = "e.g. Manjeri Bus Stand to Medical College now";
@@ -1285,7 +1322,7 @@
             const details = (document.getElementById('easyDetailsInput')?.value || '').trim();
             const tenDigits = (document.getElementById('easyPhoneInput')?.value || '').replace(/[^0-9]/g, '').slice(0, 10);
             if (!details) {
-                alert("Please enter pickup/drop or vegetable details.");
+                alert("Please enter pickup/drop, dry cleaning or daily needs details.");
                 return;
             }
             const fullPhone = tenDigits.length === 10 ? `91${tenDigits}` : '';
@@ -1379,7 +1416,8 @@
             }
             if (!list.length) return;
 
-            document.querySelectorAll('video.auto-screen-video').forEach(v => {
+            document.querySelectorAll('video').forEach(v => {
+                if (v.id === 'localFramePreviewVideo') return;
                 v.muted = true;
                 try { v.pause(); } catch (e) {}
             });
@@ -1400,7 +1438,7 @@
                 const waHref = buildWhatsAppUrl(targetPhone, `Manjeri Local Bazaar\nInquiry regarding video: ${item.title}`);
                 return `
                     <div data-reel-idx="${idx}" class="mlb-fs-reel-slide">
-                        <video data-fs-vid-idx="${idx}" src="${item.url}" playsinline loop muted preload="metadata" class="w-full h-full object-contain bg-black"></video>
+                        <video data-fs-vid-idx="${idx}" src="${item.url}" playsinline controls loop muted preload="metadata" class="w-full h-full object-contain bg-black"></video>
                         <div class="absolute bottom-4 left-0 right-0 px-4 pt-8 pb-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent text-white z-20">
                             <div class="max-w-md mx-auto flex justify-between items-end gap-3">
                                 <div class="min-w-0">
@@ -1466,7 +1504,6 @@
             }
             activeAudioVideoEl = null;
             if (modal) modal.classList.add('hidden');
-            initScreenVideoAutoplay();
         }
 
         function openAdminAdPreview(pendingId) {
@@ -1672,38 +1709,6 @@
             document.body.removeChild(a);
         }
 
-        function initScreenVideoAutoplay() {
-            if (screenAutoPlayObserver) {
-                screenAutoPlayObserver.disconnect();
-            }
-            if (!('IntersectionObserver' in window)) return;
-
-            screenAutoPlayObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const vid = entry.target;
-                    if (!vid || vid.tagName !== 'VIDEO') return;
-                    vid.muted = true;
-                    vid.playsInline = true;
-                    vid.loop = true;
-
-                    if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-                        const playPromise = vid.play();
-                        if (playPromise && typeof playPromise.catch === 'function') {
-                            playPromise.catch(() => {});
-                        }
-                    } else {
-                        try { vid.pause(); } catch (e) {}
-                    }
-                });
-            }, { threshold: [0, 0.5] });
-
-            document.querySelectorAll('video.auto-screen-video').forEach(vid => {
-                vid.muted = true;
-                vid.playsInline = true;
-                screenAutoPlayObserver.observe(vid);
-            });
-        }
-
         function toggleExtraPostOptions() {
             const box = document.getElementById('extraPostOptionsBox');
             const btn = document.getElementById('toggleExtraOptionsBtn');
@@ -1760,15 +1765,15 @@
 
         const categoryPhotoMap = {
             all: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=120",
+            daily_needs: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
+            services_repair: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120",
             shop: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=120",
             dress: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=120",
-            groceries: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
             mobiles_tech: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=120",
             furniture: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=120",
             vehicles: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=120",
             rooms: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120",
             gold: "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=120",
-            services_repair: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=120",
             others: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120"
         };
 
@@ -1788,23 +1793,24 @@
 
         let defaultCategories = [
             { id: 'all', name: 'All', icon: '🌟' },
+            { id: 'daily_needs', name: 'Daily Needs', icon: '🛒' },
+            { id: 'services_repair', name: 'Services', icon: '🧺' },
             { id: 'shop', name: 'Shops', icon: '🏬' },
             { id: 'dress', name: 'Dress', icon: '👗' },
-            { id: 'groceries', name: 'Grocery', icon: '🛒' },
             { id: 'mobiles_tech', name: 'Mobiles', icon: '📱' },
             { id: 'furniture', name: 'Furniture', icon: '🛋️' },
             { id: 'vehicles', name: 'Vehicles', icon: '🛺' },
             { id: 'rooms', name: 'Rooms', icon: '🏠' },
             { id: 'gold', name: 'Gold', icon: '✨' },
-            { id: 'services_repair', name: 'Services', icon: '❄️' },
             { id: 'others', name: 'More', icon: '📦' }
         ];
 
         const legacyCategoryMap = {
-            farming_seeds: 'groceries',
-            foodnonveg: 'groceries',
-            foodveg: 'groceries',
-            veg: 'groceries',
+            groceries: 'daily_needs',
+            farming_seeds: 'daily_needs',
+            foodnonveg: 'daily_needs',
+            foodveg: 'daily_needs',
+            veg: 'daily_needs',
             transport: 'vehicles',
             bus: 'vehicles',
             delivery: 'vehicles',
@@ -1814,7 +1820,7 @@
             tailors: 'dress',
             crockery: 'furniture',
             tiles: 'furniture',
-            workers: 'others',
+            workers: 'services_repair',
             jobs: 'others',
             tuition: 'others',
             books: 'others',
@@ -1832,11 +1838,12 @@
             if (!Array.isArray(list) || list.length < 2) return defaultCategories;
             return list.map(cat => {
                 if (!cat || typeof cat !== 'object') return null;
+                if (cat.id === 'groceries') return { ...cat, id: 'daily_needs', name: 'Daily Needs', icon: '🛒' };
                 return cat;
             }).filter(Boolean);
         }
 
-        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v9'));
+        let savedCats = JSON.parse(localStorage.getItem('manjeri_categories_v10'));
         let categories = normalizeCategoriesList(savedCats || defaultCategories);
 
         const malayalamKeywordMap = {
@@ -1844,10 +1851,13 @@
             'വീട്': 'rooms',
             'ഷൂസ്': 'dress',
             'ചെരുപ്പ്': 'dress',
-            'ഭക്ഷണം': 'groceries',
-            'ബിരിയാണി': 'groceries',
-            'പച്ചക്കറി': 'groceries',
-            'പഞ്ചസാര': 'groceries',
+            'ഭക്ഷണം': 'daily_needs',
+            'ബിരിയാണി': 'daily_needs',
+            'പച്ചക്കറി': 'daily_needs',
+            'പഞ്ചസാര': 'daily_needs',
+            'നിത്യോപയോഗം': 'daily_needs',
+            'ഡ്രൈ': 'services_repair',
+            'സേവനം': 'services_repair',
             'എസി': 'services_repair',
             'സോളാർ': 'services_repair',
             'മൊബൈൽ': 'mobiles_tech',
@@ -1863,20 +1873,19 @@
         };
 
         let defaultPosters = [
-            { title: "Kerala Bazaar Hub", desc: "Kerala's own 0% commission local marketplace!", phone: "", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800", badge: "FEATURED", isDefault: true },
-            { title: "Malabar Wedding Silks", desc: "Special Bazaar Offer on bridal & dress collections!", phone: "", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800", badge: "OFFER", isDefault: true },
-            { title: "Kerala Royal Caterings", desc: "Hot & Fresh Malabar Biriyani direct via WhatsApp", phone: "", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800", badge: "SPECIAL", isDefault: true }
+            { title: "Kerala Bazaar Hub", desc: "Kerala's own 0% commission local marketplace • Daily Needs & Services", phone: "", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800", badge: "FEATURED", isDefault: true },
+            { title: "Evening Offer Window (4–9 PM)", desc: "Special daily & shop offers open between 4:00 PM – 9:00 PM in Manjeri", phone: "", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800", badge: "4–9 PM OFFER", isDefault: true },
+            { title: "Dry Cleaning & Home Services", desc: "Trusted local Dry Cleaning & repair services in Manjeri", phone: "", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800", badge: "SERVICES", isDefault: true }
         ];
 
         let defaultListings = [
-            { id: 'd_shop1', category: 'shop', location: 'all', condition: 'Shop / Service', isSold: false, oldPrice: '', mapLink: '', title: 'Kerala Mobile & Provision Stock', desc: 'Tap Shop Stock to see 9-grid + full stock list, Sold tags & WhatsApp order.', phone: '', images: ['https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800'], price: 'Stock Live', views: 34, likes: 11, products: [
+            { id: 'd_daily1', category: 'daily_needs', location: 'Malappuram', condition: 'Shop / Service', isSold: false, oldPrice: '₹480', mapLink: '', title: 'Manjeri Daily Needs & Grocery Mart', desc: 'Daily essentials, milk, sugar, rice & fresh groceries • Evening offers 4:00 PM – 9:00 PM.', phone: '', images: ['https://images.unsplash.com/photo-1542838132-92c53300491e?w=800'], price: '₹399', views: 34, likes: 11 },
+            { id: 'd_srv1', category: 'services_repair', location: 'Malappuram', condition: 'Shop / Service', isSold: false, oldPrice: '', mapLink: '', title: 'Manjeri Express Dry Cleaning & Laundry', desc: 'Steam ironing, dry cleaning for sarees, suits & bridal wear • Pickup & delivery service.', phone: '', images: ['https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800'], price: 'Service Open', views: 29, likes: 14 },
+            { id: 'd_shop1', category: 'shop', location: 'all', condition: 'Shop / Service', isSold: false, oldPrice: '', mapLink: '', title: 'Kerala Mobile & Provision Stock', desc: 'Tap Shop Stock to see 9-grid + full stock list, Sold tags & WhatsApp order.', phone: '', images: ['https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800'], price: 'Stock Live', views: 28, likes: 9, products: [
                 { name: 'Redmi Note 13 (8/256)', unit: 'Piece', rate: 13999, sold: false, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400' },
-                { name: 'Galaxy A15 5G', unit: 'Piece', rate: 15499, sold: false, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400' },
                 { name: 'Sugar (Chini / പഞ്ചസാര)', unit: '1 kg', rate: 43, sold: false, img: '' },
                 { name: 'Biryani Rice (Kaima)', unit: '1 kg', rate: 92, sold: false, img: '' }
-            ]},
-            { id: 'd_gold1', category: 'gold', location: 'all', condition: 'Shop / Service', isSold: false, oldPrice: '', mapLink: '', title: 'Kerala Gold & Bridal Jewellery', desc: 'Light-weight 22K gold chains, bangles & bridal sets with low making charges.', phone: '', images: ['https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800'], price: '22K Daily Rate', views: 29, likes: 14 },
-            { id: 'd_dress1', category: 'dress', location: 'all', condition: 'New', isSold: false, oldPrice: '₹850', mapLink: '', title: 'Malabar Ladies Dress & Chudidar Collections', desc: 'New cotton chudidar sets, dress material & daily wear with Bazaar Offer.', phone: '', images: ['https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800'], price: '₹650', views: 28, likes: 9 }
+            ]}
         ];
 
         let savedListingsCache = JSON.parse(localStorage.getItem('mlb_cached_real_listings_v1') || '[]');
@@ -1903,8 +1912,8 @@
             }
             if (hint) {
                 hint.innerText = isAdminLoggedIn
-                    ? "Admin: up to 60s video & swipe feed • Users: 15s"
-                    : "Tap any reel & swipe up/down continuously (max 15s)";
+                    ? "Admin: up to 60s video • Tap to play (Saves Cloudinary bandwidth)"
+                    : "Tap any reel to play & swipe up/down (Bandwidth Saver ON)";
             }
         }
 
@@ -2090,6 +2099,8 @@
         function applySeasonalTheme(themeKey) {
             activeTheme = themeKey || 'default';
             localStorage.setItem('mlb_active_theme', activeTheme);
+            document.body.className = `bg-[#fdfbf3] text-gray-900 pb-44 theme-${activeTheme}`;
+
             const header = document.getElementById('appMainHeader');
             const bar = document.getElementById('festiveThemeBar');
             const txt = document.getElementById('festiveThemeText');
@@ -2101,19 +2112,19 @@
             if (activeTheme === 'ramadan') {
                 header.classList.add('bg-emerald-900');
                 bar.classList.remove('hidden');
-                txt.innerText = "🌙 Ramadan & Eid Special Bazaar — Kerala's Own Local App";
+                txt.innerText = "🌙 Ramadan & Eid Special Bazaar • 4–9 PM Offers";
             } else if (activeTheme === 'onam') {
                 header.classList.add('bg-amber-700');
                 bar.classList.remove('hidden');
-                txt.innerText = "🌼 Onam Harvest Festival Deals — Kerala's Own Local App";
+                txt.innerText = "🌼 Onam Harvest Festival Deals • 4–9 PM Offers";
             } else if (activeTheme === 'diwali') {
                 header.classList.add('bg-orange-800');
                 bar.classList.remove('hidden');
-                txt.innerText = "🪔 Diwali Festive Offers — Kerala's Own Local App";
+                txt.innerText = "🪔 Diwali Festive Offers • 4–9 PM Offers";
             } else if (activeTheme === 'christmas') {
                 header.classList.add('bg-red-800');
                 bar.classList.remove('hidden');
-                txt.innerText = "🎄 Christmas & New Year Bazaar — Kerala's Own Local App";
+                txt.innerText = "🎄 Christmas & New Year Bazaar • 4–9 PM Offers";
             } else {
                 header.classList.add('bg-emerald-700');
                 bar.classList.add('hidden');
@@ -2128,7 +2139,7 @@
         function formatRupeePrice(raw) {
             const str = String(raw || '').trim();
             if (!str) return '₹ Contact';
-            if (/^age\s*:/i.test(str) || /timing\s*:/i.test(str) || /daily rates/i.test(str) || /offer rates/i.test(str) || /stock live/i.test(str)) return str;
+            if (/^age\s*:/i.test(str) || /timing\s*:/i.test(str) || /daily rates/i.test(str) || /offer rates/i.test(str) || /stock live/i.test(str) || /service open/i.test(str)) return str;
             if (str.includes('₹')) return str;
             const numMatch = str.match(/^(\d[\d,]*)(.*)$/);
             if (numMatch) {
@@ -2302,9 +2313,9 @@
             if (!grid) return;
 
             const fallbackOffers = [
-                { id: 'sample_o1', title: 'Cotton Chudidar Set', oldPrice: '₹850', price: '₹599', img: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400', shop: 'Wholesale Offer — Manjeri Local Bazaar', phone: '' },
-                { id: 'sample_o2', title: 'Sugar & Grocery Combo', oldPrice: '₹480', price: '₹399', img: 'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=400', shop: 'Daily Grocery Offer — Manjeri', phone: '' },
-                { id: 'sample_o3', title: 'Malabar Biriyani Pack', oldPrice: '₹220', price: '₹160', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400', shop: 'Special Food Offer — Manjeri', phone: '' }
+                { id: 'sample_o1', title: 'Evening Offer (4–9 PM)', oldPrice: '₹850', price: '₹599', img: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400', shop: 'Special Offer (4:00 PM – 9:00 PM) — Manjeri Local Bazaar', phone: '' },
+                { id: 'sample_o2', title: 'Daily Needs Combo', oldPrice: '₹480', price: '₹399', img: 'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=400', shop: 'Daily Grocery & Essentials Offer — Manjeri', phone: '' },
+                { id: 'sample_o3', title: 'Dry Clean & Care Deal', oldPrice: '₹220', price: '₹150', img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400', shop: 'Garment Care & Service Deal — Manjeri', phone: '' }
             ];
 
             const listToShow = cachedOwnerOffers.length > 0 ? cachedOwnerOffers.slice(0, 9) : fallbackOffers;
@@ -2373,7 +2384,7 @@
                             <div class="p-1.5 space-y-0.5">
                                 <p class="font-bold text-[10px] text-gray-900 line-clamp-1">${o.title}</p>
                                 <p class="font-bold text-[10px] text-emerald-700">${oldPriceHtml}${dispPrice}</p>
-                                <p class="text-[8px] text-emerald-800 font-semibold">Tap for details →</p>
+                                <p class="text-[8px] text-emerald-800 font-semibold">4–9 PM • Tap →</p>
                             </div>
                         </div>
                     `);
@@ -2382,7 +2393,7 @@
                         <div ${isAdminLoggedIn ? 'onclick="openOwnerOfferModal()"' : ''} class="border border-dashed border-emerald-300 bg-white/70 rounded-xl h-36 flex flex-col items-center justify-center p-2 text-center ${isAdminLoggedIn ? 'cursor-pointer hover:bg-emerald-50' : ''}">
                             <span class="text-base">🎁</span>
                             <span class="text-[9px] font-bold text-emerald-800 mt-1">Offer Slot #${i + 1}</span>
-                            <span class="text-[8px] text-gray-400">${isAdminLoggedIn ? '+ Tap to Add' : 'Coming Soon'}</span>
+                            <span class="text-[8px] text-gray-400">${isAdminLoggedIn ? '+ Tap to Add' : '4:00 PM – 9:00 PM'}</span>
                         </div>
                     `);
                 }
@@ -2402,7 +2413,7 @@
             const targetPhone = getTargetWhatsAppPhone(o.phone);
             const msg = `Manjeri Local Bazaar\nManjeri Bazaar Offer Inquiry: ${o.title} (${dispPrice})`;
             const waHref = buildWhatsAppUrl(targetPhone, msg);
-            const marginNote = isAdminLoggedIn && o.margin ? `<span class="bg-amber-100 text-amber-900 text-[10px] px-2 py-0.5 rounded font-bold">${o.margin}</span>` : '';
+            const timingNote = `<span class="bg-amber-100 text-amber-900 text-[10px] px-2 py-0.5 rounded font-bold">${o.margin || 'Offer Window: 4:00 PM – 9:00 PM'}</span>`;
 
             document.getElementById('offerDetailContent').innerHTML = `
                 <div class="flex justify-between items-center pr-3">
@@ -2417,8 +2428,8 @@
                         <h3 class="font-bold text-base text-gray-900">${o.title}</h3>
                         <span class="mlb-shine-badge text-xs font-bold px-3 py-1 rounded-xl flex-shrink-0">${oldPriceHtml}${dispPrice}</span>
                     </div>
-                    ${marginNote}
-                    <p class="text-xs text-gray-700 leading-relaxed">${o.shop || 'Special limited-time deal on Manjeri Local Bazaar.'}</p>
+                    ${timingNote}
+                    <p class="text-xs text-gray-700 leading-relaxed">${o.shop || 'Special limited-time deal on Manjeri Local Bazaar (4:00 PM – 9:00 PM).'}</p>
                     <div class="pt-2 flex gap-2">
                         ${o.phone ? `<a href="tel:+${o.phone}" class="flex-1 bg-gray-100 text-gray-900 py-2.5 rounded-xl text-xs font-bold text-center border">📞 Call</a>` : ''}
                         <a href="${waHref}" target="_blank" onclick="updateInterestCounter('offer_detail')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold text-center shadow">
@@ -2437,6 +2448,7 @@
             }
             selectedOfferPhotos = [];
             document.getElementById('offerOldPriceInput').value = '';
+            document.getElementById('offerMarginInput').value = '4:00 PM – 9:00 PM';
             document.getElementById('offerPhotoPreviewList').innerHTML = '';
             document.getElementById('offerPhoneInput').value = formatTenDigitForInput(adminAlertPhone);
             document.getElementById('ownerOfferModal').classList.remove('hidden');
@@ -2465,12 +2477,12 @@
             const title = document.getElementById('offerTitleInput').value.trim();
             const oldPriceRaw = document.getElementById('offerOldPriceInput').value.trim();
             const price = formatRupeePrice(document.getElementById('offerPriceInput').value.trim() || "500");
-            const margin = document.getElementById('offerMarginInput').value.trim() || "";
-            const shop = document.getElementById('offerShopInput').value.trim() || "Special Offer — Manjeri Local Bazaar";
+            const margin = document.getElementById('offerMarginInput').value.trim() || "4:00 PM – 9:00 PM";
+            const shop = document.getElementById('offerShopInput').value.trim() || "Special Offer (4:00 PM – 9:00 PM) — Manjeri Local Bazaar";
             const phone = sanitizePhone(document.getElementById('offerPhoneInput').value.trim() || adminAlertPhone);
 
             if (!title) {
-                alert("Enter offer title (e.g. Chudidar Set ₹500)");
+                alert("Enter offer title (e.g. Evening Offer ₹500)");
                 return;
             }
 
@@ -3204,7 +3216,7 @@
                             <span class="text-[10px] text-gray-500">${v.phone ? '📞 +' + v.phone : ''}</span>
                         </div>
                         <div class="mlb-fine-video-line bg-black">
-                            <video src="${v.url}" controls muted playsinline class="w-full h-56 object-cover"></video>
+                            <video src="${v.url}" controls muted playsinline preload="none" class="w-full h-56 object-cover"></video>
                         </div>
                         <div class="flex flex-wrap gap-1.5 pt-1">
                             <button type="button" onclick="approveVideoReel('${v.id}')" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg font-bold">✅ Approve</button>
@@ -3262,6 +3274,7 @@
             }
         }
 
+        // Bandwidth-safe: NO autoplay on feed videos; opens full player on tap
         function renderApprovedReels() {
             syncAdminRoleUI();
             const container = document.getElementById('approvedReelsContainer');
@@ -3292,7 +3305,7 @@
                     <div class="mlb-reel-swipe-item bg-white mlb-premium-card rounded-2xl overflow-hidden">
                         <div class="flex justify-between items-center pr-3">
                             <span class="mlb-brand-tag">Manjeri Local Bazaar</span>
-                            <button type="button" onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="text-[10px] font-bold text-emerald-800">⛶ Swipe Player</button>
+                            <button type="button" onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="text-[10px] font-bold text-emerald-800">▶ Play Reel</button>
                         </div>
                         <div class="p-2.5 space-y-2">
                             <div class="flex justify-between items-center gap-1">
@@ -3307,13 +3320,10 @@
                                     <a href="${waHref}" target="_blank" onclick="updateInterestCounter('reel_wa')" class="bg-emerald-600 text-white text-[10px] px-2.5 py-1 rounded-lg font-bold">WhatsApp</a>
                                 </div>
                             </div>
-                            <div class="mlb-fine-video-line mlb-poster-bg">
-                                <div onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="relative cursor-pointer overflow-hidden">
-                                    <video src="${v.url}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-72 object-cover"></video>
-                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow">
-                                        🎬 Tap to Open & Swipe
-                                    </div>
-                                </div>
+                            <div onclick="openFullScreenReel('${safeUrl}', '${safeTitle}', '${v.phone || ''}', '${v.id}')" class="mlb-fine-video-line mlb-poster-bg h-52 flex flex-col items-center justify-center text-white cursor-pointer relative px-4 text-center">
+                                <div class="w-12 h-12 rounded-full bg-emerald-600/90 flex items-center justify-center text-xl shadow-lg mb-2">▶</div>
+                                <p class="text-xs font-bold truncate max-w-full">${v.title}</p>
+                                <span class="text-[10px] text-emerald-200 mt-1">Tap to load & play (Saves Bandwidth)</span>
                             </div>
                             <div class="flex justify-between items-center pt-1 text-xs text-gray-600">
                                 <span class="font-semibold">👁️ ${viewsCount} Views</span>
@@ -3325,7 +3335,6 @@
                     </div>
                 `;
             }).join('');
-            initScreenVideoAutoplay();
         }
 
         function toggleMaveliSpeech() {
@@ -3390,9 +3399,9 @@
 
         function buildMaveliReply(q) {
             if (maveliLang === 'ml') {
-                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. കടകൾ, ഡ്രസ്സ്, മൊബൈൽ, ബിരിയാണി, റൂം, ഓട്ടോ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
+                return "🙏 <b>നമസ്കാരം!</b> ഞാൻ <b>മാവേലി AI</b> ആണ്. നിത്യോപയോഗം (Daily Needs), ഡ്രൈ ക്ലീനിംഗ്/സേവനങ്ങൾ, കടകൾ, ഓഫറുകൾ (4 PM – 9 PM) എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.";
             }
-            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Ask me about Kerala shops, dress materials, mobiles, Biryani, Rooms, Auto, or Furniture!";
+            return "🙏 <b>Namaskaram!</b> I am <b>Maveli AI</b>. Ask me about Daily Needs, Dry Cleaning & Services, Shops, or 4:00 PM – 9:00 PM Offers!";
         }
 
         function compressImageToBase64(file, callback) {
@@ -3520,7 +3529,7 @@
                 if (m.type === 'video') {
                     return `
                         <div class="w-full h-full flex-shrink-0 snap-center flex items-center justify-center bg-black">
-                            <video src="${m.src}" controls muted autoplay playsinline class="w-full h-full object-contain"></video>
+                            <video src="${m.src}" controls muted playsinline preload="metadata" class="w-full h-full object-contain"></video>
                         </div>
                     `;
                 }
@@ -3605,7 +3614,7 @@
 
         function updateCardImageCounter(listingId, activeIdx, totalCount) {
             const badge = document.getElementById(`card-img-badge-${listingId}`);
-            if (badge) badge.innerText = `🎬 ${activeIdx + 1}/${totalCount} • Full View`;
+            if (badge) badge.innerText = `📷 ${activeIdx + 1}/${totalCount} • Full View`;
             for (let i = 0; i < totalCount; i++) {
                 const dot = document.getElementById(`card-dot-${listingId}-${i}`);
                 if (dot) {
@@ -3962,7 +3971,7 @@
         }
 
         function saveCategoryOrderNow(showMsg = false) {
-            try { localStorage.setItem('manjeri_categories_v9', JSON.stringify(categories)); } catch (e) {}
+            try { localStorage.setItem('manjeri_categories_v10', JSON.stringify(categories)); } catch (e) {}
             db.ref('settings/categoriesOrder').set(categories).then(() => {
                 if (showMsg) alert("Category order saved live on all phones!");
             }).catch(() => {
@@ -4246,7 +4255,7 @@
                 const remoteOrder = snapshot.val();
                 if (Array.isArray(remoteOrder) && remoteOrder.length >= 2) {
                     categories = normalizeCategoriesList(remoteOrder);
-                    try { localStorage.setItem('manjeri_categories_v9', JSON.stringify(categories)); } catch (e) {}
+                    try { localStorage.setItem('manjeri_categories_v10', JSON.stringify(categories)); } catch (e) {}
                     renderCategoriesBar();
                     renderCategoryDropdowns();
                     if (!document.getElementById('adminApprovalModal').classList.contains('hidden')) {
@@ -4789,12 +4798,12 @@
                        </div>`
                     : '';
 
+                // Bandwidth-safe tap-to-open video card (no background auto-download)
                 const videoSlidesHtml = vidList.map((vUrl, vIdx) => `
-                    <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-52 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer">
-                        <video src="${vUrl}" autoplay muted loop playsinline preload="metadata" class="auto-screen-video w-full h-full object-cover"></video>
-                        <div class="absolute bottom-1.5 right-2 bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-                            🎬 Tap (${vIdx + 1}/${vidList.length})
-                        </div>
+                    <div onclick="openFullScreenReel('${String(vUrl).replace(/'/g, "\\'")}', '${String(item.title || '').replace(/'/g, "\\'")}', '${item.phone || ''}')" class="w-full h-52 mlb-poster-bg flex-shrink-0 snap-center relative cursor-pointer flex flex-col items-center justify-center text-white px-4 text-center">
+                        <div class="w-11 h-11 rounded-full bg-emerald-600/90 flex items-center justify-center text-lg shadow mb-1.5">▶</div>
+                        <span class="text-[11px] font-bold">Ad Video (${vIdx + 1}/${vidList.length})</span>
+                        <span class="text-[9px] text-emerald-200 mt-0.5">Tap to play (Saves bandwidth)</span>
                     </div>
                 `).join('');
 
@@ -4803,7 +4812,7 @@
                 `).join('');
 
                 const topBadgeText = hasVideo
-                    ? `🎬 ${1}/${totalSlides} • Slide Video`
+                    ? `🎬 ${1}/${totalSlides} • Tap Video`
                     : `📷 ${1}/${totalSlides} • Full View`;
 
                 const shopRatePreviewHtml = isShopCard && Array.isArray(item.products) && item.products.length > 0
@@ -4823,6 +4832,7 @@
 
                 return `
                     <div class="mlb-premium-card mlb-card-accent rounded-2xl overflow-hidden">
+                        <div class="mlb-festive-frame-strip"></div>
                         <div class="flex justify-between items-center pr-2 bg-emerald-50/50">
                             <span class="mlb-brand-tag">Manjeri Local Bazaar</span>
                             <div class="flex items-center gap-1">
@@ -4877,7 +4887,6 @@
 
             container.innerHTML = htmlChunks.join('');
             startCardAutoSliders();
-            initScreenVideoAutoplay();
         }
 
         function filterCategory(cat) {
