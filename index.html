@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23047857'/%3E%3Ctext x='256' y='325' font-family='Arial,sans-serif' font-size='260' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23047857'/%3E%3Ctext x='256' y='325' font-family='Arial,sans-serif' font-size='260' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22Manjeri%20Local%20Bazaar%22%2C%22short_name%22%3A%22Manjeri%20Bazaar%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fdfbf3%22%2C%22theme_color%22%3A%22%23047857%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520rx%3D%2527108%2527%2520fill%3D%2527%2523047857%2527%2F%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527325%2527%2520font-family%3D%2527Arial%2Csans-serif%2527%2520font-size%3D%2527260%2527%2520font-weight%3D%2527bold%2527%2520fill%3D%2527%2523f59e0b%2527%2520text-anchor%3D%2527middle%2527%3EM%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
+    <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22Manjeri%20Local%20Bazaar%22%2C%22short_name%22%3A%22Manjeri%20Bazaar%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fdfbf3%22%2C%22theme_color%22%3A%22%23047857%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520512%2520512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520rx%3D%2527108%2527%2520fill%3D%2527%2523047857%2527%2F%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527325%2527%2520font-family%3D%2527Arial%2Csans-serif%2527%2520font-size%3D%2527260%2527%2520font-weight%3D%2527bold%2527%2520fill%3D%2527%2523f59e0b%2527%2520text-anchor%3D%2527middle%2527%3EM%3C%2Ftext%3E%3C/svg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <link rel="preconnect" href="https://www.gstatic.com">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -50,11 +50,11 @@
         }
         @media (min-width: 768px) {
             .mlb-page-shell {
-                max-width: 64rem;
+                max-width: 76rem;
             }
             #listingsContainer {
                 display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 1rem;
                 align-items: start;
             }
@@ -66,6 +66,11 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 1rem;
                 align-items: start;
+            }
+        }
+        @media (min-width: 1200px) {
+            #listingsContainer {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
             }
         }
 
@@ -205,37 +210,35 @@
             flex-shrink: 0;
         }
 
-        /* Half-Screen Sheet & Mini Windows */
-        .mlb-half-sheet-backdrop {
+        /* Top Half-Screen Poster View + Brand Ads Below */
+        .mlb-top-half-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.58);
+            background: rgba(0, 0, 0, 0.65);
             z-index: 99990;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-        }
-        .mlb-half-sheet-panel {
-            width: 100%;
-            max-width: 28rem;
-            height: 64vh;
-            max-height: 64dvh;
-            background: #fdfbf3;
-            border-top-left-radius: 1.25rem;
-            border-top-right-radius: 1.25rem;
-            border-top: 3px solid #047857;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
-        @media (min-width: 768px) {
-            .mlb-half-sheet-panel {
-                max-width: 42rem;
-            }
+        .mlb-top-half-poster-box {
+            width: 100%;
+            height: 50vh;
+            height: 50dvh;
+            max-width: 48rem;
+            margin: 0 auto;
+            background: #0f172a;
+            position: relative;
+            flex-shrink: 0;
+            border-bottom: 3px solid #10b981;
         }
-        .mlb-half-sheet-scroll {
+        .mlb-bottom-half-ads-box {
             flex: 1;
+            width: 100%;
+            max-width: 48rem;
+            margin: 0 auto;
+            background: #fdfbf3;
+            border-top-left-radius: 1.1rem;
+            border-top-right-radius: 1.1rem;
             overflow-y: auto;
             padding: 0.75rem;
             overscroll-behavior: contain;
@@ -245,6 +248,11 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.6rem;
+        }
+        @media (min-width: 768px) {
+            .mlb-mini-windows-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
         .mlb-mini-window-card {
             background: #ffffff;
@@ -390,7 +398,7 @@
                         <span class="text-base">📅</span>
                         <div>
                             <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
-                            <p class="text-[11px] font-semibold text-amber-800">Dec 12, 2026 | Dhanu 27</p>
+                            <p class="text-[11px] font-semibold text-amber-800">Dec 14, 2026 | Dhanu 29</p>
                         </div>
                     </div>
                     <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">View</span>
@@ -401,6 +409,7 @@
                     <button type="button" onclick="filterCategory('daily_needs'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🛒</span> Daily Needs / നിത്യോപയോഗം</button>
                     <button type="button" onclick="filterCategory('services_repair'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🧺</span> Services & Dry Clean / സേവനങ്ങൾ</button>
                     <button type="button" onclick="openEasyRequestModal(); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-amber-50 text-left"><span>⚡</span> Easy Request (Auto/Taxi/Bus/Veg)</button>
+                    <button type="button" onclick="filterCategory('vehicles'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🛺</span> Nearby Auto (~1 km) / വാഹനങ്ങൾ</button>
                     <button type="button" onclick="openGoogleStreetView('Manjeri Town & Nilambur Road', ''); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🗺️</span> Google Maps & Street View</button>
                     <button type="button" onclick="openOffersGridPage(); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🎁</span> Today's 9 Offers (4–9 PM)</button>
                     <button type="button" onclick="filterCategory('furniture'); switchTab('home'); closeDrawerMenu();" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 text-left"><span>🛋️</span> Furniture / ഫർണിച്ചർ</button>
@@ -439,7 +448,7 @@
         <div class="relative flex items-center gap-1.5">
             <div class="relative flex-1 min-w-0">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
-                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search shop, daily needs, dry clean, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-1.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-2xs focus:outline-emerald-600">
+                <input type="text" id="searchInput" oninput="searchListings()" placeholder="Search shop, daily needs, auto, പഞ്ചസാര..." class="w-full pl-9 pr-3 py-1.5 bg-white text-gray-900 border border-emerald-200 rounded-xl text-xs shadow-2xs focus:outline-emerald-600">
             </div>
             <button type="button" id="topPostAdBtn" onclick="openPostAdModal()" class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white px-3 py-1.5 rounded-xl flex items-center justify-center gap-1 shadow text-xs font-bold flex-shrink-0 cursor-pointer">
                 <span>➕</span> <span>Post Ad</span>
@@ -447,6 +456,58 @@
             <button type="button" onclick="startVoiceSearch()" title="Search by Voice (Mic)" class="bg-emerald-600 hover:bg-emerald-700 text-white w-8 h-8 rounded-xl flex items-center justify-center shadow text-sm flex-shrink-0">
                 🎙️
             </button>
+        </div>
+
+        <!-- Privacy-Safe ~1 km Nearby Online Auto / Driver Finder -->
+        <div id="nearbyAutoBox" class="mlb-premium-card bg-gradient-to-r from-emerald-50 via-white to-amber-50/70 rounded-2xl p-2.5 space-y-2 text-xs">
+            <div class="flex justify-between items-center gap-2 flex-wrap">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="mlb-shine-badge text-[9px] font-bold px-2 py-0.5 rounded-full">🛺 ~1 km Nearby Autos</span>
+                        <span id="nearbyAutoStatusBadge" class="text-[10px] font-bold text-emerald-800">Opt-in Online Only</span>
+                    </div>
+                    <p id="nearbyAutoSubText" class="text-[10px] text-gray-600 mt-0.5">Only available connected drivers within ~1 km appear; offline or distant drivers stay hidden.</p>
+                </div>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button type="button" onclick="refreshNearbyAutosByLocation()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow">
+                        📍 Near Me
+                    </button>
+                    <button type="button" onclick="toggleDriverOptInPanel()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[10px] font-bold px-2 py-1 rounded-lg">
+                        Driver Duty
+                    </button>
+                </div>
+            </div>
+
+            <div id="driverOptInPanel" class="hidden bg-white border border-emerald-300 rounded-xl p-2.5 space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-[11px] text-emerald-950">🛺 Driver Opt-In (~1 km Privacy-Safe Share)</span>
+                    <button type="button" onclick="toggleDriverOptInPanel()" class="text-gray-400 font-bold text-xs">✕</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <input type="text" id="driverNameInput" placeholder="Driver Name" class="p-1.5 border rounded-lg text-xs">
+                    <input type="text" id="driverStandInput" placeholder="Stand / Area (e.g. Manjeri)" class="p-1.5 border rounded-lg text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <div class="phone-91-wrap">
+                        <span class="phone-91-prefix">+91</span>
+                        <input type="tel" id="driverPhoneInput" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8075358585" class="w-full p-1.5 text-xs focus:outline-none">
+                    </div>
+                    <select id="driverOnlineSelect" class="p-1.5 border rounded-lg text-xs bg-white font-semibold">
+                        <option value="online">🟢 Available / Online</option>
+                        <option value="offline">⚪ Offline (Hidden)</option>
+                    </select>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" onclick="saveDriverOptInStatus()" class="flex-1 bg-emerald-700 text-white py-1.5 rounded-lg font-bold text-[11px]">
+                        Save Duty Status
+                    </button>
+                    <button type="button" onclick="removeMyDriverEntry()" class="bg-red-50 text-red-700 border border-red-200 px-2.5 py-1.5 rounded-lg font-bold text-[11px]">
+                        Remove
+                    </button>
+                </div>
+            </div>
+
+            <div id="nearbyAutoList" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
         </div>
 
         <!-- Gold Rate Strip (Shown only when Gold category is active) -->
@@ -669,17 +730,25 @@
         </div>
     </div>
 
-    <!-- Half-Screen Featured Poster Sheet + Mini Windows Modal -->
-    <div id="mlbFeaturedHalfSheet" onclick="if(event.target===this) closeFeaturedHalfSheet();" class="mlb-half-sheet-backdrop hidden">
-        <div class="mlb-half-sheet-panel" onclick="event.stopPropagation()">
-            <div class="flex justify-between items-center px-3.5 py-2.5 bg-emerald-800 text-white">
-                <div class="min-w-0">
-                    <p id="mlbSheetBrandTitle" class="font-bold text-xs truncate">Featured Shop</p>
-                    <p id="mlbSheetSubCaption" class="text-[10px] text-emerald-200 truncate">Scroll mini windows below • Tap any flyer for full view</p>
+    <!-- Top Half-Screen Poster View + Brand Ads Below -->
+    <div id="mlbFeaturedHalfSheet" onclick="if(event.target===this) closeFeaturedHalfSheet();" class="mlb-top-half-backdrop hidden">
+        <div class="mlb-top-half-poster-box" onclick="event.stopPropagation()">
+            <img id="mlbTopHalfPosterImg" src="" alt="Poster" class="w-full h-full object-cover">
+            <div class="absolute inset-x-0 top-0 p-2.5 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent text-white">
+                <div class="min-w-0 pr-2">
+                    <p id="mlbSheetBrandTitle" class="font-bold text-xs truncate">Featured Brand</p>
+                    <p id="mlbSheetSubCaption" class="text-[10px] text-emerald-200 truncate">Top half poster • Brand ads below</p>
                 </div>
-                <button type="button" onclick="closeFeaturedHalfSheet()" class="bg-white/20 hover:bg-white/30 text-white w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center flex-shrink-0">✕</button>
+                <button type="button" onclick="closeFeaturedHalfSheet()" class="bg-black/70 hover:bg-black text-white w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center border border-white/30 flex-shrink-0">✕</button>
             </div>
-            <div id="mlbHalfSheetBody" class="mlb-half-sheet-scroll space-y-3"></div>
+            <div id="mlbTopHalfPosterCaption" class="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-black/85 via-black/45 to-transparent text-white flex justify-between items-end gap-2"></div>
+        </div>
+        <div class="mlb-bottom-half-ads-box space-y-2.5" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center">
+                <p id="mlbBrandAdsHeading" class="text-[11px] font-bold text-emerald-950 uppercase">Brand Ads & Items Below:</p>
+                <span id="mlbBrandAdsCount" class="text-[10px] font-bold text-emerald-700"></span>
+            </div>
+            <div id="mlbHalfSheetBody" class="mlb-mini-windows-grid"></div>
         </div>
     </div>
 
@@ -716,11 +785,11 @@
         </div>
     </div>
 
-    <!-- Edit Listing Modal -->
+    <!-- Edit Listing Modal (Includes Admin Views Editor & Expiry Timer) -->
     <div id="editListingModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
         <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-2.5 max-h-[88vh] overflow-y-auto text-xs pb-6">
             <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-bold text-emerald-900">✏️ Edit Ad / Offer / Status</h3>
+                <h3 class="font-bold text-emerald-900">✏️ Edit Ad / Views / Status</h3>
                 <button type="button" onclick="closeEditListingModal()" class="text-gray-400 font-bold">✕</button>
             </div>
             <div>
@@ -736,6 +805,10 @@
                     <label class="font-semibold text-gray-600">Offer / Current Rate:</label>
                     <input type="text" id="editItemPrice" placeholder="e.g. ₹10,500" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
                 </div>
+            </div>
+            <div id="editAdminViewsBox" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2 space-y-1">
+                <label class="font-bold text-amber-950 block text-[11px]">👁️ Admin Edit Views Count (Persistent):</label>
+                <input type="number" id="editItemViewsInput" min="0" placeholder="e.g. 1250" class="w-full p-1.5 border rounded-lg bg-white text-gray-900 font-bold">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -814,7 +887,7 @@
                 <label class="font-semibold text-gray-600">WhatsApp Number (+91 Fixed):</label>
                 <div class="phone-91-wrap mt-1">
                     <span class="phone-91-prefix">+91</span>
-                    <input type="tel" id="offerPhoneInput" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8137008484" class="w-full p-2 text-xs bg-white text-gray-900 focus:outline-none">
+                    <input type="tel" id="offerPhoneInput" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8075358585" class="w-full p-2 text-xs bg-white text-gray-900 focus:outline-none">
                 </div>
             </div>
             <div>
@@ -864,7 +937,7 @@
                 <label class="font-semibold text-gray-600">WhatsApp / Phone Number (+91 Fixed):</label>
                 <div class="phone-91-wrap mt-1">
                     <span class="phone-91-prefix">+91</span>
-                    <input type="tel" id="reelPhoneInput" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8137008484" class="w-full p-2 text-xs bg-white text-gray-900 focus:outline-none">
+                    <input type="tel" id="reelPhoneInput" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8075358585" class="w-full p-2 text-xs bg-white text-gray-900 focus:outline-none">
                 </div>
             </div>
 
@@ -962,11 +1035,11 @@
             <div class="space-y-2 text-gray-700">
                 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                     <p class="font-bold text-amber-900">🇬🇧 Gregorian Date:</p>
-                    <p>Saturday, December 12, 2026</p>
+                    <p>Monday, December 14, 2026</p>
                 </div>
                 <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                     <p class="font-bold text-amber-900">🌴 Malayalam Era (Kollavarsham):</p>
-                    <p>Dhanu 27, 1202</p>
+                    <p>Dhanu 29, 1202</p>
                 </div>
                 <div class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">
                     <p class="font-bold text-emerald-900">🕌 Hijri Date (Islamic Calendar):</p>
@@ -1035,7 +1108,7 @@
         </div>
     </div>
 
-    <!-- Fast & Simple Post Ad Modal (+91 Fixed) -->
+    <!-- Fast & Simple Post Ad Modal (+91 Fixed + Expiry Timer) -->
     <div id="postAdModal" class="fixed inset-0 bg-black/60 z-[99999] hidden flex items-center justify-center p-4">
         <div class="bg-white text-gray-900 rounded-2xl max-w-sm w-full p-4 shadow-xl space-y-2.5 max-h-[88vh] overflow-y-auto text-xs pb-6">
             <div class="flex justify-between items-center border-b pb-2">
@@ -1096,7 +1169,7 @@
                     <label class="font-semibold text-gray-600">WhatsApp (+91):</label>
                     <div class="phone-91-wrap mt-1">
                         <span class="phone-91-prefix">+91</span>
-                        <input type="tel" id="userAdPhone" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8137008484" class="w-full p-2 text-xs bg-white text-gray-900 focus:outline-none">
+                        <input type="tel" id="userAdPhone" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8075358585" class="w-full p-2 text-xs bg-white text-gray-900 focus:outline-none">
                     </div>
                 </div>
             </div>
@@ -1112,6 +1185,20 @@
             </div>
 
             <div id="categorySpecificFieldsBox" class="hidden"></div>
+
+            <div class="bg-amber-50 border border-amber-300 rounded-xl p-2 space-y-1">
+                <label class="font-bold text-amber-950 block text-[11px]">⏳ Ad Auto-Expiry Timer:</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="postAdExpiryMode" onchange="togglePostAdCustomDays()" class="p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                        <option value="none">No Auto-Expiry</option>
+                        <option value="4to9pm">4:00 PM – 9:00 PM Today</option>
+                        <option value="24h">24 Hours (1 Day)</option>
+                        <option value="custom">Custom Days</option>
+                        <option value="30d">30 Days (1 Month)</option>
+                    </select>
+                    <input type="number" id="postAdCustomDays" min="1" max="365" value="7" placeholder="Days" class="hidden p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                </div>
+            </div>
 
             <button type="button" onclick="toggleExtraPostOptions()" id="toggleExtraOptionsBtn" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-1.5 rounded-xl font-bold text-[11px]">
                 + Optional: District, Old Rate & Street View Link
@@ -1191,9 +1278,10 @@
                 </button>
             </div>
 
-            <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 space-y-1.5">
-                <h4 class="font-bold text-emerald-900">📊 Interest & Visit Overview</h4>
-                <div class="grid grid-cols-2 gap-2 text-center pt-1">
+            <!-- Advertiser Reach Summary & Admin Visits Editor -->
+            <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 space-y-2">
+                <h4 class="font-bold text-emerald-900">📊 Advertiser Reach & Visits Editor</h4>
+                <div class="grid grid-cols-2 gap-2 text-center">
                     <div class="bg-white p-2 rounded-lg border border-emerald-100">
                         <p class="text-[10px] text-gray-500">Today Visits</p>
                         <p class="text-sm font-bold text-emerald-800" id="adminTodayVisits">0</p>
@@ -1202,6 +1290,14 @@
                         <p class="text-[10px] text-gray-500">Total Interest Clicks</p>
                         <p class="text-sm font-bold text-emerald-700" id="adminTotalInterest">0</p>
                     </div>
+                </div>
+                <div class="bg-white p-2 rounded-lg border border-emerald-200 text-[10px] text-emerald-950 flex justify-between items-center">
+                    <span><b>Active Ads:</b> <span id="reachActiveAdsCount">0</span></span>
+                    <span><b>Total Ad Views:</b> <span id="reachTotalViewsCount">0</span></span>
+                </div>
+                <div class="flex gap-1.5 items-center pt-1">
+                    <input type="number" id="adminSetVisitsInput" min="0" placeholder="Set Today Visits" class="flex-1 p-1.5 border rounded-lg bg-white text-gray-900 text-xs">
+                    <button type="button" onclick="saveAdminTodayVisits()" class="bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold text-[10px]">Set Visits</button>
                 </div>
             </div>
 
@@ -1221,7 +1317,7 @@
                 <div class="flex gap-1.5 items-center">
                     <div class="phone-91-wrap flex-1">
                         <span class="phone-91-prefix">+91</span>
-                        <input type="tel" id="adminAlertPhoneInput" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8137008484" class="w-full p-1.5 text-xs bg-white text-gray-900 focus:outline-none">
+                        <input type="tel" id="adminAlertPhoneInput" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8075358585" class="w-full p-1.5 text-xs bg-white text-gray-900 focus:outline-none">
                     </div>
                     <button type="button" onclick="saveAdminAlertPhone()" class="bg-emerald-700 text-white px-3 py-2 rounded-lg font-bold">Save</button>
                 </div>
@@ -1248,11 +1344,11 @@
 
             <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 space-y-2 mt-2">
                 <h4 class="font-bold text-emerald-900">🌟 Add Full-Image Featured Banner</h4>
-                <input type="text" id="adminPosterTitle" placeholder="Poster Title (e.g. Rajadhani Furniture Manjeri)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminPosterTitle" placeholder="Poster Title (e.g. Budget / Rajadhani Furniture)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <input type="text" id="adminPosterDesc" placeholder="Description / Offer" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <div class="phone-91-wrap">
                     <span class="phone-91-prefix">+91</span>
-                    <input type="tel" id="adminPosterPhone" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8137008484" class="w-full p-1.5 text-xs bg-white text-gray-900 focus:outline-none">
+                    <input type="tel" id="adminPosterPhone" maxlength="10" oninput="enforceTenDigitPhone(this)" placeholder="8075358585" class="w-full p-1.5 text-xs bg-white text-gray-900 focus:outline-none">
                 </div>
                 <input type="text" id="adminPosterBadge" placeholder="Badge Text (e.g. FEATURED)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900" value="FEATURED">
                 
@@ -1330,7 +1426,7 @@
         </div>
     </nav>
 
-    <!-- JavaScript & Firebase + Cloudinary + New Features Logic -->
+    <!-- JavaScript & Firebase + Cloudinary + Persistent Views/Expiry/1km Auto/Half-Screen Poster Logic -->
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyAoR6XBi3InYe-cGkkyGRLGBX6MmqKhWbo",
@@ -1353,7 +1449,8 @@
         const MAX_AD_VIDEO_SECONDS = 15;
         const MAX_AD_VIDEOS_COUNT = 2;
         const MLB_CHANNEL_URL = "https://www.youtube.com/@MYMANJERILOCALBAZAAR";
-        const MLB_DEFAULT_CONTACT = "8137008484";
+        const MLB_DEFAULT_CONTACT = "8075358585";
+        const NEARBY_RADIUS_KM = 1.0;
 
         let currentUser = localStorage.getItem('manjeri_user') || null;
         const SUPER_ADMIN = "uddinr20@gmail.com";
@@ -1391,6 +1488,8 @@
         let expiryRecords = JSON.parse(localStorage.getItem('mlb_expiry_records_v1') || '{}');
         let tuitionClasses = JSON.parse(localStorage.getItem('mlb_tuition_classes_v1') || '[]');
         let zeroBwEmbeds = JSON.parse(localStorage.getItem('mlb_zero_bw_embeds_v1') || '[]');
+        let optInDrivers = JSON.parse(localStorage.getItem('mlb_opt_in_drivers_v1') || '[]');
+        let userCurrentCoords = JSON.parse(localStorage.getItem('mlb_user_coords_v1') || '{"lat":11.1201,"lng":76.1190}');
         let sheetFullViewItems = [];
         let likedIds = JSON.parse(localStorage.getItem('mlb_liked_ids_v1') || '[]');
         let viewedIds = JSON.parse(localStorage.getItem('mlb_viewed_ids_v1') || '[]');
@@ -1411,6 +1510,30 @@
             todayVisits: parseInt(localStorage.getItem('mlb_today_visits') || '0', 10),
             interestClicks: parseInt(localStorage.getItem('mlb_interest_clicks') || '0', 10)
         };
+
+        if (!optInDrivers.length) {
+            optInDrivers = [
+                {
+                    id: "drv_demo_1",
+                    name: "Manjeri Stand Auto #01",
+                    stand: "Manjeri Bus Stand (~0.4 km)",
+                    phone: "918075358585",
+                    online: true,
+                    lat: 11.1215,
+                    lng: 76.1202
+                },
+                {
+                    id: "drv_demo_2",
+                    name: "Kacheri Padi Auto #04",
+                    stand: "Kacheri Padi (~0.7 km)",
+                    phone: "918075358585",
+                    online: true,
+                    lat: 11.1172,
+                    lng: 76.1165
+                }
+            ];
+            localStorage.setItem('mlb_opt_in_drivers_v1', JSON.stringify(optInDrivers));
+        }
 
         if (!tuitionClasses.length) {
             tuitionClasses = [
@@ -1440,11 +1563,11 @@
             zeroBwEmbeds = [
                 {
                     id: "emb_1",
-                    title: "Manjeri Local Bazaar Official Channel",
+                    title: "Manjeri Local Bazaar Official Channel (@MYMANJERILOCALBAZAAR)",
                     platform: "youtube",
                     url: MLB_CHANNEL_URL,
                     embedUrl: "",
-                    note: "Zero website bandwidth • @MYMANJERILOCALBAZAAR"
+                    note: "Zero website bandwidth • Contact: 8075358585"
                 }
             ];
             localStorage.setItem('mlb_zero_bw_embeds_v1', JSON.stringify(zeroBwEmbeds));
@@ -1475,8 +1598,140 @@
             return digits;
         }
 
+        // Privacy-Safe ~1 km Nearby Auto Finder (Only Opt-In Online Drivers Within ~1 km)
+        function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+            if (![lat1, lon1, lat2, lon2].every(n => typeof n === 'number' && !Number.isNaN(n))) return 999;
+            const toRad = d => (d * Math.PI) / 180;
+            const R = 6371;
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function toggleDriverOptInPanel() {
+            const panel = document.getElementById('driverOptInPanel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            const pInp = document.getElementById('driverPhoneInput');
+            if (pInp && !pInp.value) pInp.value = formatTenDigitForInput(adminAlertPhone);
+        }
+
+        function refreshNearbyAutosByLocation() {
+            const sub = document.getElementById('nearbyAutoSubText');
+            if (!navigator.geolocation) {
+                renderNearbyAutosList();
+                return;
+            }
+            if (sub) sub.innerText = "Checking your ~1 km area (privacy-safe) for online connected autos...";
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    userCurrentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                    localStorage.setItem('mlb_user_coords_v1', JSON.stringify(userCurrentCoords));
+                    renderNearbyAutosList();
+                },
+                () => {
+                    renderNearbyAutosList();
+                },
+                { enableHighAccuracy: false, timeout: 7000 }
+            );
+        }
+
+        function saveDriverOptInStatus() {
+            const name = (document.getElementById('driverNameInput')?.value || '').trim();
+            const stand = (document.getElementById('driverStandInput')?.value || '').trim();
+            const tenDigits = (document.getElementById('driverPhoneInput')?.value || '').replace(/[^0-9]/g, '').slice(0, 10);
+            const isOnline = (document.getElementById('driverOnlineSelect')?.value || 'online') === 'online';
+
+            if (!name || tenDigits.length !== 10) {
+                alert("Enter driver name and valid 10-digit phone number.");
+                return;
+            }
+            const phoneFull = `91${tenDigits}`;
+            const drvObj = {
+                id: "drv_" + phoneFull,
+                name,
+                stand: stand || "Manjeri (~0.5 km)",
+                phone: phoneFull,
+                online: isOnline,
+                lat: userCurrentCoords.lat,
+                lng: userCurrentCoords.lng
+            };
+
+            optInDrivers = optInDrivers.filter(d => d.id !== drvObj.id);
+            optInDrivers.unshift(drvObj);
+            localStorage.setItem('mlb_opt_in_drivers_v1', JSON.stringify(optInDrivers));
+            db.ref(`opt_in_drivers/${drvObj.id}`).set(drvObj).catch(() => {});
+            renderNearbyAutosList();
+            toggleDriverOptInPanel();
+        }
+
+        function removeMyDriverEntry() {
+            const tenDigits = (document.getElementById('driverPhoneInput')?.value || '').replace(/[^0-9]/g, '').slice(0, 10);
+            const drvId = tenDigits.length === 10 ? `drv_91${tenDigits}` : null;
+            if (!drvId) return;
+            optInDrivers = optInDrivers.filter(d => d.id !== drvId);
+            localStorage.setItem('mlb_opt_in_drivers_v1', JSON.stringify(optInDrivers));
+            db.ref(`opt_in_drivers/${drvId}`).remove().catch(() => {});
+            renderNearbyAutosList();
+            toggleDriverOptInPanel();
+        }
+
+        function renderNearbyAutosList() {
+            const listEl = document.getElementById('nearbyAutoList');
+            const badgeEl = document.getElementById('nearbyAutoStatusBadge');
+            const subEl = document.getElementById('nearbyAutoSubText');
+            if (!listEl) return;
+
+            const uLat = Number(userCurrentCoords?.lat);
+            const uLng = Number(userCurrentCoords?.lng);
+
+            const qualified = optInDrivers
+                .filter(d => d && d.online === true)
+                .map(d => {
+                    const distKm = calculateDistanceKm(uLat, uLng, Number(d.lat), Number(d.lng));
+                    return { ...d, distKm };
+                })
+                .filter(d => d.distKm <= NEARBY_RADIUS_KM)
+                .sort((a, b) => a.distKm - b.distKm);
+
+            if (badgeEl) badgeEl.innerText = `${qualified.length} Online ≤ 1 km`;
+            if (subEl) {
+                subEl.innerText = qualified.length
+                    ? "Connected online autos within ~1 km shown first (offline & >1 km hidden)."
+                    : "No online opt-in autos within ~1 km right now. Offline or distant drivers stay hidden.";
+            }
+
+            if (!qualified.length) {
+                listEl.innerHTML = `<div class="bg-white/80 border border-dashed border-emerald-300 rounded-xl p-2.5 text-[11px] text-gray-600 col-span-full">No online autos within ~1 km. Tap <b>Driver Duty</b> to opt in when online.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = qualified.map(d => {
+                const distLabel = d.distKm < 1 ? `${Math.max(100, Math.round(d.distKm * 1000))} m` : `${d.distKm.toFixed(1)} km`;
+                const targetPhone = getTargetWhatsAppPhone(d.phone);
+                const waUrl = buildWhatsAppUrl(targetPhone, `Manjeri Local Bazaar\nNearby Auto Request (~${distLabel}): ${d.name}`);
+                return `
+                    <div class="bg-white border border-emerald-300 rounded-xl p-2.5 flex justify-between items-center gap-2 shadow-2xs">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                                <p class="font-bold text-xs text-gray-900 truncate">${d.name}</p>
+                            </div>
+                            <p class="text-[10px] text-emerald-800 font-semibold truncate">${d.stand || 'Manjeri'} • ~${distLabel}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <a href="tel:+${targetPhone}" onclick="updateInterestCounter('nearby_auto_call')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg">📞 Call</a>
+                            <a href="${waUrl}" target="_blank" onclick="updateInterestCounter('nearby_auto_wa')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-300 text-[10px] font-bold px-2 py-1.5 rounded-lg">💬 WA</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         // Expiry & Auto-Delete Timer Helpers
         function computeExpiryTimestamp(mode, customDays) {
+            if (!mode || mode === "none") return 0;
             const now = new Date();
             if (mode === "4to9pm") {
                 const target = new Date(now);
@@ -1500,11 +1755,22 @@
             else inp.classList.add("hidden");
         }
 
+        function togglePostAdCustomDays() {
+            const mode = document.getElementById("postAdExpiryMode")?.value;
+            const inp = document.getElementById("postAdCustomDays");
+            if (!inp) return;
+            if (mode === "custom") inp.classList.remove("hidden");
+            else inp.classList.add("hidden");
+        }
+
         function runAutoExpiryCleanup() {
             const nowTs = Date.now();
             let expChanged = false;
+            const expiredIds = [];
+
             Object.keys(expiryRecords).forEach(key => {
                 if (expiryRecords[key] && expiryRecords[key] <= nowTs) {
+                    expiredIds.push(key);
                     delete expiryRecords[key];
                     expChanged = true;
                 }
@@ -1512,39 +1778,80 @@
             if (expChanged) {
                 localStorage.setItem('mlb_expiry_records_v1', JSON.stringify(expiryRecords));
             }
-            const beforeLen = cachedOwnerOffers.length;
+
+            const beforeOffers = cachedOwnerOffers.length;
             cachedOwnerOffers = cachedOwnerOffers.filter(o => {
                 const expTs = expiryRecords[o.id] || o.expiresAt || 0;
                 return !expTs || expTs > nowTs;
             });
-            if (cachedOwnerOffers.length !== beforeLen) {
+            if (cachedOwnerOffers.length !== beforeOffers) {
                 saveOwnerOffersCache();
                 renderOpenOfferCardsOnHome();
                 if (!document.getElementById('offersGridPageView').classList.contains('hidden')) {
                     renderNineOffersGrid();
                 }
             }
+
+            const beforeListings = cachedListings.length;
+            cachedListings = cachedListings.filter(l => {
+                const expTs = expiryRecords[l.id] || l.expiresAt || 0;
+                if (expTs && expTs <= nowTs) {
+                    if (l.id && !String(l.id).startsWith('d_')) {
+                        db.ref(`listings/${l.id}`).remove().catch(() => {});
+                    }
+                    return false;
+                }
+                return true;
+            });
+            if (cachedListings.length !== beforeListings) {
+                saveRealListingsCache(cachedListings);
+                renderListings(activeCategory, document.getElementById('searchInput')?.value || '');
+            }
         }
 
-        // Half-Screen Featured Poster Sheet + Mini Windows + Full View
+        // Top Half-Screen Poster View + Brand Ads Below
         function openFeaturedPosterHalfSheet(posterObj) {
             const backdrop = document.getElementById("mlbFeaturedHalfSheet");
             const titleEl = document.getElementById("mlbSheetBrandTitle");
+            const topImgEl = document.getElementById("mlbTopHalfPosterImg");
+            const capBoxEl = document.getElementById("mlbTopHalfPosterCaption");
+            const headingEl = document.getElementById("mlbBrandAdsHeading");
+            const countEl = document.getElementById("mlbBrandAdsCount");
             const bodyEl = document.getElementById("mlbHalfSheetBody");
             if (!backdrop || !bodyEl || !posterObj) return;
 
-            const brandTitle = posterObj.title || "Featured Bazaar Poster";
+            const brandTitle = posterObj.title || "Featured Brand";
             if (titleEl) titleEl.innerText = brandTitle;
+            if (topImgEl) topImgEl.src = posterObj.img || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800";
 
-            const keyword = brandTitle.toLowerCase().split(/\s+/)[0] || "";
-            const matchedAds = keyword.length >= 3
-                ? cachedListings.filter(a => `${a.title || ""} ${a.desc || ""}`.toLowerCase().includes(keyword))
+            const targetPhone = getTargetWhatsAppPhone(posterObj.phone);
+            const waHref = buildWhatsAppUrl(targetPhone, `Manjeri Local Bazaar\nInquiry from Poster: ${brandTitle}`);
+
+            if (capBoxEl) {
+                capBoxEl.innerHTML = `
+                    <div class="min-w-0">
+                        <p class="font-bold text-xs truncate">${brandTitle}</p>
+                        <p class="text-[10px] text-gray-200 line-clamp-1">${posterObj.desc || ""}</p>
+                    </div>
+                    <a href="${waHref}" target="_blank" onclick="updateInterestCounter('half_poster_wa')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-1.5 rounded-lg font-bold flex-shrink-0">WhatsApp</a>
+                `;
+            }
+
+            const words = brandTitle.toLowerCase().split(/[^a-z0-9\u0D00-\u0D7F]+/).filter(w => w.length >= 3);
+            const matchedAds = words.length
+                ? cachedListings.filter(a => {
+                    const hay = `${a.title || ""} ${a.desc || ""} ${a.category || ""}`.toLowerCase();
+                    return words.some(w => hay.includes(w));
+                })
                 : [];
 
-            const subWindows = matchedAds.length > 0 ? matchedAds : cachedListings.slice(0, 6);
-            sheetFullViewItems = subWindows;
+            const brandAdsToShow = matchedAds.length > 0 ? matchedAds : cachedListings.slice(0, 8);
+            sheetFullViewItems = brandAdsToShow;
 
-            const miniCardsHtml = subWindows.map((ad, idx) => {
+            if (headingEl) headingEl.innerText = `${brandTitle} — Brand Ads Below:`;
+            if (countEl) countEl.innerText = `${brandAdsToShow.length} Item(s)`;
+
+            bodyEl.innerHTML = brandAdsToShow.map((ad, idx) => {
                 const thumb = (Array.isArray(ad.images) && ad.images[0]) ? ad.images[0] : "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500";
                 const priceText = formatRupeePrice(ad.price);
                 return `
@@ -1553,31 +1860,11 @@
                         <div class="p-2 space-y-0.5">
                             <p class="text-[10px] font-bold text-gray-900 line-clamp-1">${ad.title || "Local Ad"}</p>
                             <p class="text-[10px] font-bold text-emerald-700">${priceText}</p>
-                            <p class="text-[9px] text-emerald-900 font-semibold">Tap for full flyer →</p>
+                            <p class="text-[9px] text-emerald-900 font-semibold">Tap to open →</p>
                         </div>
                     </div>
                 `;
             }).join("");
-
-            const targetPhone = getTargetWhatsAppPhone(posterObj.phone);
-            const waHref = buildWhatsAppUrl(targetPhone, `Manjeri Local Bazaar\nInquiry from Featured Poster: ${brandTitle}`);
-
-            bodyEl.innerHTML = `
-                <div class="bg-white rounded-xl overflow-hidden border border-emerald-300 shadow-xs">
-                    <img src="${posterObj.img}" onclick="openMultiImageViewer(['${posterObj.img}'], 0)" class="w-full h-36 object-cover cursor-pointer" alt="${brandTitle}">
-                    <div class="p-2.5 flex justify-between items-center gap-2">
-                        <div class="min-w-0">
-                            <h4 class="font-bold text-xs text-gray-900 truncate">${brandTitle}</h4>
-                            <p class="text-[10px] text-gray-600 line-clamp-1">${posterObj.desc || ""}</p>
-                        </div>
-                        <a href="${waHref}" target="_blank" class="bg-emerald-600 text-white text-[10px] px-2.5 py-1.5 rounded-lg font-bold flex-shrink-0">WhatsApp</a>
-                    </div>
-                </div>
-                <div class="space-y-1.5">
-                    <p class="text-[10px] font-bold text-emerald-900 uppercase">Ads & Flyers (Tap any to open full screen):</p>
-                    <div class="mlb-mini-windows-grid">${miniCardsHtml}</div>
-                </div>
-            `;
 
             backdrop.classList.remove("hidden");
         }
@@ -1594,7 +1881,7 @@
             openMultiImageViewer(imgs, 0);
         }
 
-        // Zero-Bandwidth Video Window (YouTube @MYMANJERILOCALBAZAAR + Selected Instagram Reels)
+        // Zero-Bandwidth Video Window (Persistent in Firebase zero_bw_embeds)
         function extractYouTubeId(rawUrl) {
             const u = String(rawUrl || "").trim();
             if (!u) return "";
@@ -1630,40 +1917,91 @@
                 return;
             }
             const embedUrl = toSafeEmbedUrl(url);
-            zeroBwEmbeds.unshift({
+            const newItem = {
                 id: "emb_" + Date.now(),
                 title: title || "Manjeri Local Bazaar Video",
                 url,
                 embedUrl,
                 createdAt: new Date().toLocaleDateString("en-IN")
-            });
-            localStorage.setItem('mlb_zero_bw_embeds_v1', JSON.stringify(zeroBwEmbeds.slice(0, 20)));
+            };
+            zeroBwEmbeds.unshift(newItem);
+            zeroBwEmbeds = zeroBwEmbeds.slice(0, 25);
+            localStorage.setItem('mlb_zero_bw_embeds_v1', JSON.stringify(zeroBwEmbeds));
+            const { id: _, ...dbPayload } = newItem;
+            db.ref('zero_bw_embeds').push(dbPayload).catch(() => {});
+
             if (document.getElementById("mlbEmbedTitleInput")) document.getElementById("mlbEmbedTitleInput").value = "";
             if (document.getElementById("mlbEmbedUrlInput")) document.getElementById("mlbEmbedUrlInput").value = "";
             renderZeroBwEmbedsList();
         }
 
         function removeZeroBwEmbedItem(id) {
+            if (!isAdminLoggedIn) {
+                alert("Only Admin can delete embedded videos.");
+                return;
+            }
+            const target = zeroBwEmbeds.find(x => x.id === id);
             zeroBwEmbeds = zeroBwEmbeds.filter(x => x.id !== id);
             localStorage.setItem('mlb_zero_bw_embeds_v1', JSON.stringify(zeroBwEmbeds));
+            if (target && target.fbKey) {
+                db.ref(`zero_bw_embeds/${target.fbKey}`).remove().catch(() => {});
+            } else if (id && !String(id).startsWith('emb_')) {
+                db.ref(`zero_bw_embeds/${id}`).remove().catch(() => {});
+            }
             renderZeroBwEmbedsList();
+        }
+
+        function openEmbedFullView(embedUrl, fallbackUrl) {
+            if (embedUrl) {
+                const modal = document.getElementById('imageViewerModal');
+                const track = document.getElementById('viewerTrack');
+                const badge = document.getElementById('viewerCounterBadge');
+                const prevBtn = document.getElementById('viewerPrevBtn');
+                const nextBtn = document.getElementById('viewerNextBtn');
+                const dots = document.getElementById('viewerDotsBox');
+                if (modal && track) {
+                    if (badge) badge.innerText = "Full View";
+                    if (prevBtn) prevBtn.classList.add('hidden');
+                    if (nextBtn) nextBtn.classList.add('hidden');
+                    if (dots) dots.innerHTML = "";
+                    track.innerHTML = `
+                        <div class="w-full h-full flex-shrink-0 flex items-center justify-center bg-black p-2">
+                            <div class="w-full max-w-2xl aspect-video bg-black rounded-xl overflow-hidden border border-emerald-500/40">
+                                <iframe src="${embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    `;
+                    modal.classList.remove('hidden');
+                    return;
+                }
+            }
+            if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
         }
 
         function renderZeroBwEmbedsList() {
             const listEl = document.getElementById("mlbZeroBwEmbedsList");
             if (!listEl) return;
             listEl.innerHTML = zeroBwEmbeds.map(item => {
+                const delBtn = isAdminLoggedIn
+                    ? `<button type="button" onclick="removeZeroBwEmbedItem('${item.id}')" class="text-red-600 text-[10px] font-bold px-1.5">✕</button>`
+                    : "";
+                const safeEmb = String(item.embedUrl || "").replace(/'/g, "\\'");
+                const safeUrl = String(item.url || "").replace(/'/g, "\\'");
+
                 const playerBlock = item.embedUrl
                     ? `<div class="mlb-zero-bw-frame"><iframe src="${item.embedUrl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-                    : `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex justify-between items-center">
+                    : `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex justify-between items-center gap-2">
                         <span class="text-[11px] font-semibold text-emerald-950 truncate">${item.url}</span>
                         <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg flex-shrink-0">Open ↗</a>
                        </div>`;
                 return `
-                    <div class="bg-white border border-emerald-200 rounded-xl p-2 space-y-1.5">
+                    <div class="bg-white border border-emerald-200 rounded-xl p-2.5 space-y-2 shadow-2xs">
                         <div class="flex justify-between items-center gap-2">
                             <p class="font-bold text-xs text-gray-900 truncate">${item.title}</p>
-                            <button type="button" onclick="removeZeroBwEmbedItem('${item.id}')" class="text-red-600 text-[10px] font-bold">✕</button>
+                            <div class="flex items-center gap-1.5 flex-shrink-0">
+                                <button type="button" onclick="openEmbedFullView('${safeEmb}', '${safeUrl}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">⛶ Full View</button>
+                                ${delBtn}
+                            </div>
                         </div>
                         ${playerBlock}
                     </div>
@@ -1686,7 +2024,7 @@
                 alert("Enter subject or class name.");
                 return;
             }
-            tuitionClasses.unshift({
+            const clsObj = {
                 id: "t_" + Date.now(),
                 subject,
                 timing: timing || "Flexible Batch",
@@ -1694,8 +2032,10 @@
                 meetLink,
                 phone: sanitizePhone(adminAlertPhone) || ("91" + MLB_DEFAULT_CONTACT),
                 notes: notes || "Manjeri Local Bazaar Tuition Desk"
-            });
+            };
+            tuitionClasses.unshift(clsObj);
             localStorage.setItem('mlb_tuition_classes_v1', JSON.stringify(tuitionClasses));
+            db.ref('tuition_classes').push(clsObj).catch(() => {});
             ["mlbClassSubject", "mlbClassTiming", "mlbClassMeetLink", "mlbClassNotes"].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = "";
@@ -2446,6 +2786,18 @@
             document.getElementById('editItemSold').checked = Boolean(item.isSold);
             document.getElementById('editItemMapLink').value = item.mapLink || '';
             document.getElementById('editItemDesc').value = item.desc || '';
+
+            const viewsBox = document.getElementById('editAdminViewsBox');
+            const viewsInp = document.getElementById('editItemViewsInput');
+            if (viewsBox && viewsInp) {
+                if (isAdminLoggedIn) {
+                    viewsBox.classList.remove('hidden');
+                    viewsInp.value = Number(item.views) || 0;
+                } else {
+                    viewsBox.classList.add('hidden');
+                }
+            }
+
             document.getElementById('editListingModal').classList.remove('hidden');
         }
 
@@ -2506,6 +2858,18 @@
             item.mapLink = newMapLink;
             if (newDesc) item.desc = newDesc;
 
+            if (isAdminLoggedIn) {
+                const editedViewsVal = parseInt(document.getElementById('editItemViewsInput')?.value, 10);
+                if (!Number.isNaN(editedViewsVal) && editedViewsVal >= 0) {
+                    item.views = editedViewsVal;
+                    const vKey = `listings_${item.id}`;
+                    if (!viewedIds.includes(vKey)) {
+                        viewedIds.push(vKey);
+                        localStorage.setItem('mlb_viewed_ids_v1', JSON.stringify(viewedIds));
+                    }
+                }
+            }
+
             if (editTempPhoto) {
                 const currentImgs = Array.isArray(item.images) ? item.images.filter(img => !img.includes('photo-1523275335684-37898b6baf30')) : [];
                 item.images = [editTempPhoto, ...currentImgs.slice(0, 3)];
@@ -2526,6 +2890,7 @@
                     isSold: item.isSold,
                     mapLink: item.mapLink,
                     desc: item.desc,
+                    views: Number(item.views) || 0,
                     images: item.images,
                     adVideos: item.adVideos || [],
                     adVideoUrl: item.adVideoUrl || ''
@@ -2533,6 +2898,7 @@
             }
 
             closeEditListingModal();
+            updateAdminStatsDisplay();
             renderListings(activeCategory, document.getElementById('searchInput')?.value || '');
             alert("Updated live!");
         }
@@ -2631,11 +2997,34 @@
             db.ref('stats/interestClicks').transaction((curr) => Math.max((curr || 0) + 1, statsState.interestClicks)).catch(() => {});
         }
 
+        function saveAdminTodayVisits() {
+            if (!isAdminLoggedIn) return;
+            const rawVal = parseInt(document.getElementById('adminSetVisitsInput')?.value, 10);
+            if (Number.isNaN(rawVal) || rawVal < 0) {
+                alert("Enter valid visits number.");
+                return;
+            }
+            const todayStr = new Date().toISOString().slice(0, 10);
+            statsState.todayVisits = rawVal;
+            localStorage.setItem('mlb_visit_date', todayStr);
+            localStorage.setItem('mlb_today_visits', String(rawVal));
+            db.ref(`stats/visitsByDate/${todayStr}`).set(rawVal).catch(() => {});
+            updateAdminStatsDisplay();
+            alert("Today's visits updated!");
+        }
+
         function updateAdminStatsDisplay() {
             const vEl = document.getElementById('adminTodayVisits');
             const iEl = document.getElementById('adminTotalInterest');
+            const adsCntEl = document.getElementById('reachActiveAdsCount');
+            const viewsCntEl = document.getElementById('reachTotalViewsCount');
             if (vEl) vEl.innerText = statsState.todayVisits;
             if (iEl) iEl.innerText = statsState.interestClicks;
+            if (adsCntEl) adsCntEl.innerText = String(cachedListings.length);
+            if (viewsCntEl) {
+                const sumViews = cachedListings.reduce((acc, item) => acc + (Number(item && item.views) || 0), 0);
+                viewsCntEl.innerText = String(sumViews);
+            }
         }
 
         function initVisitCounter() {
@@ -2648,6 +3037,7 @@
                 statsState.todayVisits = parseInt(localStorage.getItem('mlb_today_visits') || '0', 10) + 1;
             }
             localStorage.setItem('mlb_today_visits', String(statsState.todayVisits));
+            db.ref(`stats/visitsByDate/${todayStr}`).transaction((curr) => Math.max((Number(curr) || 0) + 1, statsState.todayVisits)).catch(() => {});
             updateAdminStatsDisplay();
         }
 
@@ -2695,10 +3085,11 @@
                     localStorage.setItem('mlb_viewed_ids_v1', JSON.stringify(viewedIds));
                     item.views = (Number(item.views) || 0) + 1;
                     saveRealListingsCache(cachedListings);
+                    updateAdminStatsDisplay();
                     const vSpan = document.getElementById(`views-count-${id}`);
                     if (vSpan) vSpan.innerText = `👁️ ${item.views} Views`;
                     if (!String(id).startsWith('d')) {
-                        db.ref(`listings/${id}/views`).transaction((v) => Math.max((Number(v) || 0) + 1, item.views)).catch(() => {});
+                        db.ref(`listings/${id}/views`).transaction((curr) => Math.max((Number(curr) || 0) + 1, item.views)).catch(() => {});
                     }
                 } else if (item) {
                     const vSpan = document.getElementById(`views-count-${id}`);
@@ -2713,7 +3104,7 @@
                     saveReelCache();
                     renderApprovedReels();
                     if (!String(id).startsWith('vid_')) {
-                        db.ref(`approved_videos/${id}/views`).transaction((v) => Math.max((Number(v) || 0) + 1, vid.views)).catch(() => {});
+                        db.ref(`approved_videos/${id}/views`).transaction((curr) => Math.max((Number(curr) || 0) + 1, vid.views)).catch(() => {});
                     }
                 }
             }
@@ -2740,7 +3131,7 @@
                     saveRealListingsCache(cachedListings);
                     renderListings(activeCategory, document.getElementById('searchInput').value);
                     if (!String(id).startsWith('d')) {
-                        db.ref(`listings/${id}/likes`).transaction((v) => Math.max(0, (Number(v) || 0) + delta)).catch(() => {});
+                        db.ref(`listings/${id}/likes`).transaction((curr) => Math.max(0, (Number(curr) || 0) + delta)).catch(() => {});
                     }
                 }
             } else if (collection === 'approved_videos') {
@@ -2750,7 +3141,7 @@
                     saveReelCache();
                     renderApprovedReels();
                     if (!String(id).startsWith('vid_')) {
-                        db.ref(`approved_videos/${id}/likes`).transaction((v) => Math.max(0, (Number(v) || 0) + delta)).catch(() => {});
+                        db.ref(`approved_videos/${id}/likes`).transaction((curr) => Math.max(0, (Number(curr) || 0) + delta)).catch(() => {});
                     }
                 }
             }
@@ -2954,8 +3345,10 @@
                 expiresAt
             };
 
-            expiryRecords[newOfferId] = expiresAt;
-            localStorage.setItem('mlb_expiry_records_v1', JSON.stringify(expiryRecords));
+            if (expiresAt) {
+                expiryRecords[newOfferId] = expiresAt;
+                localStorage.setItem('mlb_expiry_records_v1', JSON.stringify(expiryRecords));
+            }
 
             cachedOwnerOffers.unshift(newOffer);
             saveOwnerOffersCache();
@@ -4297,6 +4690,7 @@
             const vidStatus = document.getElementById('adVideoStatusText');
             const phoneEl = document.getElementById('userAdPhone');
             const locSel = document.getElementById('userAdLocation');
+            const expSel = document.getElementById('postAdExpiryMode');
 
             if (oldPriceEl) oldPriceEl.value = '';
             if (mapLinkEl) mapLinkEl.value = '';
@@ -4307,6 +4701,8 @@
             if (locSel) {
                 locSel.value = (selectedLocation && selectedLocation !== 'all') ? selectedLocation : 'all';
             }
+            if (expSel) expSel.value = 'none';
+            togglePostAdCustomDays();
 
             modal.classList.remove('hidden');
             renderCategoryDropdowns();
@@ -4411,6 +4807,7 @@
             if(tab === 'home') {
                 document.getElementById('mainContentView').classList.remove('hidden');
                 if (banner) banner.classList.remove('hidden');
+                renderNearbyAutosList();
                 renderListings(activeCategory, document.getElementById('searchInput').value);
             } else if(tab === 'reels') {
                 document.getElementById('reelsView').classList.remove('hidden');
@@ -4563,6 +4960,7 @@
             applySeasonalTheme(activeTheme);
             renderGoldRateBox();
             syncGoldRateVisibility(activeCategory);
+            renderNearbyAutosList();
             renderZeroBwEmbedsList();
             renderMlbTuitionCards();
             const locSel = document.getElementById('locationFilterSelect');
@@ -4595,6 +4993,11 @@
                                 : (vids.length > 0 ? [] : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600']);
                             const mergedViews = Math.max(Number(row.views) || 0, Number(prevItem && prevItem.views) || 0);
                             const mergedLikes = Math.max(Number(row.likes) || 0, Number(prevItem && prevItem.likes) || 0);
+                            const expTs = Number(row.expiresAt) || Number(expiryRecords[key]) || 0;
+                            if (expTs && expTs <= Date.now()) {
+                                db.ref(`listings/${key}`).remove().catch(() => {});
+                                return null;
+                            }
                             return {
                                 id: key,
                                 category: row.category || 'others',
@@ -4611,6 +5014,7 @@
                                 adVideos: vids,
                                 adVideoUrl: row.adVideoUrl || (vids[0] || ''),
                                 products: Array.isArray(row.products) ? row.products : [],
+                                expiresAt: expTs,
                                 views: mergedViews,
                                 likes: mergedLikes
                             };
@@ -4621,11 +5025,13 @@
                 } else {
                     cachedListings = [...defaultListings];
                 }
+                updateAdminStatsDisplay();
                 const searchVal = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
                 renderListings(activeCategory, searchVal);
             }, () => {
                 isInitialFirebaseLoaded = true;
                 if (!cachedListings.length) cachedListings = [...defaultListings];
+                updateAdminStatsDisplay();
                 renderListings(activeCategory, document.getElementById('searchInput')?.value || '');
             });
 
@@ -4695,6 +5101,47 @@
                     }
                 }
             });
+
+            db.ref('zero_bw_embeds').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data && typeof data === 'object') {
+                    const remoteEmbeds = Object.keys(data).map(key => ({
+                        id: key,
+                        fbKey: key,
+                        ...data[key],
+                        embedUrl: (data[key] && data[key].embedUrl) || toSafeEmbedUrl(data[key] && data[key].url)
+                    })).reverse();
+                    if (remoteEmbeds.length) {
+                        zeroBwEmbeds = remoteEmbeds.slice(0, 25);
+                        localStorage.setItem('mlb_zero_bw_embeds_v1', JSON.stringify(zeroBwEmbeds));
+                        renderZeroBwEmbedsList();
+                    }
+                }
+            });
+
+            db.ref('opt_in_drivers').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data && typeof data === 'object') {
+                    const remoteDrv = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+                    if (remoteDrv.length) {
+                        optInDrivers = remoteDrv;
+                        localStorage.setItem('mlb_opt_in_drivers_v1', JSON.stringify(optInDrivers));
+                        renderNearbyAutosList();
+                    }
+                }
+            });
+
+            db.ref('tuition_classes').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data && typeof data === 'object') {
+                    const remoteCls = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
+                    if (remoteCls.length) {
+                        tuitionClasses = remoteCls;
+                        localStorage.setItem('mlb_tuition_classes_v1', JSON.stringify(tuitionClasses));
+                        renderMlbTuitionCards();
+                    }
+                }
+            });
         }
 
         function loadSettings() {
@@ -4753,6 +5200,16 @@
                 if (typeof dbClicks === 'number') {
                     statsState.interestClicks = Math.max(dbClicks, statsState.interestClicks);
                     localStorage.setItem('mlb_interest_clicks', String(statsState.interestClicks));
+                    updateAdminStatsDisplay();
+                }
+            });
+
+            const todayStr = new Date().toISOString().slice(0, 10);
+            db.ref(`stats/visitsByDate/${todayStr}`).on('value', (snapshot) => {
+                const dbVisits = snapshot.val();
+                if (typeof dbVisits === 'number') {
+                    statsState.todayVisits = Math.max(dbVisits, statsState.todayVisits);
+                    localStorage.setItem('mlb_today_visits', String(statsState.todayVisits));
                     updateAdminStatsDisplay();
                 }
             });
@@ -4825,7 +5282,7 @@
                                 <h3 class="font-bold text-xs mt-0.5 truncate">${p.title}</h3>
                                 <p class="text-[10px] text-gray-200 line-clamp-1">${p.desc}</p>
                                 <div class="mt-1 flex justify-between items-center pointer-events-auto">
-                                    <button type="button" onclick="openFeaturedPosterHalfSheet({ title: '${safeTitle}', desc: '${safeDesc}', img: '${safeImg}', phone: '${safePhone}' })" class="bg-white/20 text-white text-[10px] px-2 py-0.5 rounded-lg font-bold">🪟 Half Sheet</button>
+                                    <button type="button" onclick="openFeaturedPosterHalfSheet({ title: '${safeTitle}', desc: '${safeDesc}', img: '${safeImg}', phone: '${safePhone}' })" class="bg-white/20 text-white text-[10px] px-2 py-0.5 rounded-lg font-bold">🪟 Top Half View</button>
                                     <a href="${waHref}" target="_blank" onclick="logBookingInquiry('${safeTitle}', 'Banner', '${safePhone}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] px-2.5 py-0.5 rounded-lg font-bold shadow">💬 WhatsApp Chat</a>
                                 </div>
                             </div>
@@ -4884,6 +5341,9 @@
             let mapLink = document.getElementById('userAdMapLink')?.value.trim() || '';
             let rawDesc = document.getElementById('userAdDesc').value.trim();
             let phone = sanitizePhone(document.getElementById('userAdPhone').value.trim());
+            const expMode = document.getElementById('postAdExpiryMode')?.value || 'none';
+            const expDays = document.getElementById('postAdCustomDays')?.value || '7';
+            const expiresAt = computeExpiryTimestamp(expMode, expDays);
 
             if(!title) { alert('Enter ad or shop title!'); return; }
             const btn = document.getElementById('submitUserAdBtn');
@@ -4925,6 +5385,7 @@
                 adVideos: uploadedAdVideos,
                 adVideoUrl: uploadedAdVideos[0] || "",
                 products: cleanProducts,
+                expiresAt,
                 views: 0,
                 likes: 0
             };
@@ -4933,9 +5394,15 @@
             updateInterestCounter("post_ad");
 
             db.ref('pending_ads').push(adPayload).then((snap) => {
-                if (snap && snap.key && !myPostedIds.includes(snap.key)) {
-                    myPostedIds.push(snap.key);
-                    localStorage.setItem('mlb_my_posted_ids_v1', JSON.stringify(myPostedIds));
+                if (snap && snap.key) {
+                    if (!myPostedIds.includes(snap.key)) {
+                        myPostedIds.push(snap.key);
+                        localStorage.setItem('mlb_my_posted_ids_v1', JSON.stringify(myPostedIds));
+                    }
+                    if (expiresAt) {
+                        expiryRecords[snap.key] = expiresAt;
+                        localStorage.setItem('mlb_expiry_records_v1', JSON.stringify(expiryRecords));
+                    }
                 }
                 btn.disabled = false;
                 btn.innerText = "Post Ad Now";
@@ -4958,6 +5425,10 @@
                 if (!myPostedIds.includes(tempId)) {
                     myPostedIds.push(tempId);
                     localStorage.setItem('mlb_my_posted_ids_v1', JSON.stringify(myPostedIds));
+                }
+                if (expiresAt) {
+                    expiryRecords[tempId] = expiresAt;
+                    localStorage.setItem('mlb_expiry_records_v1', JSON.stringify(expiryRecords));
                 }
                 cachedPending.unshift({ id: tempId, ...adPayload });
                 checkPendingCount();
@@ -4996,12 +5467,22 @@
             let { id: _, ...data } = item;
             data.price = formatRupeePrice(data.price);
             data.location = data.location || 'all';
-            data.views = data.views || 0;
-            data.likes = data.likes || 0;
+            data.views = Number(data.views) || 0;
+            data.likes = Number(data.likes) || 0;
+            const expTs = Number(data.expiresAt) || Number(expiryRecords[id]) || 0;
+            if (expTs) data.expiresAt = expTs;
+
             db.ref('listings').push(data).then((newSnap) => {
-                if (newSnap && newSnap.key && myPostedIds.includes(id) && !myPostedIds.includes(newSnap.key)) {
-                    myPostedIds.push(newSnap.key);
-                    localStorage.setItem('mlb_my_posted_ids_v1', JSON.stringify(myPostedIds));
+                if (newSnap && newSnap.key) {
+                    if (myPostedIds.includes(id) && !myPostedIds.includes(newSnap.key)) {
+                        myPostedIds.push(newSnap.key);
+                        localStorage.setItem('mlb_my_posted_ids_v1', JSON.stringify(myPostedIds));
+                    }
+                    if (expTs) {
+                        expiryRecords[newSnap.key] = expTs;
+                        delete expiryRecords[id];
+                        localStorage.setItem('mlb_expiry_records_v1', JSON.stringify(expiryRecords));
+                    }
                 }
                 if (!id.startsWith('pad_')) {
                     db.ref('pending_ads/' + id).remove().catch(() => {});
@@ -5374,6 +5855,7 @@
                 runAutoExpiryCleanup();
                 renderCategoriesBar();
                 renderOwnerOffers();
+                renderNearbyAutosList();
                 renderListings(activeCategory, document.getElementById('searchInput').value);
             }
         });
