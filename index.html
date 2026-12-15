@@ -162,6 +162,21 @@
             z-index: 999999;
             background: #000000;
         }
+        .mlb-embed-fs-box {
+            width: 100%;
+            height: calc(100dvh - 110px);
+            max-width: 28rem;
+            margin: 0 auto;
+            background: #000000;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1.5px solid #10b981;
+        }
+        .mlb-embed-fs-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
         .mlb-reels-swipe-feed {
             max-height: 74vh;
             overflow-y: auto;
@@ -279,7 +294,8 @@
         .mlb-zero-bw-frame {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 9 / 16;
+            max-height: 420px;
             background: #0f172a;
             border-radius: 0.85rem;
             overflow: hidden;
@@ -398,7 +414,7 @@
                         <span class="text-base">📅</span>
                         <div>
                             <p class="text-[10px] font-bold text-amber-900">Today Date / കാലഗണന</p>
-                            <p class="text-[11px] font-semibold text-amber-800">Dec 14, 2026 | Dhanu 29</p>
+                            <p class="text-[11px] font-semibold text-amber-800">Dec 15, 2026 | Dhanu 30</p>
                         </div>
                     </div>
                     <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">View</span>
@@ -1006,9 +1022,9 @@
             <button type="button" id="viewerNextBtn" onclick="stepViewerSlide(1)" class="hidden absolute right-2 z-20 bg-black/65 hover:bg-black text-white w-10 h-10 rounded-full font-bold text-base flex items-center justify-center border border-white/25">▶</button>
         </div>
 
-        <div class="w-full max-w-md mx-auto p-3 flex flex-col items-center gap-1.5 z-20 bg-gradient-to-t from-black/80 to-transparent" onclick="event.stopPropagation()">
+        <div id="viewerBottomBar" class="w-full max-w-md mx-auto p-3 flex flex-col items-center gap-1.5 z-20 bg-gradient-to-t from-black/80 to-transparent" onclick="event.stopPropagation()">
             <div id="viewerDotsBox" class="flex gap-1.5"></div>
-            <p class="text-gray-200 text-[11px]">Slide left/right for photos & ad video • Tap "Fit Whole" if needed</p>
+            <p id="viewerHintText" class="text-gray-200 text-[11px]">Slide left/right for photos & ad video • Tap "Fit Whole" if needed</p>
         </div>
     </div>
 
@@ -1035,11 +1051,11 @@
             <div class="space-y-2 text-gray-700">
                 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                     <p class="font-bold text-amber-900">🇬🇧 Gregorian Date:</p>
-                    <p>Monday, December 14, 2026</p>
+                    <p>Tuesday, December 15, 2026</p>
                 </div>
                 <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                     <p class="font-bold text-amber-900">🌴 Malayalam Era (Kollavarsham):</p>
-                    <p>Dhanu 29, 1202</p>
+                    <p>Dhanu 30, 1202</p>
                 </div>
                 <div class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">
                     <p class="font-bold text-emerald-900">🕌 Hijri Date (Islamic Calendar):</p>
@@ -1766,11 +1782,9 @@
         function runAutoExpiryCleanup() {
             const nowTs = Date.now();
             let expChanged = false;
-            const expiredIds = [];
 
             Object.keys(expiryRecords).forEach(key => {
                 if (expiryRecords[key] && expiryRecords[key] <= nowTs) {
-                    expiredIds.push(key);
                     delete expiryRecords[key];
                     expChanged = true;
                 }
@@ -1958,15 +1972,19 @@
                 const badge = document.getElementById('viewerCounterBadge');
                 const prevBtn = document.getElementById('viewerPrevBtn');
                 const nextBtn = document.getElementById('viewerNextBtn');
+                const fitBtn = document.getElementById('viewerFitToggleBtn');
                 const dots = document.getElementById('viewerDotsBox');
+                const hint = document.getElementById('viewerHintText');
                 if (modal && track) {
                     if (badge) badge.innerText = "Full View";
                     if (prevBtn) prevBtn.classList.add('hidden');
                     if (nextBtn) nextBtn.classList.add('hidden');
+                    if (fitBtn) fitBtn.classList.add('hidden');
                     if (dots) dots.innerHTML = "";
+                    if (hint) hint.innerText = "Tap ✕ top-right to close video";
                     track.innerHTML = `
-                        <div class="w-full h-full flex-shrink-0 flex items-center justify-center bg-black p-2">
-                            <div class="w-full max-w-2xl aspect-video bg-black rounded-xl overflow-hidden border border-emerald-500/40">
+                        <div class="w-full h-full flex-shrink-0 flex items-center justify-center bg-black px-2">
+                            <div class="mlb-embed-fs-box">
                                 <iframe src="${embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                         </div>
@@ -4400,7 +4418,14 @@
             viewerCurrentIdx = Math.max(0, Math.min(startIndex, viewerMediaItems.length - 1));
             viewerFillMode = true;
             const fitBtn = document.getElementById('viewerFitToggleBtn');
-            if (fitBtn) fitBtn.innerText = '🖼️ Fit Whole';
+            const hint = document.getElementById('viewerHintText');
+            if (fitBtn) {
+                fitBtn.classList.remove('hidden');
+                fitBtn.innerText = '🖼️ Fit Whole';
+            }
+            if (hint) {
+                hint.innerText = 'Slide left/right for photos & ad video • Tap "Fit Whole" if needed';
+            }
 
             const modal = document.getElementById('imageViewerModal');
             const track = document.getElementById('viewerTrack');
