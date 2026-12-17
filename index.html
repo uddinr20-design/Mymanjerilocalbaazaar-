@@ -879,7 +879,7 @@
             </div>
             <div>
                 <label class="font-semibold text-gray-600">Offer Title:</label>
-                <input type="text" id="offerTitleInput" placeholder="e.g. Evening Offer (4–9 PM) / Chudidar Set" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="offerTitleInput" placeholder="e.g. Budget Hypermarket Kacheripadi Offer" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -897,7 +897,7 @@
             </div>
             <div>
                 <label class="font-semibold text-gray-600">Shop Name & Full Offer Details:</label>
-                <textarea id="offerShopInput" placeholder="e.g. Manjeri Shop — 4:00 PM to 9:00 PM special deal..." class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
+                <textarea id="offerShopInput" placeholder="e.g. Budget Hypermarket Kacheripadi / Melakkam / Malappuram..." class="w-full p-2 border rounded-xl mt-1 h-16 bg-white text-gray-900"></textarea>
             </div>
             <div>
                 <label class="font-semibold text-gray-600">WhatsApp Number (+91 Fixed):</label>
@@ -1173,7 +1173,7 @@
 
             <div>
                 <label class="font-semibold text-gray-600" id="adTitleLabel">Item / Ad Title:</label>
-                <input type="text" id="userAdTitle" placeholder="e.g. Dry Cleaning / Grocery / Dress / Shop" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
+                <input type="text" id="userAdTitle" placeholder="e.g. Budget Hypermarket Kacheripadi / Dress / Shop" class="w-full p-2 border rounded-xl mt-1 bg-white text-gray-900">
             </div>
 
             <div class="grid grid-cols-2 gap-2">
@@ -1360,7 +1360,7 @@
 
             <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 space-y-2 mt-2">
                 <h4 class="font-bold text-emerald-900">🌟 Add Full-Image Featured Banner</h4>
-                <input type="text" id="adminPosterTitle" placeholder="Poster Title (e.g. Budget / Rajadhani Furniture)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
+                <input type="text" id="adminPosterTitle" placeholder="Poster Title (e.g. Budget Hypermarket Kacheripadi)" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <input type="text" id="adminPosterDesc" placeholder="Description / Offer" class="w-full p-1.5 border rounded-lg bg-white text-gray-900">
                 <div class="phone-91-wrap">
                     <span class="phone-91-prefix">+91</span>
@@ -1442,7 +1442,7 @@
         </div>
     </nav>
 
-    <!-- JavaScript & Firebase + Cloudinary + Persistent Views/Expiry/1km Auto/Half-Screen Poster Logic -->
+    <!-- JavaScript & Firebase + Cloudinary + Persistent Views/Expiry/1km Auto/Half-Screen Poster/3-Branch Budget/Embed Fullscreen Logic -->
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyAoR6XBi3InYe-cGkkyGRLGBX6MmqKhWbo",
@@ -1467,6 +1467,48 @@
         const MLB_CHANNEL_URL = "https://www.youtube.com/@MYMANJERILOCALBAZAAR";
         const MLB_DEFAULT_CONTACT = "8075358585";
         const NEARBY_RADIUS_KM = 1.0;
+
+        // 1. Exact 3-Branch Budget Hypermarket Separation
+        const BUDGET_BRANCH_MAP = {
+            budget_kacheripadi: {
+                key: 'budget_kacheripadi',
+                label: 'Budget Hypermarket Kacheripadi',
+                aliases: ['kacheripadi', 'kacherippadi', 'kacheri padi', 'കച്ചേരിപ്പടി', 'कचहरी पड़ी']
+            },
+            budget_melakkam: {
+                key: 'budget_melakkam',
+                label: 'Budget Hypermarket Melakkam',
+                aliases: ['melakkam', 'melakam', 'mela kam', 'മേലാക്കം', 'मेला कम']
+            },
+            budget_malappuram: {
+                key: 'budget_malappuram',
+                label: 'Budget Hypermarket Malappuram',
+                aliases: ['malappuram', 'മലപ്പുറം', 'मलापुरम']
+            }
+        };
+
+        function getExactBudgetBranchKey(itemOrText) {
+            const raw = typeof itemOrText === 'string'
+                ? itemOrText.toLowerCase()
+                : [
+                    itemOrText?.branchKey || '',
+                    itemOrText?.branch || '',
+                    itemOrText?.title || '',
+                    itemOrText?.name || '',
+                    itemOrText?.shop || '',
+                    itemOrText?.desc || ''
+                ].join(' ').toLowerCase();
+
+            if (!raw.includes('budget') && !raw.includes('ബജറ്റ്') && !raw.includes('बजट')) {
+                return '';
+            }
+            for (const b of Object.values(BUDGET_BRANCH_MAP)) {
+                if (b.aliases.some(al => raw.includes(al.toLowerCase()))) {
+                    return b.key;
+                }
+            }
+            return 'budget_other';
+        }
 
         let currentUser = localStorage.getItem('manjeri_user') || null;
         const SUPER_ADMIN = "uddinr20@gmail.com";
@@ -1614,7 +1656,6 @@
             return digits;
         }
 
-        // Privacy-Safe ~1 km Nearby Auto Finder (Only Opt-In Online Drivers Within ~1 km)
         function calculateDistanceKm(lat1, lon1, lat2, lon2) {
             if (![lat1, lon1, lat2, lon2].every(n => typeof n === 'number' && !Number.isNaN(n))) return 999;
             const toRad = d => (d * Math.PI) / 180;
@@ -1745,7 +1786,7 @@
             }).join('');
         }
 
-        // Expiry & Auto-Delete Timer Helpers
+        // 2. Expiry & Auto-Delete Timer Helpers (Local + Firebase listings & owner_offers)
         function computeExpiryTimestamp(mode, customDays) {
             if (!mode || mode === "none") return 0;
             const now = new Date();
@@ -1793,12 +1834,20 @@
                 localStorage.setItem('mlb_expiry_records_v1', JSON.stringify(expiryRecords));
             }
 
-            const beforeOffers = cachedOwnerOffers.length;
-            cachedOwnerOffers = cachedOwnerOffers.filter(o => {
-                const expTs = expiryRecords[o.id] || o.expiresAt || 0;
-                return !expTs || expTs > nowTs;
+            const expiredOffers = cachedOwnerOffers.filter(o => {
+                const expTs = Number(expiryRecords[o.id] || o.expiresAt || 0);
+                return expTs > 0 && expTs <= nowTs;
             });
-            if (cachedOwnerOffers.length !== beforeOffers) {
+            if (expiredOffers.length > 0) {
+                cachedOwnerOffers = cachedOwnerOffers.filter(o => {
+                    const expTs = Number(expiryRecords[o.id] || o.expiresAt || 0);
+                    return !expTs || expTs > nowTs;
+                });
+                expiredOffers.forEach(exp => {
+                    if (exp.id && !String(exp.id).startsWith('off_') && !String(exp.id).startsWith('sample_')) {
+                        db.ref(`owner_offers/${exp.id}`).remove().catch(() => {});
+                    }
+                });
                 saveOwnerOffersCache();
                 renderOpenOfferCardsOnHome();
                 if (!document.getElementById('offersGridPageView').classList.contains('hidden')) {
@@ -1806,24 +1855,26 @@
                 }
             }
 
-            const beforeListings = cachedListings.length;
-            cachedListings = cachedListings.filter(l => {
-                const expTs = expiryRecords[l.id] || l.expiresAt || 0;
-                if (expTs && expTs <= nowTs) {
-                    if (l.id && !String(l.id).startsWith('d_')) {
-                        db.ref(`listings/${l.id}`).remove().catch(() => {});
-                    }
-                    return false;
-                }
-                return true;
+            const expiredListings = cachedListings.filter(l => {
+                const expTs = Number(expiryRecords[l.id] || l.expiresAt || 0);
+                return expTs > 0 && expTs <= nowTs;
             });
-            if (cachedListings.length !== beforeListings) {
+            if (expiredListings.length > 0) {
+                cachedListings = cachedListings.filter(l => {
+                    const expTs = Number(expiryRecords[l.id] || l.expiresAt || 0);
+                    return !expTs || expTs > nowTs;
+                });
+                expiredListings.forEach(exp => {
+                    if (exp.id && !String(exp.id).startsWith('d_')) {
+                        db.ref(`listings/${exp.id}`).remove().catch(() => {});
+                    }
+                });
                 saveRealListingsCache(cachedListings);
                 renderListings(activeCategory, document.getElementById('searchInput')?.value || '');
             }
         }
 
-        // Top Half-Screen Poster View + Brand Ads Below
+        // Top Half-Screen Poster View + Exact 3-Branch Budget Separation Below
         function openFeaturedPosterHalfSheet(posterObj) {
             const backdrop = document.getElementById("mlbFeaturedHalfSheet");
             const titleEl = document.getElementById("mlbSheetBrandTitle");
@@ -1851,34 +1902,53 @@
                 `;
             }
 
-            const words = brandTitle.toLowerCase().split(/[^a-z0-9\u0D00-\u0D7F]+/).filter(w => w.length >= 3);
-            const matchedAds = words.length
-                ? cachedListings.filter(a => {
-                    const hay = `${a.title || ""} ${a.desc || ""} ${a.category || ""}`.toLowerCase();
-                    return words.some(w => hay.includes(w));
-                })
-                : [];
+            const selectedBudgetBranch = getExactBudgetBranchKey(`${brandTitle} ${posterObj.desc || ''}`);
+            let brandAdsToShow = [];
 
-            const brandAdsToShow = matchedAds.length > 0 ? matchedAds : cachedListings.slice(0, 8);
+            if (selectedBudgetBranch) {
+                const branchOffers = cachedOwnerOffers.filter(o => getExactBudgetBranchKey(o) === selectedBudgetBranch);
+                const branchListings = cachedListings.filter(a => getExactBudgetBranchKey(a) === selectedBudgetBranch);
+                const normalizedBranchOffers = branchOffers.map(o => ({
+                    id: o.id,
+                    title: o.title,
+                    price: o.price,
+                    images: Array.isArray(o.images) && o.images.length ? o.images : [o.img || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500']
+                }));
+                brandAdsToShow = [...normalizedBranchOffers, ...branchListings];
+            } else {
+                const words = brandTitle.toLowerCase().split(/[^a-z0-9\u0D00-\u0D7F]+/).filter(w => w.length >= 3);
+                const matchedAds = words.length
+                    ? cachedListings.filter(a => {
+                        const hay = `${a.title || ""} ${a.desc || ""} ${a.category || ""}`.toLowerCase();
+                        return words.some(w => hay.includes(w));
+                    })
+                    : [];
+                brandAdsToShow = matchedAds.length > 0 ? matchedAds : cachedListings.slice(0, 8);
+            }
+
             sheetFullViewItems = brandAdsToShow;
 
-            if (headingEl) headingEl.innerText = `${brandTitle} — Brand Ads Below:`;
+            if (headingEl) headingEl.innerText = `${brandTitle} — Offers & Ads Below:`;
             if (countEl) countEl.innerText = `${brandAdsToShow.length} Item(s)`;
 
-            bodyEl.innerHTML = brandAdsToShow.map((ad, idx) => {
-                const thumb = (Array.isArray(ad.images) && ad.images[0]) ? ad.images[0] : "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500";
-                const priceText = formatRupeePrice(ad.price);
-                return `
-                    <div onclick="openSheetItemFullView(${idx})" class="mlb-mini-window-card">
-                        <img src="${thumb}" class="mlb-mini-window-thumb" alt="${ad.title || 'Ad'}">
-                        <div class="p-2 space-y-0.5">
-                            <p class="text-[10px] font-bold text-gray-900 line-clamp-1">${ad.title || "Local Ad"}</p>
-                            <p class="text-[10px] font-bold text-emerald-700">${priceText}</p>
-                            <p class="text-[9px] text-emerald-900 font-semibold">Tap to open →</p>
+            if (!brandAdsToShow.length) {
+                bodyEl.innerHTML = `<div class="col-span-full bg-white border border-emerald-200 rounded-xl p-4 text-center text-xs text-gray-500">No separate offers posted yet for ${brandTitle}.</div>`;
+            } else {
+                bodyEl.innerHTML = brandAdsToShow.map((ad, idx) => {
+                    const thumb = (Array.isArray(ad.images) && ad.images[0]) ? ad.images[0] : (ad.img || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500");
+                    const priceText = formatRupeePrice(ad.price);
+                    return `
+                        <div onclick="openSheetItemFullView(${idx})" class="mlb-mini-window-card">
+                            <img src="${thumb}" class="mlb-mini-window-thumb" alt="${ad.title || 'Ad'}">
+                            <div class="p-2 space-y-0.5">
+                                <p class="text-[10px] font-bold text-gray-900 line-clamp-1">${ad.title || "Local Ad"}</p>
+                                <p class="text-[10px] font-bold text-emerald-700">${priceText}</p>
+                                <p class="text-[9px] text-emerald-900 font-semibold">Tap to open →</p>
+                            </div>
                         </div>
-                    </div>
-                `;
-            }).join("");
+                    `;
+                }).join("");
+            }
 
             backdrop.classList.remove("hidden");
         }
@@ -1891,11 +1961,11 @@
         function openSheetItemFullView(index) {
             const item = sheetFullViewItems[index];
             if (!item) return;
-            const imgs = Array.isArray(item.images) && item.images.length ? item.images : ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"];
+            const imgs = Array.isArray(item.images) && item.images.length ? item.images : [item.img || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"];
             openMultiImageViewer(imgs, 0);
         }
 
-        // Zero-Bandwidth Video Window (Persistent in Firebase zero_bw_embeds)
+        // 3. Zero-Bandwidth Video Window (YouTube & Instagram Fullscreen Viewer)
         function extractYouTubeId(rawUrl) {
             const u = String(rawUrl || "").trim();
             if (!u) return "";
@@ -1913,7 +1983,7 @@
         function toSafeEmbedUrl(rawUrl) {
             const vidId = extractYouTubeId(rawUrl);
             if (vidId) {
-                return `https://www.youtube.com/embed/${vidId}?rel=0&modestbranding=1`;
+                return `https://www.youtube.com/embed/${vidId}?rel=0&modestbranding=1&fs=1`;
             }
             const u = String(rawUrl || "").trim();
             if (/^https:\/\/(www\.)?instagram\.com\/(reel|p|tv)\/[a-zA-Z0-9_-]+/i.test(u)) {
@@ -1966,7 +2036,8 @@
         }
 
         function openEmbedFullView(embedUrl, fallbackUrl) {
-            if (embedUrl) {
+            const targetSrc = embedUrl || toSafeEmbedUrl(fallbackUrl) || fallbackUrl;
+            if (targetSrc && targetSrc.includes('embed')) {
                 const modal = document.getElementById('imageViewerModal');
                 const track = document.getElementById('viewerTrack');
                 const badge = document.getElementById('viewerCounterBadge');
@@ -1976,7 +2047,7 @@
                 const dots = document.getElementById('viewerDotsBox');
                 const hint = document.getElementById('viewerHintText');
                 if (modal && track) {
-                    if (badge) badge.innerText = "Full View";
+                    if (badge) badge.innerText = "Full Screen";
                     if (prevBtn) prevBtn.classList.add('hidden');
                     if (nextBtn) nextBtn.classList.add('hidden');
                     if (fitBtn) fitBtn.classList.add('hidden');
@@ -1985,11 +2056,14 @@
                     track.innerHTML = `
                         <div class="w-full h-full flex-shrink-0 flex items-center justify-center bg-black px-2">
                             <div class="mlb-embed-fs-box">
-                                <iframe src="${embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                <iframe src="${targetSrc}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
                             </div>
                         </div>
                     `;
                     modal.classList.remove('hidden');
+                    if (modal.requestFullscreen) {
+                        modal.requestFullscreen().catch(() => {});
+                    }
                     return;
                 }
             }
@@ -2007,7 +2081,7 @@
                 const safeUrl = String(item.url || "").replace(/'/g, "\\'");
 
                 const playerBlock = item.embedUrl
-                    ? `<div class="mlb-zero-bw-frame"><iframe src="${item.embedUrl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+                    ? `<div class="mlb-zero-bw-frame"><iframe src="${item.embedUrl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div>`
                     : `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex justify-between items-center gap-2">
                         <span class="text-[11px] font-semibold text-emerald-950 truncate">${item.url}</span>
                         <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg flex-shrink-0">Open ↗</a>
@@ -2017,7 +2091,7 @@
                         <div class="flex justify-between items-center gap-2">
                             <p class="font-bold text-xs text-gray-900 truncate">${item.title}</p>
                             <div class="flex items-center gap-1.5 flex-shrink-0">
-                                <button type="button" onclick="openEmbedFullView('${safeEmb}', '${safeUrl}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">⛶ Full View</button>
+                                <button type="button" onclick="openEmbedFullView('${safeEmb}', '${safeUrl}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">⛶ Full Screen</button>
                                 ${delBtn}
                             </div>
                         </div>
@@ -3344,10 +3418,11 @@
             const expiresAt = computeExpiryTimestamp(expMode, expDays);
 
             if (!title) {
-                alert("Enter offer title (e.g. Evening Offer ₹500)");
+                alert("Enter offer title (e.g. Budget Hypermarket Kacheripadi Offer)");
                 return;
             }
 
+            const branchKey = getExactBudgetBranchKey(`${title} ${shop}`);
             const imgs = selectedOfferPhotos.length > 0 ? [...selectedOfferPhotos] : ["https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600"];
             const newOfferId = "off_" + Date.now();
             const newOffer = {
@@ -3357,6 +3432,7 @@
                 price,
                 margin,
                 shop,
+                branchKey,
                 phone,
                 img: imgs[0],
                 images: imgs,
@@ -4487,7 +4563,11 @@
         }
 
         function closeImageViewer() {
-            document.getElementById('imageViewerModal').classList.add('hidden');
+            const modal = document.getElementById('imageViewerModal');
+            if (modal) modal.classList.add('hidden');
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
         }
 
         function updateCardImageCounter(listingId, activeIdx, totalCount) {
@@ -5033,6 +5113,7 @@
                                 mapLink: row.mapLink || '',
                                 title: row.title || 'Local Listing',
                                 desc: row.desc || '',
+                                branchKey: row.branchKey || getExactBudgetBranchKey(row),
                                 phone: row.phone || '',
                                 price: row.price || 'Contact',
                                 images: defaultImgs,
@@ -5115,7 +5196,14 @@
             db.ref('owner_offers').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
-                    const remoteOffers = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
+                    const remoteOffers = Object.keys(data).map(key => {
+                        const val = data[key] || {};
+                        return {
+                            id: key,
+                            ...val,
+                            branchKey: val.branchKey || getExactBudgetBranchKey(val)
+                        };
+                    }).reverse();
                     const localOnlyOffers = cachedOwnerOffers.filter(lo => !remoteOffers.some(ro => ro.title === lo.title && ro.price === lo.price));
                     cachedOwnerOffers = [...localOnlyOffers, ...remoteOffers];
                     runAutoExpiryCleanup();
@@ -5387,6 +5475,7 @@
             }
 
             const { finalPrice, finalDesc, cleanProducts } = collectCategorySpecificData(cat, rawPrice, rawDesc);
+            const branchKey = getExactBudgetBranchKey(`${title} ${rawDesc} ${finalDesc}`);
 
             let imageUrls = [];
             if (selectedUserPhotos.length > 0) {
@@ -5404,6 +5493,7 @@
                 mapLink,
                 title,
                 desc: finalDesc,
+                branchKey,
                 phone,
                 price: finalPrice,
                 images: imageUrls,
@@ -5492,6 +5582,7 @@
             let { id: _, ...data } = item;
             data.price = formatRupeePrice(data.price);
             data.location = data.location || 'all';
+            data.branchKey = data.branchKey || getExactBudgetBranchKey(data);
             data.views = Number(data.views) || 0;
             data.likes = Number(data.likes) || 0;
             const expTs = Number(data.expiresAt) || Number(expiryRecords[id]) || 0;
